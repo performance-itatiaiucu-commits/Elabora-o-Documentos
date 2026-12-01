@@ -211,6 +211,18 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
 .row-del {
   border: none; background: none; color: var(--erro-txt); cursor: pointer; font-size: 16px; padding: 2px 6px;
 }
+
+/* --- células de classificação de risco (editor) --- */
+.class-FÍSICOS   { background: #0F7A45; color: #fff; font-weight: 700; text-align: center; }
+.class-QUÍMICOS  { background: #C0392B; color: #fff; font-weight: 700; text-align: center; }
+.class-BIOLÓGICOS{ background: #7B4B2A; color: #fff; font-weight: 700; text-align: center; }
+.class-ERGONÔMICOS{ background: #E8A33D; color: #1D2733; font-weight: 700; text-align: center; }
+.class-ACIDENTES { background: #1F6FEB; color: #fff; font-weight: 700; text-align: center; }
+.class-cell select {
+  width: 100%; border: none; background: transparent; font-size: 12px;
+  font-weight: 700; color: inherit; text-align: center;
+}
+.class-cell select:focus { outline: none; background: rgba(255,255,255,.25); }
 .icon-btn {
   border: 1px solid var(--borda); background: #fff; border-radius: 6px;
   padding: 5px 10px; cursor: pointer; font-size: 12.5px; color: var(--azul);
