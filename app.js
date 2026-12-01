@@ -606,10 +606,45 @@ function newCargo() {
   };
 }
 function newRisco() {
-  return { agente:"", codigoEsical:"", grupo:"", tipoDeRisco:"", tipoDeExposicao:"", focoExame:"", lesoesAgravos:"", fontesCircunstancias:"", controlesExistentes:"" };
+  return { agente:"", codigoEsical:"", grupo:"", tipoDeRisco:"", tipoDeExposicao:"", focoExame:"", lesoesAgravos:"", fontesCircunstancias:"", controlesExistentes:"", classificacao:"" };
 }
 function newExame() {
   return { exame:"", codigoEsical:"", admissao:"", periodico:"", retorno:"", mudanca:"", demissao:"" };
+}
+
+/* Classes de cor para a célula de classificação (UI e documento) */
+const CLASS_COLORS = {
+  "FÍSICOS":   "#0F7A45",  /* verde */
+  "QUÍMICOS":  "#C0392B",  /* vermelho */
+  "BIOLÓGICOS":"#7B4B2A",  /* marrom */
+  "ERGONÔMICOS":"#E8A33D", /* amarelo */
+  "ACIDENTES": "#1F6FEB",  /* azul */
+};
+function classBg(cls) {
+  if (!cls) return "#fff";
+  return CLASS_COLORS[cls.trim().toUpperCase()] || "#fff";
+}
+function classCell(cls) {
+  if (!cls) return "";
+  const key = cls.trim().toUpperCase();
+  return "class-" + key;
+}
+function classOptions(valor) {
+  const opts = ["FÍSICOS", "QUÍMICOS", "BIOLÓGICOS", "ERGONÔMICOS", "ACIDENTES", ""];
+  let out = "";
+  opts.forEach(o => {
+    const sel = (o === valor) ? "selected" : "";
+    out += `<option value="${o}" ${sel}>${o || "— não classificada —"}</option>`;
+  });
+  return out;
+}
+/* Retorna a classificação do risco: se já estiver preenchida usa ela;
+   senão, deriva do tipoDeRisco quando esse for uma categoria válida. */
+function classificacaoDe(r) {
+  if (r.classificacao && r.classificacao.trim()) return r.classificacao.trim().toUpperCase();
+  const t = (r.tipoDeRisco || "").trim().toUpperCase();
+  const validos = ["FÍSICOS","QUÍMICOS","BIOLÓGICOS","ERGONÔMICOS","ACIDENTES"];
+  return validos.includes(t) ? t : "";
 }
 
 /* Reconstrói linhas de texto de uma página do pdf.js agrupando itens pela
@@ -957,9 +992,8 @@ function renderCargos() {
         <h4>Riscos ocupacionais</h4>
         <table class="data">
           <thead><tr>
-            <th>Agente / perigo</th><th>Cód. Esocial</th><th>Grupo</th><th>Tipo de risco</th>
-            <th>Tipo de exposição</th><th>Foco do exame</th>
-            <th>Lesões e agravos</th><th>Fontes / causas</th><th>Controles</th><th></th>
+            <th style="width:12%">Classificação</th><th>Agente / perigo</th><th>Cód. Esocial</th><th>Grupo</th><th>Tipo de risco</th>
+            <th>Tipo de exposição</th><th>Foco do exame</th><th>Lesões e agravos</th><th>Fontes / causas</th><th>Controles</th><th></th>
           </tr></thead>
           <tbody id="riscos-${c.id}"></tbody>
         </table>
@@ -1009,6 +1043,7 @@ function renderRiscos(c) {
   c.riscos.forEach((r, i) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
+      <td class="class-cell ${classCell(classificacaoDe(r))}"><select data-r="${c.id}:${i}" data-rf="classificacao">${classOptions(classificacaoDe(r))}</select></td>
       <td><input data-r="${c.id}:${i}" data-rf="agente" value="${esc(r.agente)}"></td>
       <td><input data-r="${c.id}:${i}" data-rf="codigoEsical" value="${esc(r.codigoEsical)}"></td>
       <td><input data-r="${c.id}:${i}" data-rf="grupo" value="${esc(r.grupo)}"></td>
@@ -1556,13 +1591,13 @@ function blocoCargos(d) {
       if (isPcmso) {
         h += `<table class="doc-table"><thead><tr><th>Agente</th><th>Cód. Esocial</th><th>Grupo</th><th>Tipo de risco</th><th>Tipo de exposição</th><th>Foco do exame</th></tr></thead><tbody>`;
       } else {
-        h += `<table class="doc-table"><thead><tr><th>Agente / perigo</th><th>Cód. Esocial</th><th>Lesões e agravos</th><th>Fontes e circunstâncias</th><th>Controles existentes</th></tr></thead><tbody>`;
+        h += `<table class="doc-table"><thead><tr><th style="width:12%">Classificação</th><th>Agente / perigo</th><th>Cód. Esocial</th><th>Lesões e agravos</th><th>Fontes e circunstâncias</th><th>Controles existentes</th></tr></thead><tbody>`;
       }
       c.riscos.forEach(r => {
         if (isPcmso) {
           h += `<tr><td>${esc(r.agente)}</td><td>${esc(r.codigoEsical)}</td><td>${esc(r.grupo)}</td><td>${esc(r.tipoDeRisco)}</td><td>${esc(r.tipoDeExposicao)}</td><td>${esc(r.focoExame)}</td></tr>`;
         } else {
-          h += `<tr><td>${esc(r.agente)}</td><td>${esc(r.codigoEsical)}</td><td>${esc(r.lesoesAgravos)}</td><td>${esc(r.fontesCircunstancias)}</td><td>${esc(r.controlesExistentes)}</td></tr>`;
+          h += (() => { const cls = classificacaoDe(r); return `<tr><td style="width:12%; background:${classBg(cls)}; color:#fff; font-weight:700; text-align:center">${esc(cls || "—")}</td><td>${esc(r.agente)}</td><td>${esc(r.codigoEsical)}</td><td>${esc(r.lesoesAgravos)}</td><td>${esc(r.fontesCircunstancias)}</td><td>${esc(r.controlesExistentes)}</td></tr>`; })();
         }
       });
       h += "</tbody></table>";
