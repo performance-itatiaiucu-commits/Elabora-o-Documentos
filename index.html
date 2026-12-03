@@ -7,7 +7,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gerador de Documentos PGR / PCMSO</title>
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=74">
 </head>
 <body>
 <header class="topbar">
@@ -32,9 +32,10 @@
   <button class="tab active" data-tab="modelo">1 · Tipo de documento</button>
   <button class="tab" data-tab="empresa">2 · Empresa &amp; dados</button>
   <button class="tab" data-tab="cargos">3 · Cargos, riscos e exames</button>
-  <button class="tab" data-tab="cronograma">4 · Cronograma</button>
-  <button class="tab" data-tab="anexo">5 · Anexo X (PGR)</button>
-  <button class="tab" data-tab="gerar">6 · Gerar documento</button>
+  <button class="tab" data-tab="plano">4 · Plano de Ação</button>
+  <button class="tab" data-tab="cronograma">5 · Cronograma</button>
+  <button class="tab" data-tab="anexo">6 · Anexos</button>
+  <button class="tab" data-tab="gerar">7 · Gerar documento</button>
 </nav>
 
 <main id="content">
@@ -48,13 +49,13 @@
         <span class="doc-badge">PGR</span>
         <strong>PGR (NR-01)</strong>
         <small>Programa de Gerenciamento de Riscos</small>
-        <span class="doc-meta">Vigência: 2 anos · Cronograma: 24 meses</span>
+        <span class="doc-meta">Vigência: 2 anos · Cronograma: 24 meses · Anexos X e XI com imagens</span>
       </button>
       <button class="doc-card" data-doc="pgr_nr18">
         <span class="doc-badge">PGR</span>
         <strong>PGR (NR-18)</strong>
         <small>Programa de Gerenciamento de Riscos</small>
-        <span class="doc-meta">Vigência: 2 anos · Cronograma: 24 meses · Anexo X com imagens</span>
+        <span class="doc-meta">Vigência: 2 anos · Cronograma: 24 meses · Anexos X e XI com imagens</span>
       </button>
       <button class="doc-card" data-doc="pgtr_nr31">
         <span class="doc-badge">PGTR</span>
@@ -164,10 +165,28 @@
     <p class="muted" id="cargoEmpty" hidden>Nenhum cargo adicionado. Use o upload de PDF ou “Adicionar cargo” para começar.</p>
   </section>
 
-  <!-- ============ TAB 4: CRONOGRAMA ============ -->
+  <!-- ============ TAB 4: PLANO DE AÇÃO ============ -->
+  <section class="panel" id="panel-plano">
+    <h2>Plano de Ação</h2>
+    <p class="muted">Preencha a tabela que será apresentada no item 20 — Plano de Ação do PGR (NR-01). As linhas são independentes do cronograma mensal, apresentado no item 21 — Planejamento de Ações.</p>
+    <div class="cargos-toolbar">
+      <button id="btnAdicionarPlanoAcao" class="btn">+ Adicionar linha</button>
+      <span class="muted" id="planoAcaoCount"></span>
+    </div>
+    <div class="plano-acao-table-wrap">
+      <table class="data plano-acao-editor-table">
+        <thead><tr><th>Ação</th><th>Meta</th><th>Responsável (Setor)</th><th>Prazo</th><th></th></tr></thead>
+        <tbody id="planoAcaoList"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="planoAcaoEmpty" hidden>Nenhuma linha adicionada. Use “Adicionar linha” para começar.</p>
+  </section>
+
+  <!-- ============ TAB 5: CRONOGRAMA ============ -->
   <section class="panel" id="panel-cronograma">
     <h2>Cronograma de ações</h2>
     <p class="muted">Os meses e anos são identificados automaticamente a partir da data de elaboração até o final da vigência do documento. Para cada ação, você pode deixar a marcação do previsto <strong>fixa</strong> (todos os meses) ou <strong>personalizar</strong> os meses marcados.</p>
+    <p class="muted">No PGR (NR-01), este cronograma mensal é apresentado no item 21 — Planejamento de Ações. A tabela do item 20 é preenchida na etapa 4 — Plano de Ação.</p>
     <div class="lookup-row">
       <div class="lookup-field small">
         <label>Vigência (meses)</label>
@@ -191,22 +210,39 @@
     <div class="crono-preview" id="cronoPreview"></div>
   </section>
 
-  <!-- ============ TAB 5: ANEXO X ============ -->
+  <!-- ============ TAB 6: ANEXOS ============ -->
   <section class="panel" id="panel-anexo">
-    <h2>Anexo X — imagens do levantamento psicossocial</h2>
-    <p class="muted">Apenas para o PGR (NR-18). Envie as 10 imagens resultantes do levantamento psicossocial — elas serão inseridas no Anexo X do documento gerado.</p>
-    <div class="upload-row">
-      <label class="btn primary file-label">
-        🖼️ Selecionar imagens
-        <input type="file" id="anexoInput" accept="image/*" multiple hidden>
-      </label>
-      <span id="anexoMsg" class="lookup-msg"></span>
+    <h2>Anexos</h2>
+    <p class="muted">Para os PGRs (NR-01 e NR-18), envie imagens do levantamento psicossocial e da ART. Cada anexo será incluído no documento somente quando houver imagens.</p>
+    <div class="card anexo-upload-grupo">
+      <h3>Anexo X – Imagens do levantamento psicossocial</h3>
+      <p class="muted">Suporte para até 10 imagens.</p>
+      <div class="upload-row">
+        <label class="btn primary file-label">
+          🖼️ Selecionar imagens
+          <input type="file" id="anexoInput" accept="image/*" multiple hidden>
+        </label>
+        <span id="anexoMsg" class="lookup-msg"></span>
+      </div>
+      <div id="anexoGrid" class="anexo-grid"></div>
+      <p class="muted" id="anexoEmpty" hidden>Nenhuma imagem enviada.</p>
     </div>
-    <div id="anexoGrid" class="anexo-grid"></div>
-    <p class="muted" id="anexoEmpty" hidden>Nenhuma imagem enviada.</p>
+    <div class="card anexo-upload-grupo">
+      <h3>Anexo XI – ART</h3>
+      <p class="muted">Suporte para até 2 imagens. Quando preenchido, será apresentado imediatamente após o Anexo X.</p>
+      <div class="upload-row">
+        <label class="btn primary file-label">
+          🖼️ Selecionar imagens da ART
+          <input type="file" id="anexoArtInput" accept="image/*" multiple hidden>
+        </label>
+        <span id="anexoArtMsg" class="lookup-msg"></span>
+      </div>
+      <div id="anexoArtGrid" class="anexo-grid"></div>
+      <p class="muted" id="anexoArtEmpty" hidden>Nenhuma imagem da ART enviada.</p>
+    </div>
   </section>
 
-  <!-- ============ TAB 6: GERAR ============ -->
+  <!-- ============ TAB 7: GERAR ============ -->
   <section class="panel" id="panel-gerar">
     <h2>Gerar documento</h2>
     <p class="muted">Revise o resumo abaixo e gerar o documento completo. Em seguida, use “Imprimir / Exportar PDF” para salvá-lo.</p>
@@ -236,7 +272,7 @@
       <button id="btnGerar" class="btn primary big">Gerar documento</button>
       <button id="btnImprimir" class="btn big" disabled>🖨️ Imprimir / Exportar PDF</button>
     </div>
-    <p class="muted">A exportação em PDF usa a função de impressão do navegador: clique em “Imprimir” e, na caixa de diálogo, escolha “Salvar como PDF”.</p>
+    <p class="muted">A exportação em PDF usa a função de impressão do navegador: clique em “Imprimir” e, na caixa de diálogo, escolha “Salvar como PDF”. O documento está configurado em A4 e mantém automaticamente a orientação de cada página — retrato ou paisagem.</p>
   </section>
 
 </main>
@@ -270,7 +306,7 @@
 <div id="toast" class="toast" hidden></div>
 
 <script src="js/pdf.min.js"></script>
-<script src="templates.js?v=51"></script>
-<script src="app.js?v=51"></script>
+<script src="templates.js?v=75"></script>
+<script src="app.js?v=89"></script>
 </body>
 </html>

@@ -393,20 +393,19 @@ no seu uso correto, bem como manutenção e conservação.
 {{BLOCK:cargos}}
 <div class="page"><b>20. PLANO DE AÇÃO</b>
 
+{{BLOCK:planoAcao}}</div>
+<div class="page plano-acao-page"><b class="plano-acao-title">21. PLANEJAMENTO DE AÇÕES</b>
+
 {{BLOCK:cronograma}}</div>
-<div class="page">22. MATRIZ DE RISCO / TÉCNICA DE AVALIAÇÃO DE RISCO
+<div class="page"><b>22. MATRIZ DE RISCO / TÉCNICA DE AVALIAÇÃO DE RISCO</b>
 
 Objetivo: Identificar os perigos e analisar os riscos das áreas, das tarefas (processos) e dos equipamentos na
 
 <div class="doc-p"><b>{{NOME_EMPRESA}}</b>, incluindo as realizadas por terceiros.</div>
 
-Aplicação: Toda a empresa.
+<div class="doc-p doc-p-gap"><b>Aplicação:</b> Toda a empresa.</div><div class="doc-p doc-p-gap"><b>Responsabilidade:</b> Gerente de equipe; líderes de equipes; diretoria/ administração; engenheira de segurança
 
-Reponsabilidade: Gerente de equipe; líderes de equipes; diretoria/ administração; engenheira de segurança
-
-do trabalho; técnicos de segurança do trabalho.
-
-Descrição das atividades:
+do trabalho; técnicos de segurança do trabalho.</div><div class="doc-p-gap"><b>Descrição das Atividades:</b>
 
 - Definir o que será avaliado: Área, Tarefa (Processo) e/ou Equipamento;
 
@@ -430,219 +429,141 @@ para saneamento de dúvidas ou complementações de informações. Também, deix
 
 comunicação para que a equipe, caso se lembre ou identifique outros perigos, possa complementar as referidas
 
-informações;
+informações;</div><div class="doc-p"><b>Matriz de Riscos:</b>
 
-Matriz de Riscos:
-
-- A matriz de riscos deverá ser considerada para classificação e definição do nível de risco do agente nocivo.
+- A matriz de riscos deverá ser considerada para classificação e definição do nível de risco do agente nocivo.</div>
 </div>
-<div class="page">MATRIZ DE RISCOS
-
-PESO
-
-PROBABILIDADE / FREQUÊNCIA
-
-2
-
-3
-
-5
-
-8
-
-13
-
-E
-D
-A
-D
-I
-V
-A
-R
-G
-
-/
-
-E
-D
-A
-D
-I
-R
-E
-V
-E
-S
-
-PESO
-
-REMOTA
-
-POUCO PROVÁVEL OCASIONAL
-
-PROVÁVEL FREQUENTE
-
-32
-
-CATASTRÓFICA
-
-64
-
-16
-
-CRÍTICA
-
-8
-
-GRAVE
-
-4
-
-MODERADA
-
-2
-
-LEVE
-
-32
-
-16
-
-8
-
-4
-
-96
-
-48
-
-24
-
-12
-
-6
-
-160
-
-80
-
-40
-
-20
-
-10
-
-256
-
-128
-
-64
-
-32
-
-16
-
-416
-
-208
-
-104
-
-52
-
-26
-
-Obs.: As classificações dos riscos foram definidas e baseadas no histórico de atividades similares.
-
-NÍVEL DE RISCO
-
-MUITO ALTO (igual ou maior que 160)
-
-ALTO (80 a 128)
-
-MÉDIO (26 a 64)
-
-BAIXO (10 a 24)
-
-MUITO BAIXO (4 a 8)
-
-SEVERIDADE / GRAVIDADE (CLASSIFICAÇÃO)
-
-Leve (Normal)
-
-Moderada (Tolerável)
-
-Grave (Moderado)
-
-Crítica (Substancial)
-
-Catastrófica (Intolerável)
-
-Remota Pouco provável
-
-Ocasional
-
-Não causa lesão ao trabalhador
-
-Pode causar lesão leve sem afastamento ao trabalho. Algum caso pode apresentar apenas um aspecto de desconhecido. Pode causar lesão física reversível ou doença ocupacional com incapacidade parcial temporária para o trabalho Pode causar lesão física grave, perda de membro ou doenças ocupacionais com incapacidade parcial permanente para o trabalho
-
-Podem causar lesão física grave, doenças ocupacionais severas causando incapacidade total permanente para o trabalho ou morte
-
-O agente é desprezível desnecessário a sua quantificação conforme literaturas usuais
-
-O agente identificado e avaliado está abaixo do nível de ação
-
-O agente identificado e avaliado está acima do nível de ação porém abaixo do limite de tolerância
-
-2
-
-4
-
-8
-
-O agente identificado e avaliado está acima do limite de tolerância
-
-16
-
-O agente identificado envolve exposição a cancerígenos, aparece nas situações aparentes de risco grave e eminente, há risco aparente de deficiência de oxigênio e quando o agente possui efeitos agudos todos LT e IDLH (concentração imediatamente perigosa à vida / saúde) e está acima do limite de tolerância
-
-32
-
-2
-
-3
-
-5
-
-8
-13
-
-PROBABILIDADE / FREQUÊNCIA (CLASSIFICAÇÃO)
-
-Menor que 20 horas / mês ou máximo 02 horas por mês
-
-Menor que 40 horas / mês ou máximo 1 vez por semana
-
-Entre 41 horas / mês a 140 horas / mês ou no máximo que a exposição ao dia limitado a 4 por semana
-
-Provável Maior que 140 horas / mês ou exposição diária ou mais de uma vez ao dia Frequente
-
-Nenhuma atividade poderá ser realizada nestas condições
-
-NÍVEL DE RISCO (AÇÕES A SEREM TOMADAS)
-
-Muito baixo Nenhuma ação é requerida e nenhum registro documental precisa ser atendido
-
-Baixo
-
-Médio
-
-Alto
-
-Muito alto
-
-Nenhum controle adicional é necessário. Pode-se considerar uma solução mais econômica ou aperfeiçoamento que não imponham custos extras. A monitoração é recomendável para assegurar que os controles são mantidos Controle adicional é necessário. Recursos deverão ser alocados para controlar o risco. A monitoração é obrigatória para definir quais os controles que deverão ser mantidos O trabalho não deve ser iniciado até que o risco tenha sido reduzido ou neutralizado. Recursos consideráveis devem ser alocados para reduzir o risco. Quando o risco envolver trabalho em execução, ação urgente deve ser tomada. A monitoração é obrigatória para quantificar o risco evitando alcançar o nível de intolerável. O trabalho não deve ser iniciado nem continuar até que o risco tenha sido reduzido. Se não for possível reduzir o risco, nem com recursos ilimitados, o trabalho tem de permanecer proibido
+<div class="page matriz-risco-page">
+<div class="matriz-aiha-cabecalho">MATRIZ DE RISCO - 5X5 | BASEADA NA METODOLOGIA AIHA</div>
+<table class="matriz-risco-table matriz-aiha-table" aria-label="Matriz de Risco Semiqualitativa 5 por 5">
+<colgroup><col style="width:10%"><col style="width:10%"><col style="width:4%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:3%"><col style="width:5%"><col style="width:13%"></colgroup>
+<tr>
+<th class="matriz-aiha-canto" colspan="3" rowspan="3">Matriz de Risco Semiqualitativa</th>
+<th class="matriz-aiha-heading" colspan="5">Severidade</th>
+<th class="matriz-aiha-heading" rowspan="3"></th>
+<th class="matriz-aiha-heading" colspan="2" rowspan="3">Legenda do Nível de Risco</th>
+</tr>
+<tr>
+<th class="matriz-aiha-heading">Leve</th>
+<th class="matriz-aiha-heading">Baixa</th>
+<th class="matriz-aiha-heading">Moderada</th>
+<th class="matriz-aiha-heading">Alta</th>
+<th class="matriz-aiha-heading">Extrema</th>
+</tr>
+<tr>
+<th class="matriz-aiha-heading matriz-aiha-peso">1</th>
+<th class="matriz-aiha-heading matriz-aiha-peso">2</th>
+<th class="matriz-aiha-heading matriz-aiha-peso">3</th>
+<th class="matriz-aiha-heading matriz-aiha-peso">4</th>
+<th class="matriz-aiha-heading matriz-aiha-peso">5</th>
+</tr>
+<tr>
+<th class="matriz-aiha-eixo" rowspan="5">Probabilidade</th>
+<td class="matriz-aiha-probabilidade">Muito<br>Provável</td>
+<td class="matriz-aiha-probabilidade matriz-aiha-peso">5</td>
+<td class="matriz-aiha-celula mr-aiha-toleravel" title="Tolerável" aria-label="Tolerável"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="matriz-aiha-celula mr-aiha-substancial" title="Substancial" aria-label="Substancial"></td>
+<td class="matriz-aiha-celula mr-aiha-intoleravel" title="Intolerável" aria-label="Intolerável"></td>
+<td class="matriz-aiha-celula mr-aiha-intoleravel" title="Intolerável" aria-label="Intolerável"></td>
+<td class="matriz-aiha-seta" rowspan="5">↑</td>
+<td class="mr-aiha-trivial"></td>
+<td class="matriz-aiha-legenda">Trivial</td>
+</tr>
+<tr>
+<td class="matriz-aiha-probabilidade">Provável</td>
+<td class="matriz-aiha-probabilidade matriz-aiha-peso">4</td>
+<td class="matriz-aiha-celula mr-aiha-toleravel" title="Tolerável" aria-label="Tolerável"></td>
+<td class="matriz-aiha-celula mr-aiha-toleravel" title="Tolerável" aria-label="Tolerável"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="matriz-aiha-celula mr-aiha-substancial" title="Substancial" aria-label="Substancial"></td>
+<td class="matriz-aiha-celula mr-aiha-intoleravel" title="Intolerável" aria-label="Intolerável"></td>
+<td class="mr-aiha-toleravel"></td>
+<td class="matriz-aiha-legenda">Tolerável</td>
+</tr>
+<tr>
+<td class="matriz-aiha-probabilidade">Possível</td>
+<td class="matriz-aiha-probabilidade matriz-aiha-peso">3</td>
+<td class="matriz-aiha-celula mr-aiha-trivial" title="Trivial" aria-label="Trivial"></td>
+<td class="matriz-aiha-celula mr-aiha-toleravel" title="Tolerável" aria-label="Tolerável"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="matriz-aiha-celula mr-aiha-substancial" title="Substancial" aria-label="Substancial"></td>
+<td class="matriz-aiha-celula mr-aiha-intoleravel" title="Intolerável" aria-label="Intolerável"></td>
+<td class="mr-aiha-moderado"></td>
+<td class="matriz-aiha-legenda">Moderado</td>
+</tr>
+<tr>
+<td class="matriz-aiha-probabilidade">Pouco<br>Provável</td>
+<td class="matriz-aiha-probabilidade matriz-aiha-peso">2</td>
+<td class="matriz-aiha-celula mr-aiha-trivial" title="Trivial" aria-label="Trivial"></td>
+<td class="matriz-aiha-celula mr-aiha-toleravel" title="Tolerável" aria-label="Tolerável"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="matriz-aiha-celula mr-aiha-substancial" title="Substancial" aria-label="Substancial"></td>
+<td class="mr-aiha-substancial"></td>
+<td class="matriz-aiha-legenda">Substancial</td>
+</tr>
+<tr>
+<td class="matriz-aiha-probabilidade">Rara</td>
+<td class="matriz-aiha-probabilidade matriz-aiha-peso">1</td>
+<td class="matriz-aiha-celula mr-aiha-trivial" title="Trivial" aria-label="Trivial"></td>
+<td class="matriz-aiha-celula mr-aiha-trivial" title="Trivial" aria-label="Trivial"></td>
+<td class="matriz-aiha-celula mr-aiha-trivial" title="Trivial" aria-label="Trivial"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="matriz-aiha-celula mr-aiha-moderado" title="Moderado" aria-label="Moderado"></td>
+<td class="mr-aiha-intoleravel"></td>
+<td class="matriz-aiha-legenda">Intolerável</td>
+</tr>
+</table>
+<p class="matriz-aiha-nota">Matriz de Risco 5×5 baseada nas estimativas de gradações de Severidade e Probabilidade da AIHA - American Industrial Hygiene Association, AS/NZS 4360 e European Commission (recomendadas pela Fundacentro).</p>
+</div>
+<div class="page matriz-classificacao-page">
+<table class="matriz-classificacao-table" aria-label="Classificação da Matriz de Riscos">
+<colgroup><col style="width:14%"><col style="width:43%"><col style="width:38%"><col style="width:5%"></colgroup>
+<tr><th class="matriz-section" colspan="4">SEVERIDADE / GRAVIDADE (CLASSIFICAÇÃO)</th></tr>
+<tr>
+<td class="mr-aiha-trivial matriz-label">Leve</td>
+<td class="matriz-desc">Não causa lesão ao trabalhador</td>
+<td class="matriz-desc">O agente é desprezível desnecessário a sua quantificação conforme literaturas usuais</td>
+<td class="matriz-peso">1</td>
+</tr>
+<tr>
+<td class="mr-aiha-toleravel matriz-label">Baixa</td>
+<td class="matriz-desc">Pode causar lesão leve sem afastamento ao trabalho. Algum caso pode apresentar apenas um aspecto de desconhecido.</td>
+<td class="matriz-desc">O agente identificado e avaliado está abaixo do nível de ação</td>
+<td class="matriz-peso">2</td>
+</tr>
+<tr>
+<td class="mr-aiha-moderado matriz-label">Moderada</td>
+<td class="matriz-desc">Pode causar lesão física reversível ou doença ocupacional com incapacidade parcial temporária para o trabalho</td>
+<td class="matriz-desc">O agente identificado e avaliado está acima do nível de ação porém abaixo do limite de tolerância</td>
+<td class="matriz-peso">3</td>
+</tr>
+<tr>
+<td class="mr-aiha-substancial matriz-label">Alta</td>
+<td class="matriz-desc">Pode causar lesão física grave, perda de membro ou doenças ocupacionais com incapacidade parcial permanente para o trabalho</td>
+<td class="matriz-desc">O agente identificado e avaliado está acima do limite de tolerância</td>
+<td class="matriz-peso">4</td>
+</tr>
+<tr>
+<td class="mr-aiha-intoleravel matriz-label">Extrema</td>
+<td class="matriz-desc">Podem causar lesão física grave, doenças ocupacionais severas causando incapacidade total permanente para o trabalho ou morte</td>
+<td class="matriz-desc">O agente identificado envolve exposição a cancerígenos, aparece nas situações aparentes de risco grave e eminente, há risco aparente de deficiência de oxigênio e quando o agente possui efeitos agudos todos LT e IDLH (concentração imediatamente perigosa à vida / saúde) e está acima do limite de tolerância</td>
+<td class="matriz-peso">5</td>
+</tr>
+<tr><th class="matriz-section" colspan="4">PROBABILIDADE / FREQUÊNCIA (CLASSIFICAÇÃO)</th></tr>
+<tr><td class="mr-aiha-trivial matriz-label">Rara</td><td class="matriz-desc" colspan="2">Menor que 20 horas / mês ou máximo 02 horas por mês</td><td class="matriz-peso">1</td></tr>
+<tr><td class="mr-aiha-toleravel matriz-label">Pouco<br>Provável</td><td class="matriz-desc" colspan="2">Menor que 40 horas / mês ou máximo 1 vez por semana</td><td class="matriz-peso">2</td></tr>
+<tr><td class="mr-aiha-moderado matriz-label">Possível</td><td class="matriz-desc" colspan="2">Entre 41 horas / mês a 140 horas / mês ou no máximo que a exposição ao dia limitado a 4 por semana</td><td class="matriz-peso">3</td></tr>
+<tr><td class="mr-aiha-substancial matriz-label">Provável</td><td class="matriz-desc" colspan="2">Maior que 140 horas / mês ou exposição diária ou mais de uma vez ao dia</td><td class="matriz-peso">4</td></tr>
+<tr><td class="mr-aiha-intoleravel matriz-label">Muito<br>Provável</td><td class="matriz-desc" colspan="2">Nenhuma atividade poderá ser realizada nestas condições</td><td class="matriz-peso">5</td></tr>
+<tr><th class="matriz-section" colspan="4">NÍVEL DE RISCO (AÇÕES A SEREM TOMADAS)</th></tr>
+<tr><td class="mr-aiha-trivial matriz-label">Trivial</td><td class="matriz-desc" colspan="3">Nenhuma ação é requerida e nenhum registro documental precisa ser atendido</td></tr>
+<tr><td class="mr-aiha-toleravel matriz-label">Tolerável</td><td class="matriz-desc" colspan="3">Nenhum controle adicional é necessário. Pode-se considerar uma solução mais econômica ou aperfeiçoamento que não imponham custos extras. A monitoração é recomendável para assegurar que os controles são mantidos</td></tr>
+<tr><td class="mr-aiha-moderado matriz-label">Moderado</td><td class="matriz-desc" colspan="3">Controle adicional é necessário. Recursos deverão ser alocados para controlar o risco. A monitoração é obrigatória para definir quais os controles que deverão ser mantidos</td></tr>
+<tr><td class="mr-aiha-substancial matriz-label">Substancial</td><td class="matriz-desc" colspan="3">O trabalho não deve ser iniciado até que o risco tenha sido reduzido ou neutralizado. Recursos consideráveis devem ser alocados para reduzir o risco. Quando o risco envolver trabalho em execução, ação urgente deve ser tomada. A monitoração é obrigatória para quantificar o risco evitando alcançar o nível de intolerável.</td></tr>
+<tr><td class="mr-aiha-intoleravel matriz-label">Intolerável</td><td class="matriz-desc" colspan="3">O trabalho não deve ser iniciado nem continuar até que o risco tenha sido reduzido. Se não for possível reduzir o risco, nem com recursos ilimitados, o trabalho tem de permanecer proibido</td></tr>
+</table>
 </div>
 <div class="page"><b>23. RESPONSABILIDADES</b>
 
@@ -700,23 +621,23 @@ A implantação do Programa de Gerenciamento de Riscos será de responsabilidade
 
 Este Programa de Gerenciamento de Riscos – PGR foi elaborado e aprovado por:
 
-Elaboração:
-
-{{RESP_NOME}}
-
-{{RESP_TITULO}}
-
-{{RESP_REGISTRO}}
-
-Aprovado:
-
-Responsável pela empresa ou Preposto
-
-Responsável por estabelecer, implementar e assegurar o cumprimento do PGR
-
-<div class="doc-p"><b>{{RAZAO_SOCIAL}}</b></div>
-
-{{CIDADE}}, {{DATA_ASSINATURA}}.
+<div class="assinaturas-pgr">
+<div class="assinatura-local-data">{{CIDADE}}, {{DATA_ASSINATURA}}.</div>
+<div class="assinatura-grade">
+<div class="assinatura-caixa">
+<div class="assinatura-linha"></div>
+<div class="assinatura-nome">{{RESP_NOME}}</div>
+<div class="assinatura-detalhe">{{RESP_TITULO}}<br>{{RESP_REGISTRO}}</div>
+<div class="assinatura-funcao">Responsável pela elaboração</div>
+</div>
+<div class="assinatura-caixa">
+<div class="assinatura-linha"></div>
+<div class="assinatura-nome">Responsável pela empresa ou Preposto</div>
+<div class="assinatura-detalhe">{{RAZAO_SOCIAL}}</div>
+<div class="assinatura-funcao">Responsável por estabelecer, implementar e assegurar o cumprimento do PGR</div>
+</div>
+</div>
+</div>
 </div>
 <div class="page"><b>26. ANEXOS</b>
 
@@ -738,9 +659,9 @@ ANEXO VIII – DIVULGAÇÃO DO INVENTÁRIO DE RISCOS E AS MEDIDAS DE PREVENÇÃO
 
 ANEXO IX – PRESTAÇÃO DE INFORMAÇÕES DIGIAIS E DIGITALIZAÇÃO DE DOCUMENTOS
 
-ANEXO X – REGISTROS E INFORMAÇÕES RELATIVAS AO LEVANTAMENTO E MAPEAMENTO DOS FATORES PSICOSSOCIAIS RELACIONADOS AO TRABALHO COM PARTICIPAÇÃO DOS EMPREGADOS.
-
-ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI
+ANEXO X – REGISTROS E INFORMAÇÕES RELATIVAS AO LEVANTAMENTO E MAPEAMENTO DOS FATORES PSICOSSOCIAIS RELACIONADOS AO TRABALHO COM PARTICIPAÇÃO DOS EMPREGADOS.{{BLOCK:referenciaAnexoXI}}
+</div>
+<div class="page"><b>ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI</b>
 
 FUNÇÕES
 
@@ -1260,7 +1181,4 @@ com outras
 áreas, manter
 
 Obs.: As ações citadas acima devem ser consideradas como referência proporcional a cada nível de risco identificado pelo método, havendo oportunidade também para inclusão de ações não citadas anteriormente.
-</div>
-
-INSERIR GRAFICO DOS FATORES PSICOSSOCIAIS
-
+</div>{{BLOCK:anexox}}{{BLOCK:anexoxi}}

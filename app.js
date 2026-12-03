@@ -12,7 +12,7 @@ const DOCS = {
     template: "pgr_nr01",
     vigenciaMeses: 24,
     labelVig: "2 anos",
-    temCargos: true,  podeAnexo: false, rodape3: true,
+    temCargos: true,  podeAnexo: true, rodape3: true,
     acoesPadrao: [
       "Elaboração do PGR (NR-1)",
       "Divulgação do inventário de riscos ocupacionais e as medidas de prevenção do plano de ação do PGR",
@@ -167,6 +167,7 @@ const UNIDADES_RODAPE = [
 ];
 
 /* ---------------- Estado ---------------- */
+const DESCRICAO_AMBIENTE_PADRAO = "Ediﬁcação com paredes de alvenaria, cobertura em telhado cerâmico, iluminação natural e artiﬁcial, ventilação natural e artiﬁcial com uso de ventiladores.";
 let state = {
   doc: null,
   empresa: {
@@ -183,8 +184,10 @@ let state = {
     razaoSocial:"", cnpj:"", endereco:"", cidade:"", responsavel:"", telefone:"", email:"",
   },
   cargos: [],
+  planoAcao: null, // null: ainda não inicializado; []: usuário removeu todas as linhas
   acoes: [],
-  anexos: [], // data URLs
+  anexos: [], // Anexo X: até 10 data URLs
+  anexosArt: [], // Anexo XI: até 2 data URLs
   revisoes: [], // histórico de revisões da capa: [{rev, data, historico, elaborado}]
 };
 
@@ -193,6 +196,14 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+function aplicarDescricaoAmbientePadrao() {
+  (state.cargos || []).forEach(c => {
+    if (typeof c.descAmbiente !== "string" || !c.descAmbiente.trim()) {
+      c.descAmbiente = DESCRICAO_AMBIENTE_PADRAO;
+    }
+  });
+}
 
 function toast(msg, type) {
   const t = $("#toast");
@@ -215,6 +226,7 @@ function load() {
     if (raw) {
       const s = JSON.parse(raw);
       state = Object.assign(state, s);
+      aplicarDescricaoAmbientePadrao();
       // Migração: Unidade/Obra/Contrato passou para a empresa cliente
       if (!state.empresa.unidade && state.docInfo && state.docInfo.unidade) {
         state.empresa.unidade = state.docInfo.unidade;
@@ -243,6 +255,7 @@ $$("#tabs .tab").forEach(btn => {
     $$(".panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
     $("#panel-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "plano") renderPlanoAcao();
     if (btn.dataset.tab === "cronograma") renderCronograma();
     if (btn.dataset.tab === "anexo") renderAnexo();
     if (btn.dataset.tab === "gerar") { renderResumo(); renderRevisoes(); }
@@ -258,6 +271,7 @@ $$(".doc-card").forEach(card => {
 });
 
 function selectDoc(key) {
+  const docAnterior = state.doc;
   state.doc = key;
   const d = DOCS[key];
   $$(".doc-card").forEach(c => c.classList.toggle("selected", c.dataset.doc === key));
@@ -269,17 +283,20 @@ function selectDoc(key) {
   }
   $("#dataElaboracao").value = state.docInfo.dataElaboracao;
   $("#cronoDataElab").value = state.docInfo.dataElaboracao;
-  // Ações padrão se não houver
-  if (!state.acoes.length || state.acoes.length !== d.acoesPadrao.length) {
+  // Ações padrão na primeira seleção ou ao trocar de modelo. Ao reabrir o mesmo
+  // projeto, preserva inclusões, exclusões e demais edições do cronograma.
+  if (docAnterior !== key || !state.acoes.length) {
     state.acoes = d.acoesPadrao.map((nome, i) => makeAcao(i + 1, nome));
   }
+  inicializarPlanoAcao();
   save();
   const info = $("#modeloInfo");
   info.hidden = false;
   info.innerHTML = `<b>Modelo selecionado:</b> ${esc(d.nome)} — vigência ${esc(d.labelVig)} (${d.vigenciaMeses} meses no cronograma). ` +
     (d.temCargos ? "Cargos, riscos e exames: sim." : "Cargos, riscos e exames: não aplicado (matriz de riscos fixa do modelo).") +
-    (d.podeAnexo ? " <b>Anexo X com imagens: disponível.</b>" : "");
+    (d.podeAnexo ? " <b>Anexos X e XI com imagens: disponíveis.</b>" : "");
   renderResponsavelTecnico();
+  renderPlanoAcao();
   renderCronograma();
   toast("Modelo " + d.nome + " selecionado", "ok");
 }
@@ -599,20 +616,24 @@ $("#btnAdicionarCargo").addEventListener("click", () => {
 function newCargo() {
   return {
     id: uid(),
-    cargo: "", função: "", setor: "", local: "",
+    cargo: "", função: "", setor: "", local: "Matriz",
     numMasc: 1, numFem: 0,
-    descAmbiente: "", descAtividades: "", horário: "",
+    descAmbiente: DESCRICAO_AMBIENTE_PADRAO, descAtividades: "", horário: "",
     riscos: [], exames: [],
   };
 }
+const CODIGO_ESOCIAL_RISCO_PADRAO = "09.01.00";
+const FONTES_CIRCUNSTANCIAS_PADRAO = "Desenvolvimento das atividades específicas da atribuição do cargo";
+const LESOES_AGRAVOS_PADRAO = "Análise especifica";
 function newRisco() {
-  return { agente:"", codigoEsical:"", grupo:"", tipoDeRisco:"", tipoDeExposicao:"", focoExame:"", lesoesAgravos:"", fontesCircunstancias:"", controlesExistentes:"", classificacao:"" };
+  return { agente:"", codigoEsical:CODIGO_ESOCIAL_RISCO_PADRAO, grupo:"", tipoDeRisco:"", tipoDeExposicao:"", focoExame:"", lesoesAgravos:"", fontesCircunstancias:"", controlesExistentes:"", classificacao:"", meioAbsorcaoOrganismo:"", quantificacao:"", probabilidadeFrequencia:"", severidadeGravidade:"", nivelClassificacaoRisco:"" };
 }
 function newExame() {
   return { exame:"", codigoEsical:"", admissao:"", periodico:"", retorno:"", mudanca:"", demissao:"" };
 }
 
 /* Classes de cor para a célula de classificação (UI e documento) */
+const RISK_CLASS_ORDER = ["FÍSICOS", "QUÍMICOS", "BIOLÓGICOS", "ERGONÔMICOS", "ACIDENTES"];
 const CLASS_COLORS = {
   "FÍSICOS":   "#0F7A45",  /* verde */
   "QUÍMICOS":  "#C0392B",  /* vermelho */
@@ -620,6 +641,46 @@ const CLASS_COLORS = {
   "ERGONÔMICOS":"#E8A33D", /* amarelo */
   "ACIDENTES": "#1F6FEB",  /* azul */
 };
+const MEIOS_ABSORCAO = [
+  "Corpo inteiro",
+  "Mãos e Braços",
+  "Ondas sonoras",
+  "Possíveis acidentes no decorrer das atividades do cargo",
+  "Sobrecarga muscular em posturas inadequadas",
+  "Via cutânea",
+  "Vias aéreas",
+  "Vias aéreas e cutânea",
+];
+const MEIO_ABSORCAO_MANUAL = "__preencher_manualmente__";
+function meioAbsorcaoOptions(valor) {
+  const manual = valor && !MEIOS_ABSORCAO.includes(valor);
+  return `<option value="">Selecione</option>` + MEIOS_ABSORCAO.map(opcao =>
+    `<option value="${esc(opcao)}" ${valor === opcao ? "selected" : ""}>${esc(opcao)}</option>`
+  ).join("") + `<option value="${MEIO_ABSORCAO_MANUAL}" ${manual ? "selected" : ""}>Preencher manualmente</option>`;
+}
+const QUANTIFICACOES = ["À ser realizadas", "Qualitativo"];
+const QUANTIFICACAO_MANUAL = "__preencher_manualmente__";
+function quantificacaoOptions(valor) {
+  const manual = valor && !QUANTIFICACOES.includes(valor);
+  return `<option value="">Selecione</option>` + QUANTIFICACOES.map(opcao =>
+    `<option value="${esc(opcao)}" ${valor === opcao ? "selected" : ""}>${esc(opcao)}</option>`
+  ).join("") + `<option value="${QUANTIFICACAO_MANUAL}" ${manual ? "selected" : ""}>Preencher manualmente</option>`;
+}
+const FOCOS_EXAME_CLINICO = [
+  "Alergias",
+  "Análise específica",
+  "Distúrbios osteomusculares",
+  "Queimaduras",
+  "Sistema auditivo",
+  "Sistema respiratório",
+];
+const FOCO_EXAME_MANUAL = "__preencher_manualmente__";
+function focoExameOptions(valor) {
+  const manual = valor && !FOCOS_EXAME_CLINICO.includes(valor);
+  return `<option value="">Selecione</option>` + FOCOS_EXAME_CLINICO.map(opcao =>
+    `<option value="${esc(opcao)}" ${valor === opcao ? "selected" : ""}>${esc(opcao)}</option>`
+  ).join("") + `<option value="${FOCO_EXAME_MANUAL}" ${manual ? "selected" : ""}>Preencher manualmente</option>`;
+}
 function classBg(cls) {
   if (!cls) return "#fff";
   return CLASS_COLORS[cls.trim().toUpperCase()] || "#fff";
@@ -630,7 +691,7 @@ function classCell(cls) {
   return "class-" + key;
 }
 function classOptions(valor) {
-  const opts = ["FÍSICOS", "QUÍMICOS", "BIOLÓGICOS", "ERGONÔMICOS", "ACIDENTES", ""];
+  const opts = RISK_CLASS_ORDER.concat("");
   let out = "";
   opts.forEach(o => {
     const sel = (o === valor) ? "selected" : "";
@@ -643,8 +704,22 @@ function classOptions(valor) {
 function classificacaoDe(r) {
   if (r.classificacao && r.classificacao.trim()) return r.classificacao.trim().toUpperCase();
   const t = (r.tipoDeRisco || "").trim().toUpperCase();
-  const validos = ["FÍSICOS","QUÍMICOS","BIOLÓGICOS","ERGONÔMICOS","ACIDENTES"];
-  return validos.includes(t) ? t : "";
+  return RISK_CLASS_ORDER.includes(t) ? t : "";
+}
+/* Ordena cada planilha pela classificação do risco. A posição original é
+   usada como desempate para preservar a ordem dos agentes da mesma classe;
+   riscos sem classificação válida ficam ao final. Os índices originais são
+   mantidos para que edição e exclusão continuem alterando o item correto. */
+function riscosPorClassificacao(riscos) {
+  return (riscos || [])
+    .map((risco, indice) => ({ risco, indice }))
+    .sort((a, b) => {
+      const posA = RISK_CLASS_ORDER.indexOf(classificacaoDe(a.risco));
+      const posB = RISK_CLASS_ORDER.indexOf(classificacaoDe(b.risco));
+      const ordemA = posA === -1 ? RISK_CLASS_ORDER.length : posA;
+      const ordemB = posB === -1 ? RISK_CLASS_ORDER.length : posB;
+      return ordemA - ordemB || a.indice - b.indice;
+    });
 }
 
 /* Reconstrói linhas de texto de uma página do pdf.js agrupando itens pela
@@ -721,8 +796,37 @@ async function onPdfUpload(e) {
 /* Heuristic parser for dirceu system PDFs (best-effort, editable).
    Opera sobre linhas para preservar agrupamento de checkmarks/riscos. */
 function parsePdfText(text) {
-  const lines = text.split(/\r?\n/).map(l => l.replace(/[ \t]+/g, " ").trim());
+  // O pdf.js pode reunir dois agentes na mesma linha quando compartilham a
+  // coordenada Y. Separa essas ocorrências antes de identificar os blocos.
+  const lines = text.split(/\r?\n/)
+    .flatMap(l => l.split(/(?=\uf0c8\s+)/))
+    .map(l => l.replace(/[ \t]+/g, " ").trim());
   const cargos = [];
+  const chaveRisco = r => (r.agente || "").trim().toUpperCase().replace(/\s+/g, " ") + "|" +
+    (r.tipoDeRisco || "").trim().toUpperCase();
+  const camposRisco = Object.keys(newRisco())
+    .filter(campo => !["agente", "tipoDeRisco"].includes(campo))
+    .concat(["metodologia", "descricaoAgente"]);
+  const mesclarRisco = (base, novo) => {
+    for (const campo of camposRisco) {
+      const atual = base[campo];
+      const valorNovo = novo[campo];
+      if (valorNovo === undefined || valorNovo === null || String(valorNovo).trim() === "") continue;
+      const vazio = atual === undefined || atual === null || String(atual).trim() === "";
+      if (campo === "codigoEsical") {
+        // O código padrão não pode impedir a cópia de um código real de outro bloco.
+        if (vazio || (atual === CODIGO_ESOCIAL_RISCO_PADRAO && valorNovo !== CODIGO_ESOCIAL_RISCO_PADRAO)) {
+          base[campo] = valorNovo;
+        }
+      } else if (vazio) {
+        base[campo] = valorNovo;
+      } else if (campo === "controlesExistentes" && String(valorNovo).includes(String(atual)) &&
+        String(valorNovo).length > String(atual).length) {
+        // Completa, por exemplo, os danos já existentes com as medidas do outro bloco.
+        base[campo] = valorNovo;
+      }
+    }
+  };
 
   // Índices de início de bloco de cargo: linha que começa com "CARGO "
   // (exclui o índice de conteúdo, que não começa com "CARGO <letras>")
@@ -744,6 +848,7 @@ function parsePdfText(text) {
   // Marcadores de sub-seção dentro de um bloco de cargo
   const isSec = (l) =>
     l.startsWith("CONTROLE MÉDICO -") ||
+    /^AMBIENTES LEVANTADOS\b/i.test(l) ||
     l.startsWith("Ambientes:") || l.startsWith("Empregados:") ||
     l.startsWith("Atividades:") || l.startsWith("IQCT:") ||
     l.startsWith("RISCOS ") || l.startsWith("INVENTÁRIO DE RISCOS ") ||
@@ -767,7 +872,7 @@ function parsePdfText(text) {
     const headM = head.match(/^CARGO\s+(.+?)\s+-\s+(.+)$/i);
     if (!headM) return;
     const cargoName = headM[1].trim();
-    const funcao = headM[2].trim();
+    // O texto depois do " - " é o CBO. O setor vem da seção "Ambientes:".
 
     // Divide o bloco em sub-seções
     const secIdx = [];
@@ -782,7 +887,6 @@ function parsePdfText(text) {
 
     const c = newCargo();
     c.cargo = cargoName;     // nome do cargo (antes do " - ")
-    c.setor = funcao;        // setor/ambiente (depois do " - ")
 
     // Campos do bloco. O label e o valor podem estar na mesma linha
     // (pdf.js costuma juntar "Empregados: 3 pessoas..." em uma linha).
@@ -792,13 +896,46 @@ function parsePdfText(text) {
       const following = sec.lines.slice(1).join(" ").trim();
       return (restOfFirst + " " + following).replace(/\s+/g, " ").trim();
     };
-    const labelRe = /^(Ambientes:|Empregados:|Atividades:|IQCT:|CONTROLE MÉDICO|RISCOS |INVENTÁRIO DE RISCOS )/i;
+    const labelRe = /^(AMBIENTES LEVANTADOS\b|Ambientes:|Empregados:|Atividades:|IQCT:|CONTROLE MÉDICO|RISCOS |INVENTÁRIO DE RISCOS )/i;
     const introRe = /Abaixo estão listados|dados técnicos|ambientes e os riscos|cargo estão expostos/i;
+    let descricaoAmbientePdf = "";
+    const rotuloDescricaoAmbiente = /descri[cç][aã]o do ambiente(?: de trabalho)?\s*:/i;
+    const separadoresDescricaoAmbiente = /AMBIENTES LEVANTADOS\b|Ambientes:|Empregados:|Atividades:|IQCT:|CONTROLE MÉDICO -|RISCOS (?:FÍSICOS|QUÍMICOS|BIOLÓGICOS|ERGONÔMICOS|ACIDENTES)\b|INVENTÁRIO DE RISCOS |CRONOGRAMA/i;
+    const lerDescricaoAmbiente = linhas => {
+      const valores = [];
+      let capturando = false;
+      for (const linha of linhas) {
+        const rotulo = linha.match(rotuloDescricaoAmbiente);
+        if (rotulo) {
+          if (capturando) break;
+          capturando = true;
+          const trecho = linha.slice(rotulo.index + rotulo[0].length);
+          const proximo = trecho.match(separadoresDescricaoAmbiente);
+          const valor = (proximo ? trecho.slice(0, proximo.index) : trecho).trim();
+          if (valor) valores.push(valor);
+          if (proximo) break;
+          continue;
+        }
+        if (!capturando) continue;
+        const proximo = linha.match(separadoresDescricaoAmbiente);
+        const valor = (proximo ? linha.slice(0, proximo.index) : linha).trim();
+        if (valor) valores.push(valor);
+        if (proximo) break;
+      }
+      return valores.join(" ").replace(/\s+/g, " ").trim();
+    };
     for (let si = 0; si < sections.length; si++) {
       const sec = sections[si];
-      if (sec.key.startsWith("Ambientes:")) {
+      if (/^AMBIENTES LEVANTADOS\b/i.test(sec.key)) {
+        const valor = lerDescricaoAmbiente(sec.lines);
+        if (valor) descricaoAmbientePdf = valor;
+      } else if (sec.key.startsWith("Ambientes:")) {
         const val = secValue(sec, "Ambientes:");
-        if (val) c.descAmbiente = val.replace(/\s*\(Ambiente Principal\)\s*/i, "").trim();
+        if (val) {
+          const ambiente = val.replace(/\(Ambiente Principal\)/gi, "").replace(/\s+/g, " ").trim();
+          c.setor = ambiente;
+          c.descAmbiente = ambiente;
+        }
       } else if (sec.key.startsWith("Empregados:")) {
         const val = secValue(sec, "Empregados:");
         const h = val.match(/(\d+)\s*homens/i);
@@ -811,7 +948,8 @@ function parsePdfText(text) {
         // label + linhas seguintes, e prepend a linha anterior se for texto de atividade.
         let val = secValue(sec, "Atividades:");
         const startK = secIdx[si];
-        if (startK > 0) {
+        const secaoAnterior = sections[si - 1];
+        if (startK > 0 && !(secaoAnterior && /^AMBIENTES LEVANTADOS\b/i.test(secaoAnterior.key))) {
           const prev = block[startK - 1];
           if (prev && !labelRe.test(prev) && !introRe.test(prev) && prev.length > 10) {
             val = (prev + " " + val).replace(/\s+/g, " ").trim();
@@ -826,6 +964,7 @@ function parsePdfText(text) {
         }
       }
     }
+    if (descricaoAmbientePdf) c.descAmbiente = descricaoAmbientePdf;
 
     // Exames do cargo: varre o bloco todo (cabeçalho, Atividades, CONTROLE MÉDICO)
     const examNames = [];
@@ -897,37 +1036,127 @@ function parsePdfText(text) {
     }
 
     // Riscos: sub-seções RISCOS <CAT> / INVENTÁRIO DE RISCOS <CAT>
-    const seen = new Set();
+    const riscosPorChave = new Map();
     for (const sec of sections) {
       if (!(sec.key.startsWith("RISCOS ") || sec.key.startsWith("INVENTÁRIO DE RISCOS "))) continue;
       let cat = sec.key.replace(/^(RISCOS|INVENTÁRIO DE RISCOS)\s+/i, "");
       cat = cat.replace(/\s+-\s+.*$/, "").trim();
       const tipo = catMap[cat] || cat.toUpperCase();
 
-      // Agentes: "\uf0c8 <Risco>"
+      // Agentes: "\uf0c8 <Risco>". Cada leitura é limitada à próxima marca
+      // para que fontes, danos e controles não sejam misturados entre riscos.
+      const rotuloNivelRisco = "Nível do Risco\\s*:";
+      const separadoresRisco = [
+        "Exposição:", "Perigos, fontes e circunstâncias:",
+        "Medidas administrativas ou de organização do trabalho:",
+        "Medidas? de Prevenção:", "Possíveis danos à saúde:",
+        "Metodologia:", "Descrição do Agente(?: Nocivo)?:",
+        "Probabilidade:", "Severidade:", rotuloNivelRisco,
+      ].join("|");
+      const valorCampo = (texto, rotulo) => {
+        const re = new RegExp(rotulo + "(.*?)(?=\\s+(?:" + separadoresRisco + ")|$)", "i");
+        const m = texto.match(re);
+        return m ? m[1].replace(/\s+/g, " ").trim() : "";
+      };
+      const nomeSemESocial = texto => texto.replace(/\s*eSocial:?(?:\s+(?:\d{2}\.){2,3}\d{2,3})?\s*$/i, "").trim();
+      const dadosDoAgente = texto => {
+        const inicio = texto.match(new RegExp("\\s+(?:" + separadoresRisco + ")", "i"));
+        return (inicio ? texto.slice(0, inicio.index) : texto).trim();
+      };
+      const normalizarRisco = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+      const niveisRiscoPdf = ["Trivial", "Tolerável", "Moderado", "Substancial", "Intolerável"];
+      const apenasNivelRisco = texto => {
+        const encontrado = (texto || "").match(/\b(Trivial|Toler[aá]vel|Moderado|Substancial|Intoler[aá]vel)\b/i);
+        if (!encontrado) return "";
+        const chave = normalizarRisco(encontrado[1]);
+        return niveisRiscoPdf.find(nivel => normalizarRisco(nivel) === chave) || "";
+      };
+      const nomesRiscosCargo = Array.from(new Set(block.filter(l => /^\uf0c8\s+/.test(l))
+        .map(l => normalizarRisco(nomeSemESocial(dadosDoAgente(l.replace(/^\uf0c8\s+/, ""))))).filter(Boolean)))
+        .sort((a, b) => b.length - a.length);
+      const linhaSoContemRiscos = texto => {
+        let restante = " " + normalizarRisco(texto) + " ";
+        for (const nome of nomesRiscosCargo) {
+          const alvo = " " + nome + " ";
+          while (restante.includes(alvo)) restante = restante.replace(alvo, " ");
+        }
+        // Conectivos e pontuação entre nomes não transformam a linha em descrição.
+        restante = restante.replace(/\bE\b/g, "");
+        return !restante.replace(/[^A-Z0-9]/g, "");
+      };
+      const separadoresFontes = [
+        "Exposição:", "Medidas administrativas ou de organização do trabalho:",
+        "Medidas? de Prevenção:", "Possíveis danos à saúde:", "Metodologia:",
+        "Descrição do Agente(?: Nocivo)?:", "Probabilidade:", "Severidade:", rotuloNivelRisco,
+      ].join("|");
+      const valorFontes = linhas => {
+        const valores = [];
+        let capturando = false;
+        for (let indice = 0; indice < linhas.length; indice++) {
+          const linha = linhas[indice];
+          if (indice > 0 && /^\uf0c8\s+/.test(linha)) break;
+          let trecho = linha;
+          const rotulo = trecho.match(/Perigos, fontes e circunstâncias:/i);
+          if (rotulo) {
+            if (capturando) break;
+            capturando = true;
+            trecho = trecho.slice(rotulo.index + rotulo[0].length);
+          }
+          if (!capturando) continue;
+          const proximo = trecho.match(new RegExp("(?:" + separadoresFontes + ")", "i"));
+          let encerrar = false;
+          if (proximo) {
+            trecho = trecho.slice(0, proximo.index);
+            encerrar = true;
+          }
+          trecho = trecho.trim();
+          if (trecho && !linhaSoContemRiscos(trecho)) valores.push(trecho);
+          if (encerrar) break;
+        }
+        return valores.join(" ").replace(/\s+/g, " ").trim();
+      };
       for (let k = 0; k < sec.lines.length; k++) {
         const am = sec.lines[k].match(/^\uf0c8\s+(.+)$/);
         if (!am) continue;
-        // remove sufixo "eSocial <código>" que o pdf.js costuma juntar ao agente
-        let agente = am[1].trim().replace(/\s*eSocial\s+\d{2}\.\d{2}\.\d{3}\s*$/i, "").trim();
+        const linhaAgente = am[1].trim();
+        // Os campos podem começar na mesma linha do agente. O nome e o código
+        // são lidos somente no trecho anterior ao primeiro rótulo de campo.
+        const dadosAgente = dadosDoAgente(linhaAgente);
+        const codigoEncontrado = dadosAgente.match(/\s+eSocial:?\s+((?:\d{2}\.){2,3}\d{2,3})\s*$/i);
+        // Remove o sufixo eSocial com ou sem código, sem alterar o nome do agente.
+        const agente = nomeSemESocial(dadosAgente);
         if (/^PCMSO|^PGR|CEP:|CNPJ:|Telefone:|E-mail:|Programa/i.test(agente)) continue;
         if (agente.length < 2) continue;
 
         const r = newRisco();
         r.agente = agente;
         r.tipoDeRisco = tipo;
+        if (codigoEncontrado) r.codigoEsical = codigoEncontrado[1];
 
-        // Texto após o agente até a próxima marca
-        const rest = sec.lines.slice(k).join(" ");
-        const pf = rest.match(/Perigos, fontes e circunstâncias:\s*(.+?)(?=\s+(?:Metodologia:|Descrição do Agente|Probabilidade:|Severidade:|Nível do Risco))/i);
-        if (pf) r.fontesCircunstancias = pf[1].trim();
-        const mm = rest.match(/Metodologia:\s*(.+?)(?=\.?\s*(?:Descrição do Agente|Probabilidade|Severidade|Nível))/i);
-        if (mm) r.metodologia = mm[1].trim();
-        const dm = rest.match(/Descrição do Agente Nocivo:\s*(.+?)(?=\.?\s*(?:Probabilidade|Severidade|Nível))/i);
-        if (dm) r.descricaoAgente = dm[1].trim();
+        const proximoAgente = sec.lines.slice(k + 1).findIndex(l => /^\uf0c8\s+/.test(l));
+        const fim = proximoAgente < 0 ? sec.lines.length : k + 1 + proximoAgente;
+        const rest = sec.lines.slice(k, fim).join(" ");
+        const danos = valorCampo(rest, "Possíveis danos à saúde:");
+        const medidas = valorCampo(rest, "Medidas administrativas ou de organização do trabalho:");
+        r.lesoesAgravos = danos;
+        r.fontesCircunstancias = valorFontes(sec.lines.slice(k, fim));
+        r.controlesExistentes = [medidas, danos].filter(Boolean).join(" ");
+        r.tipoDeExposicao = valorCampo(rest, "Exposição:");
+        r.probabilidadeFrequencia = valorCampo(rest, "Probabilidade:");
+        r.severidadeGravidade = valorCampo(rest, "Severidade:");
+        r.nivelClassificacaoRisco = apenasNivelRisco(valorCampo(rest, rotuloNivelRisco));
+        r.metodologia = valorCampo(rest, "Metodologia:");
+        r.descricaoAgente = valorCampo(rest, "Descrição do Agente(?: Nocivo)?:");
 
-        const key = r.agente + "|" + r.tipoDeRisco;
-        if (!seen.has(key)) { seen.add(key); c.riscos.push(r); }
+        const key = chaveRisco(r);
+        const existente = riscosPorChave.get(key);
+        if (!existente) {
+          riscosPorChave.set(key, r);
+          c.riscos.push(r);
+        } else {
+          mesclarRisco(existente, r);
+        }
       }
     }
 
@@ -944,21 +1173,43 @@ function parsePdfText(text) {
     if (!key) continue;
     if (byName.has(key)) {
       const base = byName.get(key);
-      // riscos: union por agente+tipoDeRisco
-      const seenR = new Set(base.riscos.map(r => r.agente + "|" + r.tipoDeRisco));
+      // Riscos: une por agente+tipo e completa campos vazios com outras
+      // ocorrências do mesmo risco em PCMSO/PGR ou em arquivos diferentes.
+      const porRisco = new Map(base.riscos.map(r => [chaveRisco(r), r]));
       for (const r of c.riscos) {
-        const k = r.agente + "|" + r.tipoDeRisco;
-        if (!seenR.has(k)) { seenR.add(k); base.riscos.push(r); }
+        const k = chaveRisco(r);
+        const existente = porRisco.get(k);
+        if (!existente) {
+          porRisco.set(k, r);
+          base.riscos.push(r);
+        } else {
+          mesclarRisco(existente, r);
+        }
       }
       // exames: complementa se a base não tem
       if (!base.exames.length && c.exames.length) base.exames = c.exames;
       // campos vazios na base são preenchidos pela cópia
-      if (!base.descAmbiente && c.descAmbiente) base.descAmbiente = c.descAmbiente;
+      if (!base.setor && c.setor) base.setor = c.setor;
+      const descricaoNova = c.descAmbiente && c.descAmbiente !== DESCRICAO_AMBIENTE_PADRAO;
+      const descricaoBaseSubstituivel = !base.descAmbiente || base.descAmbiente === DESCRICAO_AMBIENTE_PADRAO || base.descAmbiente === base.setor;
+      if (descricaoNova && descricaoBaseSubstituivel) base.descAmbiente = c.descAmbiente;
       if (!base.descAtividades && c.descAtividades) base.descAtividades = c.descAtividades;
       if (!base.numMasc && c.numMasc) base.numMasc = c.numMasc;
       if (!base.numFem && c.numFem) base.numFem = c.numFem;
     } else {
       byName.set(key, c);
+    }
+  }
+  // Aplica os fallbacks somente após todas as mesclagens: os dados reais de
+  // qualquer ocorrência do risco sempre prevalecem sobre os textos padrão.
+  for (const cargo of byName.values()) {
+    for (const risco of cargo.riscos) {
+      if (!String(risco.fontesCircunstancias || "").trim()) {
+        risco.fontesCircunstancias = FONTES_CIRCUNSTANCIAS_PADRAO;
+      }
+      if (!String(risco.lesoesAgravos || "").trim()) {
+        risco.lesoesAgravos = LESOES_AGRAVOS_PADRAO;
+      }
     }
   }
   return Array.from(byName.values());
@@ -990,13 +1241,17 @@ function renderCargos() {
       </div>
       <div class="cargo-sub">
         <h4>Riscos ocupacionais</h4>
-        <table class="data">
-          <thead><tr>
-            <th style="width:12%">Classificação</th><th>Agente / perigo</th><th>Cód. Esocial</th><th>Grupo</th><th>Tipo de risco</th>
-            <th>Tipo de exposição</th><th>Foco do exame</th><th>Lesões e agravos</th><th>Fontes / causas</th><th>Controles</th><th></th>
-          </tr></thead>
-          <tbody id="riscos-${c.id}"></tbody>
-        </table>
+        <div class="riscos-table-wrap">
+          <table class="data riscos-data">
+            <thead><tr>
+              <th>Grupo</th><th>Perigo ou Fator de Risco</th><th>Lesões e Agravos</th><th>Cód. eSocial</th>
+              <th>Fontes e Circunstâncias (Causas)</th><th>Controle Existentes</th><th>Meio de Absorção pelo Organismo</th>
+              <th>Exposição</th><th>Quantificação</th><th>Probabilidade/Frequência</th>
+              <th>Severidade/Gravidade</th><th>Nível e Classificação do Risco</th><th>Foco do Exame Clínico</th><th></th>
+            </tr></thead>
+            <tbody id="riscos-${c.id}"></tbody>
+          </table>
+        </div>
         <button class="icon-btn" data-add-risco="${c.id}">+ Risco</button>
       </div>
       <div class="cargo-sub">
@@ -1040,27 +1295,56 @@ function renderRiscos(c) {
   const tb = $("#riscos-" + c.id);
   if (!tb) return;
   tb.innerHTML = "";
-  c.riscos.forEach((r, i) => {
+  riscosPorClassificacao(c.riscos).forEach(({ risco: r, indice: i }) => {
     const tr = document.createElement("tr");
+    const meioAtual = r.meioAbsorcaoOrganismo || "";
+    const meioManual = !!meioAtual && !MEIOS_ABSORCAO.includes(meioAtual);
+    const quantificacaoAtual = r.quantificacao || "";
+    const quantificacaoManual = !!quantificacaoAtual && !QUANTIFICACOES.includes(quantificacaoAtual);
+    const focoAtual = r.focoExame || "";
+    const focoManual = !!focoAtual && !FOCOS_EXAME_CLINICO.includes(focoAtual);
     tr.innerHTML = `
       <td class="class-cell ${classCell(classificacaoDe(r))}"><select data-r="${c.id}:${i}" data-rf="classificacao">${classOptions(classificacaoDe(r))}</select></td>
       <td><input data-r="${c.id}:${i}" data-rf="agente" value="${esc(r.agente)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="codigoEsical" value="${esc(r.codigoEsical)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="grupo" value="${esc(r.grupo)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="tipoDeRisco" value="${esc(r.tipoDeRisco)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="tipoDeExposicao" value="${esc(r.tipoDeExposicao)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="focoExame" value="${esc(r.focoExame)}"></td>
       <td><input data-r="${c.id}:${i}" data-rf="lesoesAgravos" value="${esc(r.lesoesAgravos)}"></td>
+      <td><input data-r="${c.id}:${i}" data-rf="codigoEsical" value="${esc(r.codigoEsical)}"></td>
       <td><input data-r="${c.id}:${i}" data-rf="fontesCircunstancias" value="${esc(r.fontesCircunstancias)}"></td>
       <td><input data-r="${c.id}:${i}" data-rf="controlesExistentes" value="${esc(r.controlesExistentes)}"></td>
+      <td><select data-r="${c.id}:${i}" data-rf="meioAbsorcaoOrganismo" data-meio-select data-opcao-manual="${MEIO_ABSORCAO_MANUAL}" aria-label="Meio de Absorção pelo Organismo">${meioAbsorcaoOptions(meioAtual)}</select><input data-r="${c.id}:${i}" data-rf="meioAbsorcaoOrganismo" data-meio-manual data-entrada-manual aria-label="Meio de Absorção pelo Organismo (preenchimento manual)" value="${esc(meioManual ? meioAtual : "")}" placeholder="Digite o meio de absorção" style="${meioManual ? "" : "display:none"};margin-top:4px" ${meioManual ? "" : "disabled"}></td>
+      <td><input data-r="${c.id}:${i}" data-rf="tipoDeExposicao" value="${esc(r.tipoDeExposicao)}"></td>
+      <td><select data-r="${c.id}:${i}" data-rf="quantificacao" data-quantificacao-select data-opcao-manual="${QUANTIFICACAO_MANUAL}" aria-label="Quantificação">${quantificacaoOptions(quantificacaoAtual)}</select><input data-r="${c.id}:${i}" data-rf="quantificacao" data-quantificacao-manual data-entrada-manual aria-label="Quantificação (preenchimento manual)" value="${esc(quantificacaoManual ? quantificacaoAtual : "")}" placeholder="Digite a quantificação" style="${quantificacaoManual ? "" : "display:none"};margin-top:4px" ${quantificacaoManual ? "" : "disabled"}></td>
+      <td><input data-r="${c.id}:${i}" data-rf="probabilidadeFrequencia" value="${esc(r.probabilidadeFrequencia)}"></td>
+      <td><input data-r="${c.id}:${i}" data-rf="severidadeGravidade" value="${esc(r.severidadeGravidade)}"></td>
+      <td><input data-r="${c.id}:${i}" data-rf="nivelClassificacaoRisco" value="${esc(r.nivelClassificacaoRisco)}"></td>
+      <td><select data-r="${c.id}:${i}" data-rf="focoExame" data-foco-exame-select data-opcao-manual="${FOCO_EXAME_MANUAL}" aria-label="Foco do Exame Clínico">${focoExameOptions(focoAtual)}</select><input data-r="${c.id}:${i}" data-rf="focoExame" data-foco-exame-manual data-entrada-manual aria-label="Foco do Exame Clínico (preenchimento manual)" value="${esc(focoManual ? focoAtual : "")}" placeholder="Digite o foco do exame clínico" style="${focoManual ? "" : "display:none"};margin-top:4px" ${focoManual ? "" : "disabled"}></td>
       <td><button class="row-del" data-delr="${c.id}:${i}">×</button></td>`;
     tb.appendChild(tr);
   });
   $$(`[data-r^="${c.id}:"]`).forEach(inp => {
-    inp.addEventListener("input", e => {
+    if (inp.matches("select[data-opcao-manual]")) {
+      inp.addEventListener("change", () => {
+        const [cid, i] = inp.dataset.r.split(":");
+        const cargo = state.cargos.find(x => x.id === cid);
+        const risco = cargo.riscos[+i];
+        const campo = inp.dataset.rf;
+        const manual = inp.parentElement.querySelector("input[data-entrada-manual]");
+        const preencherManualmente = inp.value === inp.dataset.opcaoManual;
+        manual.disabled = !preencherManualmente;
+        manual.style.display = preencherManualmente ? "" : "none";
+        if (!preencherManualmente) manual.value = "";
+        risco[campo] = preencherManualmente ? manual.value : inp.value;
+        save();
+        if (preencherManualmente) manual.focus();
+      });
+      return;
+    }
+    const evento = inp.tagName === "SELECT" ? "change" : "input";
+    inp.addEventListener(evento, () => {
       const [cid, i] = inp.dataset.r.split(":");
       const cargo = state.cargos.find(x => x.id === cid);
-      cargo.riscos[+i][inp.dataset.rf] = inp.value;
+      const campo = inp.dataset.rf;
+      cargo.riscos[+i][campo] = inp.value;
+      if (campo === "classificacao") renderRiscos(cargo);
       save();
     });
   });
@@ -1103,7 +1387,73 @@ function renderExames(c) {
   }));
 }
 
-/* ---------------- Tab 4: cronograma ---------------- */
+/* ---------------- Tab 4: plano de ação ---------------- */
+function novaLinhaPlanoAcao(dados = {}) {
+  return {
+    id: uid(),
+    acao: dados.acao || "",
+    meta: dados.meta || "",
+    responsavel: dados.responsavel || state.empresa.razaoSocial || "Empresa Cliente",
+    prazo: dados.prazo || "",
+  };
+}
+function linhasPlanoAcaoPadrao() {
+  const meses = state.doc ? getMonths() : [];
+  return state.acoes.map(a => novaLinhaPlanoAcao({
+    acao: a.nome,
+    meta: a.meta,
+    responsavel: a.responsavel,
+    prazo: (a.prazo || "").trim() || prazoPlanoAcao(a, meses),
+  }));
+}
+function inicializarPlanoAcao() {
+  if (state.doc === "pgr_nr01" && !Array.isArray(state.planoAcao)) {
+    state.planoAcao = linhasPlanoAcaoPadrao();
+  }
+}
+function garantirPlanoAcaoEditavel() {
+  if (!Array.isArray(state.planoAcao)) state.planoAcao = linhasPlanoAcaoPadrao();
+}
+function renderPlanoAcao() {
+  const tb = $("#planoAcaoList");
+  if (!tb) return;
+  const linhas = Array.isArray(state.planoAcao) ? state.planoAcao : [];
+  $("#planoAcaoCount").textContent = linhas.length + " linha(s)";
+  $("#planoAcaoEmpty").hidden = linhas.length > 0;
+  tb.innerHTML = linhas.map(linha => `<tr>
+    <td><input data-pa="${linha.id}" data-paf="acao" value="${esc(linha.acao)}"></td>
+    <td><input data-pa="${linha.id}" data-paf="meta" value="${esc(linha.meta)}"></td>
+    <td><input data-pa="${linha.id}" data-paf="responsavel" value="${esc(linha.responsavel)}"></td>
+    <td><input data-pa="${linha.id}" data-paf="prazo" value="${esc(linha.prazo)}" placeholder="DD/MM/AAAA ou período"></td>
+    <td><button class="row-del" data-del-plano="${linha.id}" title="Remover linha">×</button></td>
+  </tr>`).join("");
+  $$('[data-pa]').forEach(inp => {
+    inp.addEventListener("input", () => {
+      const linha = state.planoAcao.find(l => l.id === inp.dataset.pa);
+      if (!linha) return;
+      linha[inp.dataset.paf] = inp.value;
+      save();
+    });
+  });
+  $$('[data-del-plano]').forEach(btn => {
+    btn.addEventListener("click", () => removerLinhaPlanoAcao(btn.dataset.delPlano));
+  });
+}
+function adicionarLinhaPlanoAcao() {
+  garantirPlanoAcaoEditavel();
+  state.planoAcao.push(novaLinhaPlanoAcao());
+  renderPlanoAcao();
+  save();
+}
+function removerLinhaPlanoAcao(id) {
+  if (!Array.isArray(state.planoAcao)) return;
+  state.planoAcao = state.planoAcao.filter(linha => linha.id !== id);
+  renderPlanoAcao();
+  save();
+}
+$("#btnAdicionarPlanoAcao").addEventListener("click", adicionarLinhaPlanoAcao);
+
+/* ---------------- Tab 5: cronograma ---------------- */
 $("#vigenciaMeses").addEventListener("input", e => { renderCronograma(); save(); });
 $("#cronoDataElab").addEventListener("input", e => {
   state.docInfo.dataElaboracao = e.target.value;
@@ -1280,26 +1630,45 @@ document.addEventListener("click", e => {
   if (btn) openModal(btn.dataset.modoPersonalizar);
 });
 
-/* ---------------- Tab 5: Anexo X ---------------- */
-$("#anexoInput").addEventListener("change", onAnexoUpload);
+/* ---------------- Tab 6: Anexos ---------------- */
+const ANEXO_UPLOADS = {
+  anexos: { input: "#anexoInput", msg: "#anexoMsg", limite: 10, nome: "Anexo X" },
+  anexosArt: { input: "#anexoArtInput", msg: "#anexoArtMsg", limite: 2, nome: "Anexo XI – ART" },
+};
+Object.keys(ANEXO_UPLOADS).forEach(campo => {
+  $(ANEXO_UPLOADS[campo].input).addEventListener("change", e => onAnexoUpload(e, campo));
+});
 
-function onAnexoUpload(e) {
+function onAnexoUpload(e, campo = "anexos") {
+  const config = ANEXO_UPLOADS[campo];
   const files = Array.from(e.target.files || []);
-  const msg = $("#anexoMsg");
+  const msg = $(config.msg);
   if (!files.length) return;
+  if (!Array.isArray(state[campo])) state[campo] = [];
+  const disponiveis = Math.max(0, config.limite - state[campo].length);
+  const selecionados = files.slice(0, disponiveis);
+  if (files.length > disponiveis) {
+    toast(`Máximo de ${config.limite} imagens no ${config.nome}.`, "err");
+  }
+  if (!selecionados.length) {
+    msg.textContent = `Limite de ${config.limite} imagens atingido.`;
+    msg.className = "lookup-msg err";
+    e.target.value = "";
+    return;
+  }
   msg.textContent = "Processando imagens…";
-  let pending = files.length;
-  files.forEach(file => {
+  msg.className = "lookup-msg";
+  let pending = selecionados.length;
+  selecionados.forEach(file => {
     const reader = new FileReader();
     reader.onload = () => {
       // comprime para manter o localStorage sob controle
       compressImage(reader.result, 1200, 0.72).then(dataUrl => {
-        if (state.anexos.length < 10) state.anexos.push(dataUrl);
-        else toast("Máximo de 10 imagens no Anexo X.", "err");
+        if (state[campo].length < config.limite) state[campo].push(dataUrl);
         if (--pending === 0) {
           renderAnexo(); save();
-          msg.textContent = "✓ " + state.anexos.length + " imagem(ns) adicionada(s).";
-          msg.classList.add("ok");
+          msg.textContent = "✓ " + state[campo].length + " imagem(ns) adicionada(s).";
+          msg.className = "lookup-msg ok";
         }
       });
     };
@@ -1322,25 +1691,30 @@ function compressImage(dataUrl, maxW, quality) {
     img.src = dataUrl;
   });
 }
-function renderAnexo() {
-  const grid = $("#anexoGrid");
-  const empty = $("#anexoEmpty");
-  empty.hidden = state.anexos.length > 0;
+function renderAnexoGrupo(campo, gridSeletor, emptySeletor, atributoExcluir, rotulo) {
+  const imagens = Array.isArray(state[campo]) ? state[campo] : [];
+  const grid = $(gridSeletor);
+  const empty = $(emptySeletor);
+  empty.hidden = imagens.length > 0;
   grid.innerHTML = "";
-  state.anexos.forEach((src, i) => {
+  imagens.forEach((src, i) => {
     const div = document.createElement("div");
     div.className = "anexo-item";
-    div.innerHTML = `<button class="del" data-del-anexo="${i}">×</button>
-      <img src="${src}" alt="Imagem ${i + 1}"><div class="pos">Imagem ${i + 1}</div>`;
+    div.innerHTML = `<button class="del" ${atributoExcluir}="${i}" aria-label="Excluir imagem ${i + 1}">×</button>
+      <img src="${esc(src)}" alt="${esc(rotulo)} ${i + 1}"><div class="pos">Imagem ${i + 1}</div>`;
     grid.appendChild(div);
   });
-  $$("[data-del-anexo]").forEach(btn => btn.addEventListener("click", () => {
-    state.anexos.splice(+btn.dataset.delAnexo, 1);
+  $$(`[${atributoExcluir}]`).forEach(btn => btn.addEventListener("click", () => {
+    state[campo].splice(+btn.getAttribute(atributoExcluir), 1);
     renderAnexo(); save();
   }));
 }
+function renderAnexo() {
+  renderAnexoGrupo("anexos", "#anexoGrid", "#anexoEmpty", "data-del-anexo", "Levantamento psicossocial");
+  renderAnexoGrupo("anexosArt", "#anexoArtGrid", "#anexoArtEmpty", "data-del-anexo-art", "ART");
+}
 
-/* ---------------- Tab 6: gerar documento ---------------- */
+/* ---------------- Tab 7: gerar documento ---------------- */
 $("#btnGerar").addEventListener("click", gerarDocumento);
 $("#btnImprimir").addEventListener("click", () => window.print());
 
@@ -1357,6 +1731,7 @@ function renderResumo() {
     <div class="item"><b>Cargos</b>${state.cargos.length}</div>
     <div class="item"><b>Ações no cronograma</b>${state.acoes.length}</div>
     <div class="item"><b>Imagens Anexo X</b>${state.anexos.length}</div>
+    <div class="item"><b>Imagens Anexo XI – ART</b>${(state.anexosArt || []).length}</div>
     <div class="item"><b>Logo do cliente</b>${state.empresa.logo ? "✓ enviada" : "—"}</div>`;
   $("#btnImprimir").disabled = false;
 }
@@ -1477,9 +1852,14 @@ function gerarDocumento() {
   html = html.split("{{BLOCK:empresa}}").join(blocoEmpresa(state.empresa));
   html = html.split("{{BLOCK:elaboradora}}").join(blocoElaboradora(state.elaboradora));
   html = html.split("{{BLOCK:elaboradoraTexto}}").join(blocoElaboradoraTexto());
+  if (d.template === "pgr_nr01") html = html.split("{{BLOCK:planoAcao}}").join(blocoPlanoAcao());
   html = html.split("{{BLOCK:cronograma}}").join(blocoCronograma());
   if (d.temCargos) html = html.split("{{BLOCK:cargos}}").join(blocoCargos(d));
-  if (d.podeAnexo) html = html.split("{{BLOCK:anexox}}").join(blocoAnexox());
+  if (d.podeAnexo) {
+    html = html.split("{{BLOCK:anexox}}").join(blocoAnexox());
+    html = html.split("{{BLOCK:anexoxi}}").join(blocoAnexoxi());
+    html = html.split("{{BLOCK:referenciaAnexoXI}}").join(blocoReferenciaAnexoXI());
+  }
   html = html.split("{{BLOCK:revisoes}}").join(blocoRevisoes());
   // qualquer token restante
   html = html.replace(/\{\{[^}]+\}\}/g, "");
@@ -1570,12 +1950,41 @@ function tableSimples(rows, titulo, cls) {
   return h + "</tbody></table></div>";
 }
 
+const CARGO_RISK_COLUMNS = [
+  { campo:"classificacao", titulo:"Grupo", peso:8 },
+  { campo:"agente", titulo:"Perigo ou Fator de Risco", peso:14 },
+  { campo:"lesoesAgravos", titulo:"Lesões e Agravos", peso:14 },
+  { campo:"codigoEsical", titulo:"Cód. eSocial", peso:8 },
+  { campo:"fontesCircunstancias", titulo:"Fontes e Circunstâncias (Causas)", peso:16 },
+  { campo:"controlesExistentes", titulo:"Controle Existentes", peso:14 },
+  { campo:"meioAbsorcaoOrganismo", titulo:"Meio de Absorção pelo Organismo", peso:12 },
+  { campo:"tipoDeExposicao", titulo:"Exposição", peso:10 },
+  { campo:"quantificacao", titulo:"Quantificação", peso:9 },
+  { campo:"probabilidadeFrequencia", titulo:"Probabilidade/Frequência", peso:11 },
+  { campo:"severidadeGravidade", titulo:"Severidade/Gravidade", peso:11 },
+  { campo:"nivelClassificacaoRisco", titulo:"Nível e Classificação do Risco", peso:12 },
+  { campo:"focoExame", titulo:"Foco do Exame Clínico", peso:12 },
+];
+function valorColunaRisco(r, coluna) {
+  return coluna.campo === "classificacao" ? classificacaoDe(r) : r[coluna.campo];
+}
+function colunasRiscosDocumento(riscos) {
+  const lista = riscos || [];
+  const preenchidas = CARGO_RISK_COLUMNS.filter(coluna =>
+    lista.some(r => String(valorColunaRisco(r, coluna) ?? "").trim())
+  );
+  // Mesmo um risco totalmente novo mantém as duas colunas de identificação.
+  return preenchidas.length ? preenchidas : CARGO_RISK_COLUMNS.slice(0, 2);
+}
+
 function blocoCargos(d) {
   if (!state.cargos.length) return `<div class="page"><div class="bloco"><p><em>Nenhum cargo registrado.</em></p></div></div>`;
   let h = "";
   state.cargos.forEach((c, i) => {
-    const isPcmso = d.template === "pcmso";
-    h += `<div class="page"><div class="bloco"><h3 style="text-align:center">CARGO ${i + 1}</h3>`;
+    const riscos = riscosPorClassificacao(c.riscos);
+    const colunasRiscos = colunasRiscosDocumento(c.riscos);
+    const paginaRiscosAmpla = riscos.length > 0 && colunasRiscos.length > 6;
+    h += `<div class="page cargo-page${paginaRiscosAmpla ? " cargo-riscos-ampla" : ""}"><div class="bloco"><h3 style="text-align:center">CARGO ${i + 1}</h3>`;
     h += `<table class="doc-table"><tbody>
       <tr><th style="width:30%">Cargo</th><td>${esc(c.cargo)}</td></tr>
       <tr><th>Setor</th><td>${esc(c.setor)}</td></tr>
@@ -1585,20 +1994,29 @@ function blocoCargos(d) {
       <tr><th>Descrição do ambiente</th><td>${esc(c.descAmbiente)}</td></tr>
       <tr><th>Descrição das atividades</th><td>${esc(c.descAtividades)}</td></tr>
     </tbody></table>`;
-    // riscos
-    if (c.riscos.length) {
+    // riscos: reproduz os campos preenchidos no item 3, na mesma ordem.
+    if (riscos.length) {
+      const pesoTotal = colunasRiscos.reduce((total, coluna) => total + coluna.peso, 0);
       h += `<h4>Identificação dos riscos ocupacionais</h4>`;
-      if (isPcmso) {
-        h += `<table class="doc-table"><thead><tr><th>Agente</th><th>Cód. Esocial</th><th>Grupo</th><th>Tipo de risco</th><th>Tipo de exposição</th><th>Foco do exame</th></tr></thead><tbody>`;
-      } else {
-        h += `<table class="doc-table"><thead><tr><th style="width:12%">Classificação</th><th>Agente / perigo</th><th>Cód. Esocial</th><th>Lesões e agravos</th><th>Fontes e circunstâncias</th><th>Controles existentes</th></tr></thead><tbody>`;
-      }
-      c.riscos.forEach(r => {
-        if (isPcmso) {
-          h += `<tr><td>${esc(r.agente)}</td><td>${esc(r.codigoEsical)}</td><td>${esc(r.grupo)}</td><td>${esc(r.tipoDeRisco)}</td><td>${esc(r.tipoDeExposicao)}</td><td>${esc(r.focoExame)}</td></tr>`;
-        } else {
-          h += (() => { const cls = classificacaoDe(r); return `<tr><td style="width:12%; background:${classBg(cls)}; color:#fff; font-weight:700; text-align:center">${esc(cls || "—")}</td><td>${esc(r.agente)}</td><td>${esc(r.codigoEsical)}</td><td>${esc(r.lesoesAgravos)}</td><td>${esc(r.fontesCircunstancias)}</td><td>${esc(r.controlesExistentes)}</td></tr>`; })();
-        }
+      h += `<table class="doc-table cargo-riscos-table"><colgroup>`;
+      colunasRiscos.forEach(coluna => {
+        h += `<col style="width:${(coluna.peso / pesoTotal * 100).toFixed(2)}%">`;
+      });
+      h += `</colgroup><thead><tr>`;
+      colunasRiscos.forEach(coluna => { h += `<th>${esc(coluna.titulo)}</th>`; });
+      h += `</tr></thead><tbody>`;
+      riscos.forEach(({ risco: r }) => {
+        h += `<tr>`;
+        colunasRiscos.forEach(coluna => {
+          const valor = valorColunaRisco(r, coluna);
+          if (coluna.campo === "classificacao") {
+            const cls = classificacaoDe(r);
+            h += `<td style="background:${classBg(cls)}; color:${cls ? "#fff" : "var(--txt)"}; font-weight:700; text-align:center">${esc(cls || "—")}</td>`;
+          } else {
+            h += `<td>${esc(valor)}</td>`;
+          }
+        });
+        h += `</tr>`;
       });
       h += "</tbody></table>";
     }
@@ -1669,32 +2087,65 @@ function blocoRelacaioRiscosExames() {
   return h;
 }
 
+function prazoPlanoAcao(a, meses) {
+  const manual = (a.prazo || "").trim();
+  if (manual) return manual;
+  const marcados = meses.filter(m => (a.meses || []).includes(m.key));
+  if (!marcados.length) return "";
+  const primeiro = marcados[0].label;
+  const ultimo = marcados[marcados.length - 1].label;
+  return primeiro === ultimo ? primeiro : primeiro + " A " + ultimo;
+}
+function blocoPlanoAcao() {
+  const linhas = Array.isArray(state.planoAcao) ? state.planoAcao : linhasPlanoAcaoPadrao();
+  let h = `<div class="bloco bloco-plano-acao"><table class="doc-table plano-acao-table"><colgroup>
+    <col style="width:34%"><col style="width:30%"><col style="width:20%"><col style="width:16%">
+    </colgroup><thead><tr><th>Ação</th><th>Meta</th><th>Responsável (Setor)</th><th>Prazo</th></tr></thead><tbody>`;
+  if (!linhas.length) {
+    h += `<tr><td colspan="4" style="text-align:center"><em>Nenhuma ação cadastrada.</em></td></tr>`;
+  }
+  linhas.forEach(linha => {
+    h += `<tr><td>${esc(linha.acao)}</td><td>${esc(linha.meta)}</td><td>${esc(linha.responsavel)}</td><td>${esc(linha.prazo)}</td></tr>`;
+  });
+  h += `</tbody></table></div>`;
+  return h;
+}
+
 function blocoCronograma() {
   const meses = getMonths();
   const razao = state.empresa.razaoSocial || "Empresa Cliente";
-  let h = `<div class="bloco"><table class="doc-table"><thead><tr>
+  let h = `<div class="bloco bloco-cronograma"><table class="doc-table tabela-cronograma"><thead><tr>
     <th>Item</th><th>Ações propostas</th><th>Responsável</th>`;
   meses.forEach(m => h += `<th>${m.label}</th>`);
   h += `</tr></thead><tbody>`;
   state.acoes.forEach(a => {
+    const estilo = a.estilo === "circulo" ? "circulo" : "caixa";
     h += `<tr><td>${a.item}</td><td>${esc(a.nome)}</td><td>${esc(a.responsavel)}</td>`;
     meses.forEach(m => {
       const on = a.meses.includes(m.key);
-      h += `<td style="text-align:center">${on ? "X" : ""}</td>`;
+      h += `<td style="text-align:center">${on ? `<span class="cronograma-check ${estilo}"></span>` : ""}</td>`;
     });
     h += `</tr>`;
   });
-  h += `</tbody></table><p style="margin-top:6px">Obs.: A execução do Cronograma de Atividades é de responsabilidade da empresa ${esc(razao)}.</p></div>`;
+  h += `</tbody></table><p class="cronograma-obs">Obs.: A execução do Cronograma de Atividades é de responsabilidade da empresa ${esc(razao)}.</p></div>`;
   return h;
 }
 
+function paginasAnexo(imagens, titulo, alt) {
+  if (!Array.isArray(imagens) || !imagens.length) return "";
+  return imagens.map((src, i) =>
+    `<div class="page anexo-imagem-page"><div class="anexo-imagem-titulo">${esc(titulo)}</div>` +
+    `<div class="anexo-imagem-conteudo"><img class="anexo-img" src="${esc(src)}" alt="${esc(alt)} ${i + 1}"></div></div>`
+  ).join("");
+}
 function blocoAnexox() {
-  if (!state.anexos.length) return `<div class="bloco"><p><em>Nenhuma imagem inserida no Anexo X.</em></p></div>`;
-  let h = `<div class="bloco"><div class="doc-h">Imagens do levantamento psicossocial</div>`;
-  state.anexos.forEach((src, i) => {
-    h += `<img class="anexo-img" src="${src}" alt="Levantamento psicossocial ${i + 1}">`;
-  });
-  return h + "</div>";
+  return paginasAnexo(state.anexos, "ANEXO X – IMAGENS DO LEVANTAMENTO PSICOSSOCIAL", "Levantamento psicossocial");
+}
+function blocoAnexoxi() {
+  return paginasAnexo(state.anexosArt, "ANEXO XI – ART", "ART");
+}
+function blocoReferenciaAnexoXI() {
+  return Array.isArray(state.anexosArt) && state.anexosArt.length ? "\n\nANEXO XI – ART" : "";
 }
 
 /* Histórico de revisões da capa: Rev. 00 (elaboração) + revisões adicionadas
@@ -1726,10 +2177,12 @@ $("#fileImport").addEventListener("change", e => {
   reader.onload = () => {
     try {
       const s = JSON.parse(reader.result);
+      if (!Object.prototype.hasOwnProperty.call(s, "planoAcao")) state.planoAcao = null;
       state = Object.assign(state, s);
+      aplicarDescricaoAmbientePadrao();
       fillForms();
       if (state.doc) selectDoc(state.doc);
-      renderCargos(); renderCronograma(); renderAnexo();
+      renderCargos(); renderPlanoAcao(); renderCronograma(); renderAnexo();
       save();
       toast("Projeto importado.", "ok");
     } catch (err) { toast("Arquivo inválido.", "err"); }
@@ -1744,11 +2197,11 @@ $("#btnLimpar").addEventListener("click", () => {
     doc: null, empresa: {razaoSocial:"",nomeFantasia:"",cnpj:"",inscEstadual:"",endereco:"",numero:"",complemento:"",bairro:"",cidade:"",uf:"",cep:"",responsavel:"",telefone:"",email:"",numMasc:0,numFem:0,horario:"",cnaeCodigo:"",cnaeTexto:"",grauRisco:"",unidade:""},
     docInfo: {dataElaboracao:"",cidadeAssinatura:"",respTec:"",respNome:"",respTitulo:"",respRegistro:"",respContato:"",respExtra:""},
     elaboradora: {razaoSocial:"",cnpj:"",endereco:"",cidade:"",responsavel:"",telefone:"",email:""},
-    cargos: [], acoes: [], anexos: [],
+    cargos: [], planoAcao: null, acoes: [], anexos: [], anexosArt: [],
   };
   $$(".doc-card").forEach(c => c.classList.remove("selected"));
   $("#modeloInfo").hidden = true;
-  fillForms(); renderResponsavelTecnico(); renderCargos(); renderCronograma(); renderAnexo(); renderResumo(); renderRevisoes();
+  fillForms(); renderResponsavelTecnico(); renderCargos(); renderPlanoAcao(); renderCronograma(); renderAnexo(); renderResumo(); renderRevisoes();
   $("#btnImprimir").disabled = true;
   const dc = document.querySelector(".doc-print.show"); if (dc) dc.remove();
   toast("Dados limpos.", "ok");
@@ -1767,6 +2220,7 @@ function init() {
     renderResponsavelTecnico();
   }
   renderCargos();
+  renderPlanoAcao();
   renderCronograma();
   renderAnexo();
 }
