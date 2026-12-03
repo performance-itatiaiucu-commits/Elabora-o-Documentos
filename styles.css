@@ -208,6 +208,13 @@ table.data input, table.data select {
   padding: 3px 2px; font-size: 12.5px; background: transparent;
 }
 table.data input:focus, table.data select:focus { border-bottom-color: var(--azul); outline: none; }
+.riscos-table-wrap { width: 100%; overflow-x: auto; }
+table.data.riscos-data { min-width: 2500px; table-layout: fixed; }
+table.data.riscos-data th:first-child { width: 150px; }
+table.data.riscos-data th:last-child { width: 48px; }
+.plano-acao-table-wrap { width: 100%; overflow-x: auto; }
+table.data.plano-acao-editor-table { min-width: 900px; table-layout: fixed; }
+table.data.plano-acao-editor-table th:last-child { width: 48px; }
 .row-del {
   border: none; background: none; color: var(--erro-txt); cursor: pointer; font-size: 16px; padding: 2px 6px;
 }
@@ -252,8 +259,17 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
 .crono-table th, .crono-table td { border: 1px solid var(--borda); padding: 4px 5px; text-align: center; }
 .crono-table th { background: linear-gradient(180deg,#E4EDFA,#D3E2F5); color: var(--azul); font-weight: 700; }
 .crono-table .acao-cell { text-align: left; min-width: 160px; }
-.crono-table .mark { font-weight: 700; color: var(--azul); font-size: 1.6em; line-height: 1; }
-.crono-table .mark::before { content: "○"; }
+.crono-table .mark {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--azul);
+  background: transparent;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+.crono-table .mark.caixa { border-radius: 1px; }
+.crono-table .mark.circulo { border-radius: 50%; }
 
 /* ---------- anexo ---------- */
 .anexo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
@@ -267,6 +283,9 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
   position: absolute; top: 4px; right: 4px; border: none; background: rgba(185,28,28,.9);
   color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 13px;
 }
+.anexo-upload-grupo + .anexo-upload-grupo { margin-top: 18px; }
+.anexo-upload-grupo h3 { margin-bottom: 5px; }
+.anexo-upload-grupo .upload-row { margin-top: 12px; }
 
 /* ---------- gerar / resumo ---------- */
 .resumo { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
@@ -329,13 +348,31 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
    ========================================================= */
 .doc-print { display: none; }
 .doc-print.show { display: block; }
+/* Configuração de impressão A4 com orientações independentes por página. */
+@page { size: A4 portrait; margin: 0; }
+@page retrato { size: A4 portrait; margin: 0; }
+@page plano-acao { size: A4 landscape; margin: 0; }
+@page matriz-risco { size: A4 landscape; margin: 0; }
+@page cargo-riscos { size: A4 landscape; margin: 0; }
 @media print {
-  body * { visibility: hidden; }
-  .doc-print.show, .doc-print.show * { visibility: visible; }
-  .doc-print.show { position: absolute; left: 0; top: 0; width: 100%; }
-  .doc-print .page { page-break-after: always; }
-  .doc-print .page:last-child { page-break-after: auto; }
-  @page { size: A4; margin: 0; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body > *:not(.doc-print.show) { display: none !important; }
+  .doc-print.show {
+    display: block !important;
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-print .page {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .doc-print .page:last-child { break-after: auto; page-break-after: auto; }
 }
 .doc-print {
   background: #fff; color: var(--txt); padding: 0;
@@ -375,6 +412,7 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
 /* cada item da lista: número alinhado à esquerda e quebras alinhadas ao texto */
 .doc-print .plist-item { padding-left: 22px; text-indent: -22px; }
 .doc-print .page {
+  page: retrato;
   width: 210mm; min-height: 297mm; padding: 9mm 11mm 10mm;
   margin: 0 auto; box-sizing: border-box;
   background: #fff; white-space: pre-wrap; word-wrap: break-word;
@@ -384,6 +422,312 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
   border-top: 2px solid var(--azul);
   box-shadow: 0 3px 14px rgba(0,0,0,.3);
 }
+/* Item 21 do PGR NR-01: cronograma em A4 paisagem. A regra @page
+   nomeada preserva as demais páginas em retrato. */
+.doc-print .page.plano-acao-page {
+  page: plano-acao;
+  width: 297mm;
+  height: 210mm;
+  min-height: 210mm;
+}
+/* Cargos com mais de seis colunas de risco preenchidas usam A4 paisagem.
+   A altura permanece flexível para acomodar todos os riscos e exames. */
+.doc-print .page.cargo-riscos-ampla {
+  page: cargo-riscos;
+  width: 297mm;
+  min-height: 210mm;
+}
+.doc-print .plano-acao-page .plano-acao-title {
+  flex: 0 0 auto;
+  display: block;
+  margin: 0 0 3mm;
+  font-size: 12pt;
+  line-height: 1.25;
+  text-align: left;
+}
+.doc-print .plano-acao-page .bloco-cronograma {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.doc-print .plano-acao-page table.tabela-cronograma {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  table-layout: fixed;
+  font-size: 8pt;
+  line-height: 1.3;
+}
+.doc-print .plano-acao-page table.tabela-cronograma th,
+.doc-print .plano-acao-page table.tabela-cronograma td {
+  padding: 5px 4px;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.doc-print .plano-acao-page table.tabela-cronograma thead {
+  display: table-header-group;
+}
+.doc-print .plano-acao-page table.tabela-cronograma thead th {
+  padding: 5px 3px;
+  font-size: 7.5pt;
+  line-height: 1.2;
+  text-align: center;
+}
+.doc-print .plano-acao-page table.tabela-cronograma th:first-child {
+  width: 3%;
+  text-align: center;
+}
+/* A coluna de ações usa o texto do item 7 como referência. Os 5% retirados
+   ficam disponíveis para os meses, distribuídos igualmente pelo layout fixo. */
+.doc-print .plano-acao-page table.tabela-cronograma th:nth-child(2) { width: 22%; }
+.doc-print .plano-acao-page table.tabela-cronograma th:nth-child(3) { width: 12%; }
+.doc-print .plano-acao-page table.tabela-cronograma thead th:nth-child(n+4) {
+  padding: 5px 1px;
+  font-size: 6.8pt;
+  line-height: 1.15;
+}
+.doc-print .plano-acao-page table.tabela-cronograma td:first-child {
+  font-weight: 700;
+  text-align: center;
+}
+.doc-print .plano-acao-page table.tabela-cronograma td:nth-child(n+4) {
+  padding: 4px 1px;
+  text-align: center;
+}
+.doc-print .plano-acao-page table.tabela-cronograma tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+/* Item 22 — reprodução das tabelas das páginas 45 e 46 do modelo.
+   A matriz principal usa A4 paisagem; as classificações usam A4 retrato. */
+.doc-print .page.matriz-risco-page {
+  page: matriz-risco;
+  width: 297mm;
+  height: 210mm;
+  min-height: 210mm;
+}
+.doc-print .page.matriz-classificacao-page {
+  height: 297mm;
+}
+.doc-print .matriz-risco-table,
+.doc-print .matriz-classificacao-table {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  white-space: normal;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-print .matriz-risco-table {
+  height: 112mm;
+  font-size: 8pt;
+  line-height: 1.1;
+}
+.doc-print .matriz-risco-table th,
+.doc-print .matriz-risco-table td,
+.doc-print .matriz-classificacao-table th,
+.doc-print .matriz-classificacao-table td {
+  border: 0.3mm solid #000;
+  padding: 2px 3px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+.doc-print .matriz-risco-table .matriz-titulo {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10pt;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.doc-print .matriz-risco-table .matriz-subline { text-decoration: underline; }
+.doc-print .matriz-risco-table .matriz-seta { font-size: 11pt; line-height: 0.8; }
+.doc-print .matriz-risco-table .matriz-severidade-vertical {
+  padding: 2px 1px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.doc-print .matriz-severidade-vertical span {
+  display: block;
+  margin: auto;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+.doc-print .matriz-risco-table .matriz-nivel {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 8pt;
+  line-height: 1.05;
+}
+.doc-print .matriz-risco-table .matriz-nivel small { font-size: 7pt; font-weight: 400; }
+.doc-print .matriz-risco-obs {
+  flex: 0 0 auto;
+  margin: 1mm 0 0;
+  color: #000;
+  font-size: 7.5pt;
+  font-style: italic;
+  line-height: 1.15;
+  text-align: left;
+}
+/* Matriz 5×5 AIHA: escala de 1 a 5 e legenda lateral conforme a referência. */
+.doc-print .matriz-aiha-cabecalho {
+  flex: 0 0 auto;
+  padding: 3mm 4mm;
+  background: #2B2B2B;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+.doc-print .matriz-risco-table.matriz-aiha-table {
+  height: 124mm;
+  font-size: 8pt;
+  line-height: 1.15;
+}
+.doc-print .matriz-aiha-table th,
+.doc-print .matriz-aiha-table td {
+  border: 0.25mm solid #D4D4D4;
+  padding: 2px 4px;
+}
+.doc-print .matriz-aiha-table .matriz-aiha-canto {
+  background: #AEAEAE;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.doc-print .matriz-aiha-table .matriz-aiha-heading {
+  background: #F2F2F2;
+  font-size: 8.5pt;
+  font-weight: 400;
+}
+.doc-print .matriz-aiha-table tr:first-child .matriz-aiha-heading,
+.doc-print .matriz-aiha-table .matriz-aiha-peso {
+  font-weight: 700;
+}
+.doc-print .matriz-aiha-table .matriz-aiha-eixo,
+.doc-print .matriz-aiha-table .matriz-aiha-probabilidade {
+  background: #F2F2F2;
+}
+.doc-print .matriz-aiha-table .matriz-aiha-eixo {
+  font-size: 9pt;
+  font-weight: 700;
+}
+.doc-print .matriz-aiha-table .matriz-aiha-celula { padding: 0; }
+.doc-print .matriz-aiha-table .matriz-aiha-seta {
+  background: #fff;
+  font-size: 26pt;
+  font-weight: 400;
+  line-height: 1;
+}
+.doc-print .matriz-aiha-table .matriz-aiha-legenda {
+  padding-left: 6px;
+  text-align: left;
+}
+.doc-print .matriz-aiha-nota {
+  flex: 0 0 auto;
+  margin: 2mm 0 0;
+  padding: 2.5mm 3mm 0;
+  border-top: 0.3mm solid #777;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8pt;
+  line-height: 1.25;
+  text-align: center;
+}
+.doc-print .mr-aiha-trivial { background-color: #34C6F5; }
+.doc-print .mr-aiha-toleravel { background-color: #92D14F; }
+.doc-print .mr-aiha-moderado { background-color: #FFE280; }
+.doc-print .mr-aiha-substancial { background-color: #FFC000; }
+.doc-print .mr-aiha-intoleravel { background-color: #D13F3F; }
+/* Item 25 — área de assinaturas do PGR NR-01. */
+.doc-print .assinaturas-pgr {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: 10mm;
+  color: #000;
+  white-space: normal;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc-print .assinatura-local-data {
+  margin: 0 0 14mm;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  text-align: right;
+}
+.doc-print .assinatura-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12mm;
+  width: 100%;
+}
+.doc-print .assinatura-caixa {
+  min-width: 0;
+  padding-top: 12mm;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc-print .assinatura-linha {
+  height: 0;
+  margin: 0 0 2.5mm;
+  border-top: 0.35mm solid #000;
+}
+.doc-print .assinatura-nome {
+  font-size: 10pt;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.doc-print .assinatura-detalhe {
+  margin-top: 1mm;
+  font-size: 9pt;
+  line-height: 1.3;
+}
+.doc-print .assinatura-funcao {
+  margin-top: 2mm;
+  font-size: 8.5pt;
+  line-height: 1.25;
+}
+.doc-print .matriz-classificacao-table {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  font-size: 8pt;
+  line-height: 1.18;
+}
+.doc-print .matriz-classificacao-table th,
+.doc-print .matriz-classificacao-table td {
+  padding: 4px;
+}
+.doc-print .matriz-classificacao-table .matriz-section {
+  background-color: #BFBFBF;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+}
+.doc-print .matriz-classificacao-table .matriz-label { text-align: center; }
+.doc-print .matriz-classificacao-table .matriz-desc { text-align: left; }
+.doc-print .matriz-classificacao-table .matriz-peso { text-align: center; }
+/* Cores amostradas nas células dos prints do documento-modelo. */
+.doc-print .mr-azul { background-color: #95B3D7; }
+.doc-print .mr-verde-claro { background-color: #C2D69B; }
+.doc-print .mr-verde-oliva { background-color: #76923C; }
+.doc-print .mr-amarelo { background-color: #FFFF00; }
+.doc-print .mr-ambar { background-color: #FFC000; }
+.doc-print .mr-vermelho { background-color: #FF6969; }
 /* conteúdo da página ocupa o espaço restante, empurrando o rodapé para o fim */
 .doc-print .page > .pfoot { flex: 0 0 auto; margin-top: auto; }
 /* segmento tricolor sobreposto ao topo */
@@ -593,6 +937,29 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
   padding-left: 9px; margin: 10px 0 7px; text-align: left;
 }
 .doc-print .bloco { margin: 10px 0; }
+.doc-print .cronograma-obs { margin: 6px 0 0; }
+.doc-print .plano-acao-page .cronograma-obs {
+  margin: 3mm 0 0;
+  font-size: 8pt;
+  line-height: 1.3;
+  text-align: left;
+}
+/* Meses previstos: campo vazio para marcação manual após a execução. */
+.doc-print .cronograma-check {
+  display: inline-block;
+  width: 3mm;
+  height: 3mm;
+  border: 0.3mm solid var(--azul);
+  border-radius: 0;
+  background: transparent;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+.doc-print .plano-acao-page .cronograma-check {
+  width: 3.5mm;
+  height: 3.5mm;
+}
+.doc-print .cronograma-check.circulo { border-radius: 50%; }
 
 /* ---------- tabelas do documento ---------- */
 .doc-print .bloco.planilha-empresa,
@@ -644,7 +1011,74 @@ table.data input:focus, table.data select:focus { border-bottom-color: var(--azu
   background: linear-gradient(180deg, #DFE9F8, #CFE0F4);
   color: var(--azul); font-weight: 700;
 }
+/* Item 20 do PGR NR-01: plano de ação em quatro colunas. */
+.doc-print table.plano-acao-table {
+  table-layout: fixed;
+  font-size: 8.2pt;
+  line-height: 1.25;
+}
+.doc-print table.plano-acao-table th,
+.doc-print table.plano-acao-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.doc-print table.plano-acao-table thead { display: table-header-group; }
+.doc-print table.plano-acao-table thead th { font-size: 8.2pt; text-align: center; }
+.doc-print table.plano-acao-table tr { break-inside: avoid; page-break-inside: avoid; }
+/* Tabela de riscos do cargo: apenas colunas preenchidas, com larguras
+   proporcionais ao conteúdo e cabeçalho repetido em quebras de página. */
+.doc-print table.cargo-riscos-table {
+  table-layout: fixed;
+  font-size: 7pt;
+  line-height: 1.18;
+}
+.doc-print table.cargo-riscos-table th,
+.doc-print table.cargo-riscos-table td {
+  padding: 3px 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.doc-print table.cargo-riscos-table thead { display: table-header-group; }
+.doc-print table.cargo-riscos-table thead th {
+  font-size: 6.5pt;
+  line-height: 1.12;
+  text-align: center;
+}
+.doc-print table.cargo-riscos-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc-print .cargo-riscos-ampla table.cargo-riscos-table { font-size: 6.2pt; }
+.doc-print .cargo-riscos-ampla table.cargo-riscos-table thead th { font-size: 5.9pt; }
+.doc-print .cargo-riscos-ampla table.cargo-riscos-table th,
+.doc-print .cargo-riscos-ampla table.cargo-riscos-table td { padding: 2px 3px; }
 .doc-print img.anexo-img { max-width: 100%; height: auto; margin: 6px 0; }
+.doc-print .anexo-imagem-page { white-space: normal; }
+.doc-print .anexo-imagem-titulo {
+  flex: 0 0 auto;
+  margin: 0 0 5mm;
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+.doc-print .anexo-imagem-conteudo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180mm;
+}
+.doc-print .anexo-imagem-page img.anexo-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 215mm;
+  margin: 0;
+  object-fit: contain;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 /* tabela da listagem de fatores de risco psicossociais: uma coluna, linhas compactas */
 .doc-print table.pf-table { margin: 0 0 6px; }
 .doc-print table.pf-table td { padding: 3px 8px; }

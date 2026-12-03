@@ -8926,9 +8926,7 @@ com  outras
 Obs.:  As ações  citadas  acima devem  ser  consideradas como referência  proporcional  a  cada nível  de risco
 identificado pelo método, havendo oportunidade também para inclusão de ações não citadas anteriormente.
 </div>
-<div class="page">
-{{BLOCK:anexox}}
-</div>
+{{BLOCK:anexox}}{{BLOCK:anexoxi}}
 <div class="page">
  ANEXO X - ANOTAÇÃO DE RESPONSABILIDADE TÉCNICA (PGR)
 </div>
