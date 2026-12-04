@@ -7,7 +7,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gerador de Documentos PGR / PCMSO</title>
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=89">
 </head>
 <body>
 <header class="topbar">
@@ -147,7 +147,7 @@
   <!-- ============ TAB 3: CARGOS / RISCOS / EXAMES ============ -->
   <section class="panel" id="panel-cargos">
     <h2>Cargos, riscos e exames</h2>
-    <p class="muted">Envie o(s) arquivo(s) PDF com as informações do sistema (cargos, riscos ocupacionais e exames). O app faz a extração automática — confira o resultado e ajuste manualmente se necessário.</p>
+    <p class="muted">Envie o(s) arquivo(s) PDF com as informações do sistema (cargos, riscos ocupacionais, exames e EPIs). O app faz a extração automática — confira o resultado e ajuste manualmente se necessário. Os campos que o PDF não trouxer ficam em destaque para revisão.</p>
     <div class="upload-row">
       <label class="btn primary file-label">
         📄 Selecionar PDF(s)
@@ -163,6 +163,35 @@
 
     <div id="cargosList" class="cargos-list"></div>
     <p class="muted" id="cargoEmpty" hidden>Nenhum cargo adicionado. Use o upload de PDF ou “Adicionar cargo” para começar.</p>
+
+    <div class="card epi-card" id="epiQuadro">
+      <h3>Quadro de distribuição de EPI</h3>
+      <p class="muted">Clique na célula para alternar a marcação: <b>–</b> (não se aplica) → <b>P</b> (permanente) → <b>E</b> (específico para determinadas atividades). As linhas são os cargos cadastrados acima e o agrupamento vem do campo “Setor”. No PGR (NR-01), este quadro é apresentado no <b>ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI</b>.</p>
+      <p class="muted">O quadro começa vazio. Ao importar um PDF com EPIs, só os EPIs identificados no documento entram no quadro: as colunas que não estão no PDF saem e os cargos com o mesmo nome recebem P, E ou “–”. No PGR, a tabela “EPIS - &lt;cargo&gt;” é lida pela coluna “Utilizado” (marcada como P); o PCMSO não traz essa lista.</p>
+      <div class="epi-toolbar">
+        <div class="epi-add">
+          <input type="text" id="epiNovoInput" placeholder="Novo EPI (ex.: Capacete)" aria-label="Nome do novo EPI">
+          <button id="btnAdicionarEpi" class="btn" type="button">+ Adicionar EPI</button>
+        </div>
+        <div class="epi-copy">
+          <label for="epiCopiaDe">Copiar marcações de</label>
+          <select id="epiCopiaDe"></select>
+          <label for="epiCopiaPara">para</label>
+          <select id="epiCopiaPara"></select>
+          <button id="btnCopiarEpi" class="icon-btn" type="button">Copiar</button>
+        </div>
+      </div>
+      <div class="epi-matrix-wrap">
+        <table class="data epi-matrix" id="epiMatrix"></table>
+      </div>
+      <p class="muted" id="epiEmpty" hidden></p>
+      <p class="muted epi-legenda-ui">
+        <span class="epi-chip epi-vazio">–</span> Não se aplica
+        <span class="epi-chip epi-P">P</span> Permanente
+        <span class="epi-chip epi-E">E</span> Específico para determinadas atividades
+        <span id="epiInfo" class="epi-info"></span>
+      </p>
+    </div>
   </section>
 
   <!-- ============ TAB 4: PLANO DE AÇÃO ============ -->
@@ -306,7 +335,7 @@
 <div id="toast" class="toast" hidden></div>
 
 <script src="js/pdf.min.js"></script>
-<script src="templates.js?v=75"></script>
-<script src="app.js?v=89"></script>
+<script src="templates.js?v=92"></script>
+<script src="app.js?v=110"></script>
 </body>
 </html>

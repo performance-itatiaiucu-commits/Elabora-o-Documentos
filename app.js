@@ -179,11 +179,13 @@ let state = {
   docInfo: {
     dataElaboracao:"", cidadeAssinatura:"",
     respTec:"", respNome:"", respTitulo:"", respRegistro:"", respContato:"", respExtra:"",
+    respDocs: [], // documentos do responsável (opção manual): [{id, nome, dataUrl}]
   },
   elaboradora: {
     razaoSocial:"", cnpj:"", endereco:"", cidade:"", responsavel:"", telefone:"", email:"",
   },
   cargos: [],
+  // epis: colunas do quadro de distribuição de EPI: [{id, nome}] — preenchido por garantirEpis()
   planoAcao: null, // null: ainda não inicializado; []: usuário removeu todas as linhas
   acoes: [],
   anexos: [], // Anexo X: até 10 data URLs
@@ -227,6 +229,7 @@ function load() {
       const s = JSON.parse(raw);
       state = Object.assign(state, s);
       aplicarDescricaoAmbientePadrao();
+      garantirRespDocs();
       // Migração: Unidade/Obra/Contrato passou para a empresa cliente
       if (!state.empresa.unidade && state.docInfo && state.docInfo.unidade) {
         state.empresa.unidade = state.docInfo.unidade;
@@ -255,11 +258,17 @@ $$("#tabs .tab").forEach(btn => {
     $$(".panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
     $("#panel-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "cargos") ajustarAlturasCargo();
     if (btn.dataset.tab === "plano") renderPlanoAcao();
     if (btn.dataset.tab === "cronograma") renderCronograma();
     if (btn.dataset.tab === "anexo") renderAnexo();
     if (btn.dataset.tab === "gerar") { renderResumo(); renderRevisoes(); }
   });
+});
+let timerAjusteAlturas = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(timerAjusteAlturas);
+  timerAjusteAlturas = setTimeout(ajustarAlturasCargo, 150);
 });
 
 /* ---------------- Tab 1: modelo ---------------- */
@@ -306,6 +315,90 @@ const EMPRESA_FIELDS = ["razaoSocial","nomeFantasia","cnpj","inscEstadual","ende
 const DOCINFO_FIELDS = ["dataElaboracao","cidadeAssinatura"];
 const RESP_FIELDS = ["respNome","respTitulo","respRegistro","respContato","respExtra"];
 
+/* ---------------- Documentos do responsável técnico (opção manual) ---------------- */
+const RESP_DOCS_MAX = 6;               // imagens por responsável
+// setas em SVG: não dependem da fonte do sistema
+const ICONE_SETA_CIMA = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4.5 6h-9z" fill="currentColor"/></svg>`;
+const ICONE_SETA_BAIXO = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10L1.5 4h9z" fill="currentColor"/></svg>`;
+const RESP_DOCS_MAX_CHARS = 4500000;   // limite seguro do localStorage (em caracteres)
+
+function garantirRespDocs() {
+  if (!state.docInfo || typeof state.docInfo !== "object") state.docInfo = {};
+  if (!Array.isArray(state.docInfo.respDocs)) state.docInfo.respDocs = [];
+  return state.docInfo.respDocs;
+}
+
+function onRespDocsUpload(e) {
+  const files = Array.from(e.target.files || []);
+  e.target.value = "";
+  if (!files.length) return;
+  const msg = $("#respDocsMsg");
+  const docs = garantirRespDocs();
+  const vagas = RESP_DOCS_MAX - docs.length;
+  if (vagas <= 0) {
+    msg.textContent = `Limite de ${RESP_DOCS_MAX} imagens atingido.`;
+    msg.className = "lookup-msg err";
+    return;
+  }
+  const selecionados = files.slice(0, vagas);
+  msg.textContent = "Processando imagens…";
+  msg.className = "lookup-msg";
+  let pendentes = selecionados.length;
+  selecionados.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      // comprime para manter o localStorage sob controle
+      compressImage(reader.result, 1800, 0.82).then(dataUrl => {
+        docs.push({ id: uid(), nome: file.name, dataUrl });
+        if (--pendentes === 0) {
+          // não deixa o armazenamento estourar: desfaz o lote se não couber
+          if (JSON.stringify(state).length > RESP_DOCS_MAX_CHARS) {
+            docs.splice(docs.length - selecionados.length, selecionados.length);
+            msg.textContent = "Armazenamento cheio: use imagens menores ou remova outras.";
+            msg.className = "lookup-msg err";
+          } else {
+            msg.textContent = `✓ ${selecionados.length} imagem(ns) adicionada(s).`;
+            msg.className = "lookup-msg ok";
+          }
+          save(); renderRespDocs();
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderRespDocs() {
+  const lista = $("#respDocsLista");
+  if (!lista) return;
+  const docs = garantirRespDocs();
+  if (!docs.length) {
+    lista.innerHTML = `<p class="muted">Nenhuma imagem enviada.</p>`;
+    return;
+  }
+  lista.innerHTML = docs.map((d, i) => `
+    <div class="resp-doc">
+      <img src="${d.dataUrl}" alt="">
+      <div class="resp-doc-info"><b>${i + 1}.</b> ${esc(d.nome || "imagem")}</div>
+      <div class="resp-doc-acoes">
+        <button type="button" class="btn" data-resp-move="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""} title="Subir" aria-label="Subir">${ICONE_SETA_CIMA}</button>
+        <button type="button" class="btn" data-resp-move="${i}" data-dir="1" ${i === docs.length - 1 ? "disabled" : ""} title="Descer" aria-label="Descer">${ICONE_SETA_BAIXO}</button>
+        <button type="button" class="btn danger" data-resp-del="${i}" title="Remover">×</button>
+      </div>
+    </div>`).join("");
+  lista.querySelectorAll("[data-resp-move]").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.respMove, j = i + (+b.dataset.dir);
+    if (j < 0 || j >= docs.length) return;
+    const [item] = docs.splice(i, 1);
+    docs.splice(j, 0, item);
+    save(); renderRespDocs();
+  }));
+  lista.querySelectorAll("[data-resp-del]").forEach(b => b.addEventListener("click", () => {
+    docs.splice(+b.dataset.respDel, 1);
+    save(); renderRespDocs();
+  }));
+}
+
 // ---------------- Responsável técnico (por modelo) ----------------
 function renderResponsavelTecnico() {
   const wrap = $("#respTecWrap");
@@ -336,6 +429,17 @@ function renderResponsavelTecnico() {
       html += `<div class="fg"><label>${labs[f]}</label><input id="${f}" type="text"></div>`;
     });
     html += `</div>`;
+    // documentos do responsável: só o PGR NR-01 tem o ANEXO V com as imagens
+    if (state.doc === "pgr_nr01") {
+      html += `<div class="resp-docs">
+        <label class="btn primary file-label">📎 Enviar documento(s) do responsável
+          <input type="file" id="respDocsInput" accept="image/*" multiple hidden>
+        </label>
+        <span id="respDocsMsg" class="lookup-msg"></span>
+        <div id="respDocsLista" class="resp-docs-lista"></div>
+        <p class="muted">As imagens entram no ANEXO V – IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR, abaixo dos dados do responsável. A primeira fica na mesma página; as demais, uma por página.</p>
+      </div>`;
+    }
   } else {
     const p = RESP_TECS[state.docInfo.respTec];
     if (p) {
@@ -345,7 +449,11 @@ function renderResponsavelTecnico() {
       html += `<div><b>Registro:</b> ${esc(p.registro)}</div>`;
       html += `<div><b>Contato:</b> ${esc(p.contato)}</div>`;
       if (p.extra) html += `<div><b>Outros:</b> ${esc(p.extra)}</div>`;
-      html += `</div></div>`;
+      html += `</div>`;
+      if (state.doc === "pgr_nr01" && ANEXO_V_DOCS[state.docInfo.respTec]) {
+        html += `<p class="muted" style="margin-top:6px;">O documento do responsável é incluído automaticamente no ANEXO V – IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR.</p>`;
+      }
+      html += `</div>`;
     } else {
       html += `<p class="muted">Selecione um modelo na etapa 1 para definir o responsável técnico.</p>`;
     }
@@ -362,6 +470,12 @@ function renderResponsavelTecnico() {
   });
   // campos manuais
   RESP_FIELDS.forEach(f => bindInput("#" + f, v => state.docInfo[f] = v));
+  // documentos do responsável (opção manual)
+  const docsInput = $("#respDocsInput");
+  if (docsInput) {
+    docsInput.addEventListener("change", onRespDocsUpload);
+    renderRespDocs();
+  }
 }
 
 function bindForms() {
@@ -616,10 +730,11 @@ $("#btnAdicionarCargo").addEventListener("click", () => {
 function newCargo() {
   return {
     id: uid(),
-    cargo: "", função: "", setor: "", local: "Matriz",
+    cargo: "", função: "", setor: "", local: "Matriz", cbo: "",
     numMasc: 1, numFem: 0,
     descAmbiente: DESCRICAO_AMBIENTE_PADRAO, descAtividades: "", horário: "",
     riscos: [], exames: [],
+    epis: {}, // marcações do quadro de EPI: { [epiId]: "P" | "E" }
   };
 }
 const CODIGO_ESOCIAL_RISCO_PADRAO = "09.01.00";
@@ -726,33 +841,10 @@ function riscosPorClassificacao(riscos) {
    coordenada Y (transform[5]). Items no mesmo Y formam uma linha; Y diferente
    inicia uma nova linha. Isso preserva a estrutura de blocos do documento. */
 function pageLines(items) {
-  // Filtra itens vazios e coleta (str, y, x)
-  const rows = [];
-  for (const it of items) {
-    const s = (it.str || "").trim();
-    if (!s) continue;
-    const y = it.transform ? it.transform[5] : 0;
-    const x = it.transform ? it.transform[4] : 0;
-    rows.push({ s, y, x });
-  }
-  if (!rows.length) return "";
-  // Ordena por y (decrescente = topo para base) e depois por x
-  rows.sort((a, b) => (Math.abs(a.y - b.y) < 2 ? a.x - b.x : b.y - a.y));
-  // Agrupa por Y
-  const lines = [];
-  let cur = null;
-  let curY = null;
-  for (const r of rows) {
-    if (curY === null || Math.abs(r.y - curY) >= 2) {
-      if (cur) lines.push(cur);
-      cur = r.s;
-      curY = r.y;
-    } else {
-      cur += " " + r.s;
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines.join("\n");
+  return agruparLinhas(itensPagina(items))
+    .map(linha => juntarItensLinha(linha.itens))
+    .filter(Boolean)
+    .join("\n");
 }
 
 async function onPdfUpload(e) {
@@ -765,6 +857,7 @@ async function onPdfUpload(e) {
     if (typeof pdfjsLib === "undefined") throw new Error("pdf.js não carregado");
     pdfjsLib.GlobalWorkerOptions.workerSrc = "js/pdf.worker.min.js";
     let allText = "";
+    const paginas = []; // itens com posição (x, y) de cada página: usados para ler o quadro de EPI
     for (const file of files) {
       const buf = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -773,19 +866,23 @@ async function onPdfUpload(e) {
         const page = await pdf.getPage(p);
         const content = await page.getTextContent();
         txt += pageLines(content.items) + "\n";
+        paginas.push(itensPagina(content.items));
       }
       allText += "\n" + txt;
     }
     const parsed = parsePdfText(allText);
-    if (parsed.length) {
-      state.cargos = parsed;
-      renderCargos(); save();
-      msg.textContent = "✓ Extraídos " + parsed.length + " cargo(s). Revise e ajuste os campos.";
-      msg.classList.add("ok");
-    } else {
-      msg.textContent = "⚠ Texto extraído, mas nenhum cargo identificado. Adicione os cargos manualmente.";
-      msg.classList.add("err");
-    }
+    const tinhaMarcacoesEpi = (state.cargos || []).some(c => c.epis && Object.keys(c.epis).length);
+    if (parsed.length) state.cargos = parsed;
+    garantirEpis();
+    // EPIs do PDF: o quadro passa a ter só as colunas identificadas + as marcações por cargo
+    const localizarCargo = criarLocalizadorCargosEpi(state.cargos);
+    const dadosEpi = extrairEpisDoPdf(allText, paginas, localizarCargo);
+    // os cargos são recriados a cada importação: sem EPI no PDF, as marcações anteriores somem
+    if (tinhaMarcacoesEpi && parsed.length) dadosEpi.info.marcacoesAnteriores = true;
+    const resEpi = aplicarEpisDoPdf(dadosEpi, localizarCargo, { substituir: true });
+    renderCargos(); save();
+    msg.textContent = mensagemImportacaoPdf(parsed.length, resEpi, dadosEpi.info);
+    msg.classList.add(parsed.length || resEpi.colunas ? "ok" : "err");
   } catch (err) {
     msg.textContent = "⚠ Falha na extração: " + (err.message || err);
     msg.classList.add("err");
@@ -793,14 +890,110 @@ async function onPdfUpload(e) {
   e.target.value = "";
 }
 
+/* Cabeçalho de página do modelo: o título do programa seguido do contato de
+   quem emitiu o documento. Repete-se no topo de todas as páginas; sem removê-lo,
+   o último campo antes da quebra de página absorve endereço, CNPJ, e-mail e
+   telefone. A leitura se prende aos rótulos fixos (título e linhas de contato);
+   o endereço sem rótulo só entra no bloco quando a linha seguinte é de contato. */
+const RE_TITULO_PAGINA = /^(?:PGR|PCMSO)(?:\s+NR\s*-?\s*\d{1,2})?\s*[-–—]\s*Programa\b/i;
+const RE_CONTATO_PAGINA = /^(?:CEP\s*:|CNPJ\s*:|E-?mail\s*:|Telefone\s*:|Tel\.?\s*:|Site\s*:|www\.|https?:\/\/)/i;
+function semCabecalhoPagina(linhas) {
+  const saida = [];
+  for (let i = 0; i < linhas.length; i++) {
+    if (!RE_TITULO_PAGINA.test(linhas[i])) { saida.push(linhas[i]); continue; }
+    let j = i + 1;
+    const limite = Math.min(linhas.length, i + 6);
+    while (j < limite) {
+      if (RE_CONTATO_PAGINA.test(linhas[j])) { j++; continue; }
+      if (linhas[j + 1] !== undefined && RE_CONTATO_PAGINA.test(linhas[j + 1])) { j++; continue; }
+      break;
+    }
+    i = j - 1;
+  }
+  return saida;
+}
+
+/* "AMBIENTES LEVANTADOS": a lista de ambientes do documento com a descrição de
+   cada um. Retorna Map(nome normalizado → descrição). O cargo herda a descrição
+   do ambiente informado em "Ambientes:". */
+const normalizarAmbiente = texto => String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+const RE_MARCADOR_AMBIENTE = /^[\uf0c8\uf0a7\uf0b7•▪]\s+(.+)$/;
+const RE_NOME_AMBIENTE = /^[A-ZÀ-Ú0-9][A-ZÀ-Ú0-9\s()\/.\-]{2,59}$/;
+const RE_DESCRICAO_AMBIENTE = /descri[cç][aã]o do ambiente(?: de trabalho)?\s*:/i;
+const RE_FIM_AMBIENTES = /^(?:CARGO\s+[A-ZÁÀÂÃÉÊÍÎÓÔÕÚÛÇÑ]|INVENTÁRIO DE RISCOS\b|RISCOS\s|CONTROLE MÉDICO\b|CRONOGRAMA\b|AMBIENTES LEVANTADOS\b)/;
+function lerAmbientesLevantados(linhas) {
+  const mapa = new Map();
+  const inicios = [];
+  linhas.forEach((l, i) => { if (/^AMBIENTES LEVANTADOS\b/i.test(l)) inicios.push(i); });
+  // vários arquivos podem trazer a lista (PGR e PCMSO): a primeira descrição vale
+  inicios.forEach(inicio => {
+    const daSecao = new Map();
+    const somar = (chave, texto) => {
+      daSecao.set(chave, ((daSecao.get(chave) || "") + " " + texto).replace(/\s+/g, " ").trim());
+    };
+    let chave = "";
+    let capturando = false;
+    for (let i = inicio + 1; i < linhas.length; i++) {
+      const linha = linhas[i];
+      if (RE_FIM_AMBIENTES.test(linha)) break;
+      const marcador = linha.match(RE_MARCADOR_AMBIENTE);
+      if (marcador) {
+        chave = normalizarAmbiente(marcador[1]);
+        capturando = false;
+        if (chave && !daSecao.has(chave)) daSecao.set(chave, "");
+        continue;
+      }
+      const rotulo = linha.match(RE_DESCRICAO_AMBIENTE);
+      if (rotulo) {
+        if (!chave) continue;
+        capturando = true;
+        const resto = linha.slice(rotulo.index + rotulo[0].length).trim();
+        if (resto) somar(chave, resto);
+        continue;
+      }
+      // nome de ambiente sem marcador (quando o glifo não é extraído do PDF)
+      const nomeSolto = !linha.includes(":") && RE_NOME_AMBIENTE.test(linha) && /[A-ZÀ-Ú]{3}/.test(linha);
+      if (nomeSolto) {
+        const nome = normalizarAmbiente(linha);
+        capturando = false;
+        if (nome && !daSecao.has(nome)) { chave = nome; daSecao.set(chave, ""); }
+        continue;
+      }
+      if (capturando && chave) somar(chave, linha);
+    }
+    daSecao.forEach((descricao, nome) => {
+      if (!mapa.has(nome) || (!mapa.get(nome) && descricao)) mapa.set(nome, descricao);
+    });
+  });
+  return mapa;
+}
+function descricaoDoAmbiente(setor, mapa) {
+  if (!mapa || !mapa.size) return "";
+  const partes = String(setor || "").split(/[,;]|\s+E\s+/i).map(normalizarAmbiente).filter(Boolean);
+  const descricoes = [];
+  for (const parte of partes) {
+    let chave = mapa.has(parte) ? parte : "";
+    if (!chave) {
+      // ambiente com complemento (ex.: "Caixa - Térreo"): aceita o nome contido mais longo
+      const contidos = Array.from(mapa.keys()).filter(k => k && parte.includes(k));
+      const maior = contidos.reduce((a, b) => (b.length > a.length ? b : a), "");
+      if (maior && contidos.filter(k => k.length === maior.length).length === 1) chave = maior;
+    }
+    const descricao = chave ? mapa.get(chave) : "";
+    if (descricao && !descricoes.includes(descricao)) descricoes.push(descricao);
+  }
+  return descricoes.join(" ");
+}
+
 /* Heuristic parser for dirceu system PDFs (best-effort, editable).
    Opera sobre linhas para preservar agrupamento de checkmarks/riscos. */
 function parsePdfText(text) {
   // O pdf.js pode reunir dois agentes na mesma linha quando compartilham a
   // coordenada Y. Separa essas ocorrências antes de identificar os blocos.
-  const lines = text.split(/\r?\n/)
+  const lines = semCabecalhoPagina(text.split(/\r?\n/)
     .flatMap(l => l.split(/(?=\uf0c8\s+)/))
-    .map(l => l.replace(/[ \t]+/g, " ").trim());
+    .map(l => l.replace(/[ \t]+/g, " ").trim()));
   const cargos = [];
   const chaveRisco = r => (r.agente || "").trim().toUpperCase().replace(/\s+/g, " ") + "|" +
     (r.tipoDeRisco || "").trim().toUpperCase();
@@ -822,7 +1015,7 @@ function parsePdfText(text) {
         base[campo] = valorNovo;
       } else if (campo === "controlesExistentes" && String(valorNovo).includes(String(atual)) &&
         String(valorNovo).length > String(atual).length) {
-        // Completa, por exemplo, os danos já existentes com as medidas do outro bloco.
+        // Mantém a lista de medidas mais completa quando outro bloco traz a mesma lista com mais itens.
         base[campo] = valorNovo;
       }
     }
@@ -835,6 +1028,10 @@ function parsePdfText(text) {
     if (/^CARGO\s+[A-ZÁÀÂÃÉÊÍÎÓÔÕÚÛÇÑ]/.test(l)) blockStarts.push(i);
   });
   if (!blockStarts.length) return [];
+
+  // Descrição de cada ambiente (seção "AMBIENTES LEVANTADOS") e as descrições
+  // que vierem dentro do próprio bloco do cargo.
+  const descricaoPorAmbiente = lerAmbientesLevantados(lines);
 
   // Classificação de categoria de risco
   const catMap = {
@@ -867,9 +1064,10 @@ function parsePdfText(text) {
     const be = idx + 1 < blockStarts.length ? blockStarts[idx + 1] : lines.length;
     const block = lines.slice(bi, be);
 
-    // Cabeçalho: "CARGO <X> - <Y>"
+    // Cabeçalho: "CARGO <X> - CBO: <n>" (ou "CARGO <X> - <Y>")
     const head = block[0];
-    const headM = head.match(/^CARGO\s+(.+?)\s+-\s+(.+)$/i);
+    const headCbo = head.match(/^CARGO\s+(.+?)\s+[-–—]\s*CBO\s*:?\s*([\d.\-]+)\s*$/i);
+    const headM = headCbo || head.match(/^CARGO\s+(.+?)\s+-\s+(.+)$/i);
     if (!headM) return;
     const cargoName = headM[1].trim();
     // O texto depois do " - " é o CBO. O setor vem da seção "Ambientes:".
@@ -887,13 +1085,14 @@ function parsePdfText(text) {
 
     const c = newCargo();
     c.cargo = cargoName;     // nome do cargo (antes do " - ")
+    if (headCbo) c.cbo = headCbo[2];
 
     // Campos do bloco. O label e o valor podem estar na mesma linha
     // (pdf.js costuma juntar "Empregados: 3 pessoas..." em uma linha).
-    const secValue = (sec, label) => {
+    const secValue = (sec, label, somentePrimeiraLinha) => {
       const first = sec.lines[0] || "";
       const restOfFirst = first.replace(new RegExp("^" + label + "\\s*"), "").trim();
-      const following = sec.lines.slice(1).join(" ").trim();
+      const following = somentePrimeiraLinha ? "" : sec.lines.slice(1).join(" ").trim();
       return (restOfFirst + " " + following).replace(/\s+/g, " ").trim();
     };
     const labelRe = /^(AMBIENTES LEVANTADOS\b|Ambientes:|Empregados:|Atividades:|IQCT:|CONTROLE MÉDICO|RISCOS |INVENTÁRIO DE RISCOS )/i;
@@ -930,7 +1129,17 @@ function parsePdfText(text) {
         const valor = lerDescricaoAmbiente(sec.lines);
         if (valor) descricaoAmbientePdf = valor;
       } else if (sec.key.startsWith("Ambientes:")) {
-        const val = secValue(sec, "Ambientes:");
+        // O ambiente fica na linha do rótulo. As linhas seguintes só entram quando
+        // são outros ambientes (há "Empregados:" depois) ou a continuação do nome.
+        const proxima = sections[si + 1];
+        const comEmpregados = !!(proxima && proxima.key.startsWith("Empregados:"));
+        const naLinha = (sec.lines[0] || "").replace(/^Ambientes:\s*/, "").trim();
+        let val = (!naLinha || comEmpregados) ? secValue(sec, "Ambientes:") : naLinha;
+        const abre = (val.match(/\(/g) || []).length;
+        const fecha = (val.match(/\)/g) || []).length;
+        if (abre > fecha && sec.lines.length > 1 && /^\(/.test(sec.lines[1].trim())) {
+          val = (val + " " + sec.lines[1].trim()).replace(/\s+/g, " ").trim();
+        }
         if (val) {
           const ambiente = val.replace(/\(Ambiente Principal\)/gi, "").replace(/\s+/g, " ").trim();
           c.setor = ambiente;
@@ -945,15 +1154,20 @@ function parsePdfText(text) {
       } else if (sec.key.startsWith("Atividades:")) {
         // O texto da atividade pode se envolver ao redor do label "Atividades:"
         // (pdf.js insere o label no meio do parágrafo). Captura o trecho após o
-        // label + linhas seguintes, e prepend a linha anterior se for texto de atividade.
+        // label + linhas seguintes, e prepend as linhas entre o rótulo anterior e
+        // o label se forem texto de atividade.
         let val = secValue(sec, "Atividades:");
         const startK = secIdx[si];
         const secaoAnterior = sections[si - 1];
         if (startK > 0 && !(secaoAnterior && /^AMBIENTES LEVANTADOS\b/i.test(secaoAnterior.key))) {
-          const prev = block[startK - 1];
-          if (prev && !labelRe.test(prev) && !introRe.test(prev) && prev.length > 10) {
-            val = (prev + " " + val).replace(/\s+/g, " ").trim();
+          const kIni = si > 0 ? secIdx[si - 1] + 1 : 1;
+          const anteriores = [];
+          for (let k = startK - 1; k >= kIni; k--) {
+            const linha = block[k];
+            if (labelRe.test(linha) || introRe.test(linha)) break;
+            if (linha.length > 10) anteriores.unshift(linha);
           }
+          if (anteriores.length) val = (anteriores.join(" ") + " " + val).replace(/\s+/g, " ").trim();
         }
         if (val) c.descAtividades = val;
       } else if (sec.key.startsWith("IQCT:")) {
@@ -1051,7 +1265,7 @@ function parsePdfText(text) {
         "Medidas administrativas ou de organização do trabalho:",
         "Medidas? de Prevenção:", "Possíveis danos à saúde:",
         "Metodologia:", "Descrição do Agente(?: Nocivo)?:",
-        "Probabilidade:", "Severidade:", rotuloNivelRisco,
+        "Probabilidade:", "Severidade:", rotuloNivelRisco, "Estimativa:",
       ].join("|");
       const valorCampo = (texto, rotulo) => {
         const re = new RegExp(rotulo + "(.*?)(?=\\s+(?:" + separadoresRisco + ")|$)", "i");
@@ -1075,6 +1289,10 @@ function parsePdfText(text) {
       const nomesRiscosCargo = Array.from(new Set(block.filter(l => /^\uf0c8\s+/.test(l))
         .map(l => normalizarRisco(nomeSemESocial(dadosDoAgente(l.replace(/^\uf0c8\s+/, ""))))).filter(Boolean)))
         .sort((a, b) => b.length - a.length);
+      /* True quando o trecho é só o nome do risco (ou uma lista de nomes de
+         riscos do cargo): nesse caso o PDF não define uma fonte, e o campo
+         recebe o texto padrão "Desenvolvimento das atividades específicas da
+         atribuição do cargo" — o mesmo que o PCMSO traz para esses riscos. */
       const linhaSoContemRiscos = texto => {
         let restante = " " + normalizarRisco(texto) + " ";
         for (const nome of nomesRiscosCargo) {
@@ -1089,6 +1307,7 @@ function parsePdfText(text) {
         "Exposição:", "Medidas administrativas ou de organização do trabalho:",
         "Medidas? de Prevenção:", "Possíveis danos à saúde:", "Metodologia:",
         "Descrição do Agente(?: Nocivo)?:", "Probabilidade:", "Severidade:", rotuloNivelRisco,
+        "Estimativa:",
       ].join("|");
       const valorFontes = linhas => {
         const valores = [];
@@ -1137,17 +1356,27 @@ function parsePdfText(text) {
         const proximoAgente = sec.lines.slice(k + 1).findIndex(l => /^\uf0c8\s+/.test(l));
         const fim = proximoAgente < 0 ? sec.lines.length : k + 1 + proximoAgente;
         const rest = sec.lines.slice(k, fim).join(" ");
-        const danos = valorCampo(rest, "Possíveis danos à saúde:");
-        const medidas = valorCampo(rest, "Medidas administrativas ou de organização do trabalho:");
-        r.lesoesAgravos = danos;
-        r.fontesCircunstancias = valorFontes(sec.lines.slice(k, fim));
-        r.controlesExistentes = [medidas, danos].filter(Boolean).join(" ");
-        r.tipoDeExposicao = valorCampo(rest, "Exposição:");
-        r.probabilidadeFrequencia = valorCampo(rest, "Probabilidade:");
-        r.severidadeGravidade = valorCampo(rest, "Severidade:");
+        // Pontuação solta no fim do valor (ex.: "." de ornamento da página) não faz parte do dado.
+        const limparValor = texto => String(texto || "").replace(/\s+[.,;]+$/, "").trim();
+        const medidas = [
+          valorCampo(rest, "Medidas administrativas ou de organização do trabalho:"),
+          valorCampo(rest, "Medidas? de Prevenção:"),
+        ].filter(Boolean);
+        r.lesoesAgravos = limparValor(valorCampo(rest, "Possíveis danos à saúde:"));
+        r.fontesCircunstancias = limparValor(valorFontes(sec.lines.slice(k, fim)));
+        // "Controle Existentes" traz só as medidas; os possíveis danos ficam em "Lesões e Agravos".
+        r.controlesExistentes = medidas.length > 1
+          ? medidas.map((m, i) => (i < medidas.length - 1 ? m.replace(/[;.\s]+$/, "") : m)).join("; ")
+          : (medidas[0] || "");
+        r.tipoDeExposicao = limparValor(valorCampo(rest, "Exposição:"));
+        r.probabilidadeFrequencia = limparValor(valorCampo(rest, "Probabilidade:"));
+        r.severidadeGravidade = limparValor(valorCampo(rest, "Severidade:"));
         r.nivelClassificacaoRisco = apenasNivelRisco(valorCampo(rest, rotuloNivelRisco));
-        r.metodologia = valorCampo(rest, "Metodologia:");
-        r.descricaoAgente = valorCampo(rest, "Descrição do Agente(?: Nocivo)?:");
+        r.metodologia = limparValor(valorCampo(rest, "Metodologia:"));
+        r.descricaoAgente = limparValor(valorCampo(rest, "Descrição do Agente(?: Nocivo)?:"));
+        // "Metodologia: Critério Qualitativo." → quantificação "Qualitativo"
+        const criterio = r.metodologia.match(/\b(qualitativ[oa]|quantitativ[oa])\b/i);
+        if (criterio) r.quantificacao = /^qualitativ/i.test(criterio[1]) ? "Qualitativo" : "Quantitativo";
 
         const key = chaveRisco(r);
         const existente = riscosPorChave.get(key);
@@ -1203,6 +1432,13 @@ function parsePdfText(text) {
   // Aplica os fallbacks somente após todas as mesclagens: os dados reais de
   // qualquer ocorrência do risco sempre prevalecem sobre os textos padrão.
   for (const cargo of byName.values()) {
+    // Descrição do ambiente: a da lista "AMBIENTES LEVANTADOS" prevalece sobre o
+    // texto provisório (nome do setor ou descrição padrão).
+    const descricaoLista = descricaoDoAmbiente(cargo.setor, descricaoPorAmbiente);
+    const atual = cargo.descAmbiente;
+    if (descricaoLista && (!atual || atual === DESCRICAO_AMBIENTE_PADRAO || atual === cargo.setor)) {
+      cargo.descAmbiente = descricaoLista;
+    }
     for (const risco of cargo.riscos) {
       if (!String(risco.fontesCircunstancias || "").trim()) {
         risco.fontesCircunstancias = FONTES_CIRCUNSTANCIAS_PADRAO;
@@ -1213,6 +1449,710 @@ function parsePdfText(text) {
     }
   }
   return Array.from(byName.values());
+}
+
+/* =====================================================================
+   Leitura de EPIs do PDF importado
+   ---------------------------------------------------------------------
+   Três estratégias, nesta ordem:
+   1) Quadro de distribuição de EPI (tabela): cabeçalho "FUNÇÕES" (ou
+      nomes de EPI na vertical) e linhas de cargo com marcas P / E / "-".
+      A posição X de cada item do pdf.js liga cada marca à coluna certa.
+   2) Tabela "EPIS - <CARGO>" do PGR: uma linha por EPI, com o risco e a
+      coluna "Utilizado". Todo EPI listado entra no quadro; o que está
+      marcado como utilizado vira P (permanente) e o resto, "não se aplica".
+   3) Listas de EPI dentro do bloco de cada cargo ("EPI: ...",
+      "Equipamentos de Proteção Individual: ..."). Como não há P/E,
+      essas são marcadas como P (permanente).
+   Em todas, a leitura se prende aos rótulos e à posição das colunas: os
+   nomes de EPI, de cargo e de setor entram como dados. O quadro não tem
+   colunas padrão: depois da importação, só aparecem os EPIs identificados
+   no PDF. */
+
+/* Itens de texto de uma página com posição (x, y), tamanho e rotação. */
+function itensPagina(items) {
+  const out = [];
+  for (const it of items || []) {
+    const s = String(it.str || "").trim();
+    if (!s) continue;
+    const t = it.transform || [1, 0, 0, 1, 0, 0];
+    out.push({
+      s,
+      x: Number(t[4]) || 0,
+      y: Number(t[5]) || 0,
+      w: Number(it.width) || 0,
+      h: Number(it.height) || 0,
+      rot: Math.atan2(Number(t[1]) || 0, Number(t[0]) || 1), // 0 = horizontal, ±π/2 = vertical
+    });
+  }
+  return out;
+}
+
+function ehVertical(it) { return Math.abs(it.rot) >= 1.2; } // ~69°: exclui textos inclinados a 45°
+
+/* Centro horizontal do item (texto vertical ocupa a altura da fonte em X). */
+function centroItem(it) {
+  if (ehVertical(it)) return it.rot > 0 ? it.x - it.h / 2 : it.x + it.h / 2;
+  return it.x + it.w / 2;
+}
+
+/* Agrupa itens da mesma linha visual (coordenada Y próxima), de cima para baixo. */
+function agruparLinhas(itens, tolerancia) {
+  const tol = tolerancia || 2;
+  const linhas = [];
+  itens.slice().sort((a, b) => (b.y - a.y) || (a.x - b.x)).forEach(it => {
+    const atual = linhas[linhas.length - 1];
+    if (atual && Math.abs(it.y - atual.y) < tol) atual.itens.push(it);
+    else linhas.push({ y: it.y, itens: [it] });
+  });
+  return linhas;
+}
+
+/* Texto de uma linha: junta os itens na ordem de X. Itens encostados entram sem
+   espaço no meio — é o caso das ligaduras ("fi", "fl") que o pdf.js entrega em
+   itens separados, e que senão virariam "especí fi ca". */
+function juntarItensLinha(itens) {
+  let texto = "";
+  let fim = null;
+  (itens || []).slice().sort((a, b) => a.x - b.x).forEach(it => {
+    if (texto && (fim === null || it.x - fim > 1)) texto += " ";
+    texto += it.s;
+    fim = Math.max(fim === null ? it.x : fim, it.x + it.w);
+  });
+  return texto.replace(/\s+/g, " ").trim();
+}
+
+/* Chave de comparação: sem acento, maiúscula e sem pontuação. */
+function normChaveEpi(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+}
+
+/* Tira marcadores, numeração, CA, datas e quantidades do nome do EPI. */
+function limparNomeEpi(s) {
+  return String(s || "")
+    .replace(/^[\uf000-\uf8ff\u2022\u00b7\u25cf\u25aa\-–—*]+\s*/, "")
+    .replace(/^\d+\s*[.)]\s*/, "")
+    .replace(/\bC\.?\s*A\.?\s*[:\-]?\s*\d{2,}/gi, " ")
+    .replace(/\(\s*\)/g, " ")
+    .replace(/\bN[º°o]\s*[:\-]?\s*\d+/gi, " ")
+    .replace(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b/g, " ")
+    .replace(/\b\d{1,2}\/\d{4}\b/g, " ")
+    .replace(/\b\d+\s*(?:un(?:id(?:ades?)?)?|par(?:es)?|kits?|pe[cç]as?)\b/gi, " ")
+    .replace(/\b(?:data\s+de\s+)?validade\b/gi, " ")
+    .replace(/\b(?:qtd\.?|quantidade)\b/gi, " ")
+    .replace(/^(?:uso|utiliza[cç][aã]o|fornecimento|emprego)\s+d[eoa]s?\s+/i, "")
+    .replace(/^(?:e|ou)\s+/i, "")
+    .replace(/^[-–—/\s]+/, "")
+    .replace(/[\s.,;:\-–—/]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/* Termos que indicam equipamento de proteção (usados para validar listas em texto). */
+const EPI_PALAVRAS_CHAVE = [
+  "BOTINA", "BOTA", "SAPATO", "TENIS", "CALCADO", "CAPACETE", "OCULOS", "PROTETOR", "LUVA", "MASCARA",
+  "RESPIRADOR", "ABAFADOR", "AURICULAR", "CONCHA", "PLUG", "CINTO", "TALABARTE", "TRAVA QUEDA", "AVENTAL",
+  "MANGA", "MANGUITO", "PERNEIRA", "CANELEIRA", "JOELHEIRA", "COTOVELEIRA", "DEDEIRA", "CREME", "SOLAR",
+  "FPS", "REPELENTE", "COLETE", "REFLETIVO", "JALECO", "MACACAO", "TOUCA", "GORRO", "UNIFORME", "VESTIMENTA",
+  "ROUPA", "CONJUNTO", "KIT", "CALCA", "CAMISA", "BLUSAO", "CAPA", "BAINHA", "SUSPENSOR", "ESCUDO", "VISEIRA",
+  "FACE SHIELD", "FILTRO", "CARTUCHO", "SEMIFACIAL", "FACIAL", "AUTONOMO", "CILINDRO", "CHUVEIRO",
+  "LAVA OLHOS", "SINALIZACAO", "CONE", "FITA", "LANTERNA", "RADIO", "APITO", "MOSQUETAO", "ANCORAGEM",
+  "CORDA", "LINHA DE VIDA", "EPI", "E P I",
+];
+/* Palavra inteira (aceita plural), para "CAPA" não casar com "CAPACETE". */
+const EPI_RE_PALAVRA_CHAVE = EPI_PALAVRAS_CHAVE.map(p => new RegExp("\\b" + p + "(?:S|ES|AS|OS|AIS)?\\b"));
+
+function nomeEpiValido(nome, exigirPalavraChave) {
+  const n = String(nome || "").trim();
+  if (n.length < 3 || n.length > 70) return false;
+  if (!/[A-Za-zÀ-ÿ]{3,}/.test(n)) return false;
+  if (/[:;]/.test(n)) return false;
+  if (n.split(/\s+/).length > 7) return false;
+  const chave = normChaveEpi(n);
+  if (!chave) return false;
+  if (/^(EPI|EPIS|E P I|EQUIPAMENTO DE PROTECAO INDIVIDUAL|EQUIPAMENTOS DE PROTECAO INDIVIDUAIS|EQUIPAMENTO|EQUIPAMENTOS|INDIVIDUAL|INDIVIDUAIS|OUTRO|OUTROS|NENHUM|NENHUMA|NADA|NA|N A|SIM|NAO|NAO SE APLICA|SEM EPI|TOTAL|TOTAIS|LEGENDA|FUNCOES|FUNCAO|CARGO|CARGOS|SETOR|DESCRICAO|QUANTIDADE|VALIDADE|DATA|NOME|CA)$/.test(chave)) return false;
+  // frases e rótulos de tabela não são nomes de EPI
+  if (/\b(TORNAR|OBRIGATORI[OA]|OBRIGATORIEDADE|USO|UTILIZACAO|FORNECIMENTO|TREINAMENTO|CONFORME|QUADRO|DISTRIBUICAO|FICHA|RECEBI|TERMO|ASSINATURA|VALIDADE|QUANTIDADE|DESCRICAO|CODIGO|NIVEL|DEVE|DEVERA|PORTARIA|ARTIGO|CLT|NR)\b/.test(chave)) return false;
+  if (exigirPalavraChave && !EPI_RE_PALAVRA_CHAVE.some(re => re.test(chave))) return false;
+  return true;
+}
+
+/* P / E / "-" (e equivalentes) → valor da célula; null = não é marca. */
+function valorMarcaEpi(token) {
+  const t = String(token || "").toUpperCase().replace(/[.\s]/g, "");
+  if (t === "P") return "P";
+  if (t === "E") return "E";
+  if (t === "X") return "P"; // "X" = usa o EPI: interpretado como permanente
+  if (["-", "–", "—", "‐", "‑", "−", "N", "NA", "N/A", "NAO", "SEM"].includes(t)) return "";
+  return null;
+}
+
+/* Quebra uma lista em texto ("botina, óculos e luva") em nomes válidos. */
+function partesListaEpi(texto) {
+  const partes = [];
+  String(texto || "").split(/[,;\n]/).forEach(pedaco => {
+    const p = limparNomeEpi(pedaco);
+    if (!p) return;
+    if (/\s+(?:e|ou)\s+/i.test(p)) {
+      const sub = p.split(/\s+(?:e|ou)\s+/i).map(limparNomeEpi).filter(Boolean);
+      if (sub.length > 1 && sub.every(s => nomeEpiValido(s, true))) { sub.forEach(s => partes.push(s)); return; }
+    }
+    if (nomeEpiValido(p, true)) partes.push(p);
+  });
+  return partes.map(p => p.charAt(0).toUpperCase() + p.slice(1));
+}
+
+function cortarFrase(s) {
+  const texto = String(s || "");
+  const m = texto.match(/\.\s+(?=[A-ZÁÀÂÃÉÊÍÎÓÔÕÚÛÇÑ])/);
+  return m ? texto.slice(0, m.index) : texto;
+}
+
+const RE_ANCORA_FUNCOES = /^(FUN[CÇ][OÕ]ES|FUN[CÇ][AÃ]O|CARGOS?)$/i;
+const RE_TITULO_QUADRO_EPI = /QUADRO\s+DE\s+(?:DISTRIBUI[CÇ][AÃ]O\s+DE\s+)?EPI/i;
+
+/* Itens que podem ser títulos das colunas de EPI de um quadro nesta página. */
+function candidatosCabecalhoEpi(itens, ancora) {
+  if (!ancora) {
+    // sem rótulo "FUNÇÕES": só considera a página se ela tiver o título do quadro
+    return itens.some(it => RE_TITULO_QUADRO_EPI.test(it.s)) ? itens.filter(ehVertical) : [];
+  }
+  const cx = centroItem(ancora);
+  // texto horizontal: mesma linha do rótulo "FUNÇÕES" (ou logo abaixo)
+  const horizontais = itens.filter(it => it !== ancora && !ehVertical(it) &&
+    it.y <= ancora.y + 3 && it.y >= ancora.y - 40 && centroItem(it) > cx);
+  // texto vertical: agrupa por X (uma coluna pode ter o nome quebrado em vários trechos);
+  // o grupo entra se cruza a linha do rótulo ou a faixa vertical de um grupo já aceito
+  const grupos = [];
+  itens.filter(it => ehVertical(it) && it.x > cx).forEach(it => {
+    const g = grupos.find(g => Math.abs(g.x - it.x) <= 3);
+    if (g) g.itens.push(it); else grupos.push({ x: it.x, itens: [it] });
+  });
+  const extensao = g => {
+    const bases = g.itens.map(it => (it.rot > 0 ? it.y : it.y - it.w));
+    const topos = g.itens.map(it => (it.rot > 0 ? it.y + it.w : it.y));
+    return { base: Math.min(...bases), topo: Math.max(...topos) };
+  };
+  const aceitos = [];
+  let mudou = true;
+  while (mudou) {
+    mudou = false;
+    grupos.forEach(g => {
+      if (g.aceito) return;
+      const e = extensao(g);
+      const naLinha = e.base <= ancora.y + 6 && e.topo >= ancora.y - 6;
+      const naFaixa = e.base >= ancora.y - 55 && aceitos.some(a => {
+        const ea = extensao(a);
+        return e.base <= ea.topo + 6 && e.topo >= ea.base - 6;
+      });
+      if (naLinha || naFaixa) { g.aceito = true; aceitos.push(g); mudou = true; }
+    });
+  }
+  return horizontais.concat(aceitos.flatMap(g => g.itens));
+}
+
+/* Transforma os candidatos em colunas ordenadas pela posição X.
+   Um nome de EPI pode vir quebrado em vários itens do pdf.js (ou em várias linhas
+   dentro da célula): itens de mesmo X são emendados antes de validar o nome. */
+function colunasDoCabecalho(candidatos) {
+  const grupos = [];
+  candidatos.slice().sort((a, b) => a.x - b.x).forEach(it => {
+    const vertical = ehVertical(it);
+    const g = grupos.find(g => ehVertical(g.itens[0]) === vertical && Math.abs(g.x - it.x) <= (vertical ? 3 : 8));
+    if (g) g.itens.push(it); else grupos.push({ x: it.x, itens: [it] });
+  });
+  const colunas = [];
+  grupos.forEach(g => {
+    const vertical = ehVertical(g.itens[0]);
+    const sobe = g.itens[0].rot > 0; // vertical anti-horário: lê de baixo para cima
+    const ordenados = g.itens.slice().sort((a, b) => vertical ? (sobe ? a.y - b.y : b.y - a.y) : b.y - a.y);
+    let nome = "";
+    let fim = null;
+    ordenados.forEach(it => {
+      if (!vertical) { nome += (nome ? " " : "") + it.s; return; }
+      // trechos emendados do mesmo nome vêm sem espaço entre si
+      const termino = sobe ? it.y + it.w : it.y - it.w;
+      if (nome && (fim === null || Math.abs(it.y - fim) > 3)) nome += " ";
+      nome += it.s;
+      fim = termino;
+    });
+    nome = limparNomeEpi(nome);
+    const chave = normChaveEpi(nome);
+    if (!nomeEpiValido(nome, false) || valorMarcaEpi(nome) !== null) return;
+    const centros = g.itens.map(centroItem);
+    colunas.push({
+      nome, chave, vertical,
+      cx: centros.reduce((s, v) => s + v, 0) / centros.length,
+      x0: Math.min(...g.itens.map(it => it.x)),
+      x1: Math.max(...g.itens.map(it => it.x + (vertical ? 0 : it.w))),
+      y: Math.min(...g.itens.map(it => it.y)),
+    });
+  });
+  // um título horizontal que abrange duas ou mais colunas não é uma coluna
+  const semAbrangencia = colunas.filter(c => c.vertical ||
+    colunas.filter(o => o !== c && o.cx >= c.x0 - 2 && o.cx <= c.x1 + 2).length < 2);
+  const unicas = [];
+  const vistas = new Set();
+  semAbrangencia.sort((a, b) => a.cx - b.cx).forEach(c => {
+    if (vistas.has(c.chave)) return;
+    vistas.add(c.chave);
+    unicas.push(c);
+  });
+  return unicas;
+}
+
+/* Lê um quadro de distribuição de EPI de uma página, a partir de um rótulo "FUNÇÕES".
+   Retorna { colunas, registros: [{ nome, marcas: Map(coluna → valor) }] } ou null. */
+function lerQuadroComAncora(itens, ancora, temTitulo, localizarCargo) {
+  const colunas = colunasDoCabecalho(candidatosCabecalhoEpi(itens, ancora));
+  if (!colunas.length) return null;
+  if (!ancora && colunas.length < 2) return null;
+  const yLimite = Math.min(...colunas.map(c => c.y)) - 2;
+  const espacamento = colunas.length > 1
+    ? Math.min(...colunas.slice(1).map((c, i) => c.cx - colunas[i].cx))
+    : 30;
+  const tol = Math.max(10, espacamento / 2);
+  const limiteNome = colunas[0].cx - tol;
+  const colunaMaisProxima = x => {
+    let melhor = -1, dist = Infinity;
+    colunas.forEach((c, i) => { const d = Math.abs(c.cx - x); if (d < dist) { dist = d; melhor = i; } });
+    return dist <= tol ? melhor : -1;
+  };
+  const linhas = agruparLinhas(itens.filter(it => it.y < yLimite));
+  const registros = [];
+  let pendente = "";
+  let interpretouX = false;
+  let temMarcas = false;
+  for (const linha of linhas) {
+    const ordenados = linha.itens.slice().sort((a, b) => a.x - b.x);
+    const marcas = new Map();
+    ordenados.filter(it => centroItem(it) >= limiteNome).forEach(it => {
+      const tokens = it.s.split(/\s+/).filter(Boolean);
+      const valores = tokens.map(valorMarcaEpi);
+      if (!tokens.length || valores.some(v => v === null)) return;
+      if (tokens.some(t => t.toUpperCase() === "X")) interpretouX = true;
+      if (valores.length > 1) {
+        // várias marcas no mesmo item: atribui em sequência a partir da coluna mais próxima
+        let idx = colunaMaisProxima(it.x);
+        if (idx < 0) idx = 0;
+        valores.forEach(v => { if (idx < colunas.length) { marcas.set(idx, v); temMarcas = true; idx++; } });
+      } else {
+        const idx = colunaMaisProxima(centroItem(it));
+        if (idx >= 0) { marcas.set(idx, valores[0]); temMarcas = true; }
+      }
+    });
+    const nome = ordenados.filter(it => centroItem(it) < limiteNome)
+      .map(it => it.s).join(" ").replace(/\s+/g, " ").trim();
+    if (!nome) {
+      // linha só com marcas: continuação de um nome quebrado na linha anterior
+      if (marcas.size && pendente) { registros.push({ nome: pendente, marcas }); pendente = ""; }
+      continue;
+    }
+    if (/^(LEGENDA|ANEXO|TOTAL|TOTAIS)\b/i.test(nome)) break;
+    if (/^SETOR\b/i.test(nome)) { pendente = ""; continue; }
+    if (marcas.size) {
+      const completo = pendente ? pendente + " " + nome : nome;
+      let alvo = "";
+      if (localizarCargo.exato(completo).length) alvo = completo;
+      else if (localizarCargo.exato(nome).length) alvo = nome;
+      else if (!pendente && localizarCargo(nome).length) alvo = nome; // só por contenção, sem trecho pendente
+      if (alvo) registros.push({ nome: alvo, marcas });
+      pendente = "";
+    } else if (localizarCargo.exato(nome).length) {
+      pendente = "";
+    } else {
+      pendente = nome;
+    }
+  }
+  // sem o título do quadro, só aceita a tabela se houver marcas P / E / "-" nas linhas
+  // (evita tomar por quadro uma ficha de cargo com o rótulo "Cargo" e valores ao lado)
+  if (!temTitulo && !temMarcas) return null;
+  return { colunas, registros, interpretouX };
+}
+
+/* Procura o quadro em uma página: tenta cada rótulo "FUNÇÕES" e, depois, só os títulos verticais. */
+function lerQuadroEpi(itens, localizarCargo) {
+  const temTitulo = itens.some(it => RE_TITULO_QUADRO_EPI.test(it.s));
+  const ancoras = itens.filter(it => !ehVertical(it) && RE_ANCORA_FUNCOES.test(it.s));
+  const tentativas = ancoras.length ? ancoras.map(a => [a]) : [[null]];
+  for (const [ancora] of tentativas) {
+    const quadro = lerQuadroComAncora(itens, ancora, temTitulo, localizarCargo);
+    if (quadro) return quadro;
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------------
+   Tabela "EPIS - <CARGO>" (PGR): cada linha traz o EPI (com o CA), o risco
+   que justifica o uso e a coluna "Utilizado" (marca de verificação). Um EPI
+   pode ocupar várias linhas de risco, e a tabela pode seguir na página
+   seguinte. A leitura se apoia só nos rótulos do cabeçalho e na posição
+   das colunas: nomes de EPI, de risco e de cargo entram como dados. */
+const RE_TABELA_EPI_CABECALHO = /^E\.?P\.?I\.?S?\s*[-–—]\s*(.+)$/i;
+const RE_TABELA_EPI_RISCO = /^RISCOS?$/i;
+const RE_TABELA_EPI_UTILIZADO = /^UTILIZAD[OA]S?$/i;
+const RE_TABELA_EPI_FIM = /^(?:CARGO\s+[A-ZÁÀÂÃÉÊÍÎÓÔÕÚÛÇÑ]|INVENT[AÁ]RIO\s+DE\s+RISCOS\b|RISCOS\s+\S|CONTROLE\s+M[EÉ]DICO\b|CRONOGRAMA\b|AMBIENTES\s+LEVANTADOS\b)/i;
+const RE_MARCA_UTILIZADO = /^[\uf00c\uf00e\u2713\u2714\u2611\u221a]+$/;
+/* No modelo, a continuação de um nome quebrado fica a ~12 pt da linha anterior
+   e a de EPIs diferentes a 17 pt ou mais. */
+const EPI_TABELA_LINHAS_JUNTAS = 15;
+/* Espaçamento mínimo entre a célula do EPI e a do risco (as colunas ficam a
+   mais de 200 pt uma da outra; dentro do nome os vãos são de poucos pontos). */
+const EPI_TABELA_VAO_CELULA = 20;
+
+/* Marca da coluna "Utilizado": true = usa, false = não usa, null = não é marca. */
+function valorUtilizadoEpi(token) {
+  const t = String(token || "").trim();
+  if (!t) return null;
+  if (RE_MARCA_UTILIZADO.test(t)) return true;
+  const chave = normChaveEpi(t);
+  if (chave === "X" || chave === "SIM" || chave === "S") return true;
+  if (chave === "N" || chave === "NA" || chave === "NAO" || chave === "SEM" || /^[-–—]+$/.test(t)) return false;
+  return null;
+}
+
+/* Nome na célula da tabela "EPIS - <CARGO>": a posição já diz que é um EPI, então
+   a validação é frouxa (nomes longos são aceitos); só se descartam textos que
+   não podem ser nome: marcas, rótulos e frases com dois-pontos. */
+function nomeEpiDeTabelaValido(nome) {
+  const n = String(nome || "").trim();
+  if (n.length < 3 || n.length > 120) return false;
+  if (!/[A-Za-zÀ-ÿ]{3,}/.test(n)) return false;
+  if (/[:;]/.test(n)) return false;
+  if (n.split(/\s+/).length > 12) return false;
+  if (valorMarcaEpi(n) !== null) return false;
+  const chave = normChaveEpi(n);
+  if (!chave) return false;
+  return !/^(EPI|EPIS|E P I|EQUIPAMENTO|EQUIPAMENTOS|INDIVIDUAL|INDIVIDUAIS|TOTAL|TOTAIS|LEGENDA|RISCO|RISCOS|UTILIZADO|UTILIZADOS|NENHUM|NENHUMA|NADA|NAO SE APLICA|SEM EPI)$/.test(chave);
+}
+
+/* Lê as linhas da tabela entre o cabeçalho e a próxima seção do documento.
+   Retorna { cargo, epis: [{ nome, usado }], xEsq, xUtil } ou null. */
+function lerCorpoTabelaEpi(itens, cfg) {
+  const { cargo, xUtil, yTopo } = cfg;
+  // a tabela termina na próxima seção (ou no cabeçalho da tabela seguinte)
+  let yBase = cfg.yFim;
+  itens.forEach(it => {
+    if (it.y < yTopo && it.y > yBase && it.x < xUtil && RE_TABELA_EPI_FIM.test(it.s)) yBase = it.y;
+  });
+  const corpo = itens.filter(it => it.y < yTopo && it.y > yBase);
+  // primeira coluna: as linhas começam na margem da célula; o nome termina no maior
+  // vão da linha (a coluna "Utilizado" fica de fora para não ser tomada pelo maior vão)
+  const esquerda = corpo.filter(it => it.x < xUtil);
+  if (!esquerda.length) return null;
+  const xEsq = Math.min(...esquerda.map(it => it.x));
+  const linhasNome = agruparLinhas(esquerda).map(linha => {
+    const ordenados = linha.itens.slice().sort((a, b) => a.x - b.x);
+    if (!ordenados.length || ordenados[0].x < xEsq - 5 || ordenados[0].x > xEsq + 40) return null;
+    let corte = ordenados.length;
+    let maiorVao = 0;
+    for (let i = 1; i < ordenados.length; i++) {
+      const vao = ordenados[i].x - (ordenados[i - 1].x + ordenados[i - 1].w);
+      if (vao > maiorVao) { maiorVao = vao; corte = i; }
+    }
+    if (maiorVao < EPI_TABELA_VAO_CELULA) corte = ordenados.length;
+    return { y: linha.y, texto: juntarItensLinha(ordenados.slice(0, corte)) };
+  }).filter(Boolean);
+  // coluna "Utilizado"
+  const marcas = corpo.filter(it => it.x >= xUtil)
+    .map(it => ({ y: it.y, usado: valorUtilizadoEpi(it.s) }))
+    .filter(m => m.usado !== null);
+  // sem cabeçalho na página, só continua a tabela se houver marca "Utilizado"
+  if (!linhasNome.length || (cfg.exigirMarcas && !marcas.length)) return null;
+  // nome quebrado em duas linhas dentro da célula
+  const nomes = [];
+  linhasNome.forEach(l => {
+    const ant = nomes[nomes.length - 1];
+    if (ant && ant.y - l.y <= EPI_TABELA_LINHAS_JUNTAS) {
+      ant.texto += " " + l.texto;
+      ant.somaY += l.y;
+      ant.n++;
+      ant.y = ant.somaY / ant.n;
+    } else {
+      nomes.push({ y: l.y, somaY: l.y, n: 1, texto: l.texto });
+    }
+  });
+  const validos = nomes.map(n => ({ y: n.y, nome: limparNomeEpi(n.texto) }))
+    .filter(n => nomeEpiDeTabelaValido(n.nome));
+  // cada marca "Utilizado" pertence ao EPI mais próximo na vertical (o nome fica
+  // centralizado na célula, entre as linhas de risco que ele cobre)
+  const usados = new Set();
+  marcas.filter(m => m.usado).forEach(m => {
+    let melhor = -1;
+    let dist = Infinity;
+    validos.forEach((n, i) => {
+      const d = Math.abs(n.y - m.y);
+      if (d < dist) { dist = d; melhor = i; }
+    });
+    if (melhor >= 0) usados.add(melhor);
+  });
+  // todo EPI listado é identificado no PDF; "usado" diz se a coluna "Utilizado" está marcada
+  const epis = validos.map((n, i) => ({ nome: n.nome, usado: usados.has(i) }));
+  return epis.length ? { cargo, epis, xEsq, xUtil } : null;
+}
+
+/* Lê as tabelas "EPIS - <CARGO>" de uma página. Sem cabeçalho na página, só
+   continua a tabela da página anterior (mesmas colunas). */
+function lerTabelasEpiPagina(itens, anterior) {
+  const cabecalhos = [];
+  agruparLinhas(itens).forEach(linha => {
+    const ordenados = linha.itens.slice().sort((a, b) => a.x - b.x);
+    const colUtil = ordenados.find(it => RE_TABELA_EPI_UTILIZADO.test(it.s));
+    if (!colUtil) return;
+    const colRisco = ordenados.find(it => RE_TABELA_EPI_RISCO.test(it.s));
+    const esquerda = ordenados.filter(it => it.x < (colRisco ? colRisco.x : colUtil.x));
+    const achado = juntarItensLinha(esquerda).match(RE_TABELA_EPI_CABECALHO);
+    if (!achado) return;
+    cabecalhos.push({ y: linha.y, cargo: achado[1].trim(), esquerda, colRisco, colUtil });
+  });
+  const tabelas = [];
+  if (cabecalhos.length) {
+    cabecalhos.forEach((cab, i) => {
+      const xUtil = cab.colRisco
+        ? (cab.colRisco.x + cab.colRisco.w + cab.colUtil.x) / 2
+        : cab.colUtil.x - 10;
+      const yFim = i + 1 < cabecalhos.length ? cabecalhos[i + 1].y : -Infinity;
+      const t = lerCorpoTabelaEpi(itens, { cargo: cab.cargo, xUtil, yTopo: cab.y - 2, yFim, exigirMarcas: false });
+      if (t) tabelas.push(t);
+    });
+  } else if (anterior) {
+    const t = lerCorpoTabelaEpi(itens, {
+      cargo: anterior.cargo, xUtil: anterior.xUtil, yTopo: Infinity, yFim: -Infinity, exigirMarcas: true,
+    });
+    if (t) tabelas.push(t);
+  }
+  return tabelas;
+}
+
+const RE_EPI_ROTULO = "(?:EQUIPAMENTOS?\\s+DE\\s+PROTE[CÇ][AÃ]O\\s+INDIVIDUA(?:L|IS)|E\\.?P\\.?I\\.?['’]?S?)\\s*" +
+  "(?:UTILIZAD[OA]S?|FORNECID[OA]S?|NECESS[AÁ]RI[OA]S?|RECOMENDAD[OA]S?|EXIGID[OA]S?|DO\\s+CARGO|DA\\s+FUN[CÇ][AÃ]O)?\\s*" +
+  "(?:\\(\\s*E\\.?P\\.?I\\.?['’]?S?\\s*\\)\\s*)?(?::|[-–/])\\s*";
+const RE_EPI_ROTULO_INICIO = new RegExp("^" + RE_EPI_ROTULO + "(.*)$", "i");
+const RE_EPI_ROTULO_MEIO = new RegExp(RE_EPI_ROTULO, "gi");
+const RE_EPI_ROTULO_SOZINHO = /^(?:EQUIPAMENTOS?\s+DE\s+PROTE[CÇ][AÃ]O\s+INDIVIDUA(?:L|IS)|E\.?P\.?I\.?['’]?S?)\s*(?:\(\s*E\.?P\.?I\.?['’]?S?\s*\)\s*)?:?\s*$/i;
+/* Cabeçalho da tabela "EPIS - <CARGO> Risco Utilizado": não é rótulo de lista. */
+const RE_TABELA_EPI_LINHA = /^E\.?P\.?I\.?S?\s*[-–—]\s*.*\bRISCOS?\s+UTILIZAD[OA]S?\s*$/i;
+
+/* Listas de EPI dentro do bloco de cada cargo: Map(chave do cargo → [nomes]). */
+function extrairListasEpiPorCargo(texto) {
+  const linhas = String(texto || "").split(/\r?\n/).map(l => l.replace(/[ \t]+/g, " ").trim());
+  const indices = [];
+  linhas.forEach((l, i) => { if (/^CARGO\s+[A-ZÁÀÂÃÉÊÍÎÓÔÕÚÛÇÑ]/.test(l)) indices.push(i); });
+  const mapa = new Map();
+  indices.forEach((bi, idx) => {
+    const fim = idx + 1 < indices.length ? indices[idx + 1] : linhas.length;
+    const bloco = linhas.slice(bi, fim);
+    const cab = bloco[0].match(/^CARGO\s+(.+?)\s+-\s+(.+)$/i);
+    if (!cab) return;
+    const chave = normChaveEpi(cab[1]);
+    if (!chave) return;
+    const nomes = [];
+    const consumir = k => {
+      for (let j = k + 1; j < bloco.length && j <= k + 15 && nomes.length < 30; j++) {
+        const partes = partesListaEpi(bloco[j]);
+        if (!partes.length) break;
+        partes.forEach(p => nomes.push(p));
+      }
+    };
+    for (let k = 1; k < bloco.length; k++) {
+      const l = bloco[k];
+      if (RE_TABELA_EPI_LINHA.test(l)) continue;
+      if (RE_EPI_ROTULO_SOZINHO.test(l)) { consumir(k); continue; }
+      const inicio = l.match(RE_EPI_ROTULO_INICIO);
+      if (inicio) {
+        const resto = cortarFrase(inicio[1]);
+        const partes = partesListaEpi(resto);
+        partes.forEach(p => nomes.push(p));
+        if (!partes.length || /[,;]\s*$/.test(resto)) consumir(k);
+        continue;
+      }
+      RE_EPI_ROTULO_MEIO.lastIndex = 0;
+      let achado;
+      while ((achado = RE_EPI_ROTULO_MEIO.exec(l))) {
+        partesListaEpi(cortarFrase(l.slice(achado.index + achado[0].length))).forEach(p => nomes.push(p));
+      }
+    }
+    if (!nomes.length) return;
+    const vistos = new Set();
+    const unicos = nomes.filter(n => { const c = normChaveEpi(n); if (vistos.has(c)) return false; vistos.add(c); return true; });
+    if (!mapa.has(chave)) mapa.set(chave, []);
+    mapa.get(chave).push(...unicos);
+  });
+  return mapa;
+}
+
+/* Localiza os cargos cadastrados pelo nome (igualdade; senão, correspondência única por contenção). */
+function criarLocalizadorCargosEpi(cargos) {
+  const mapa = new Map();
+  (cargos || []).forEach(c => {
+    const chave = normChaveEpi(nomeCargoEpi(c));
+    if (!chave) return;
+    if (!mapa.has(chave)) mapa.set(chave, []);
+    mapa.get(chave).push(c);
+  });
+  const localizar = nome => {
+    const chave = normChaveEpi(nome);
+    if (!chave) return [];
+    if (mapa.has(chave)) return mapa.get(chave);
+    if (chave.length < 5) return [];
+    const achados = new Set();
+    mapa.forEach((lista, k) => { if (k.includes(chave) || chave.includes(k)) lista.forEach(c => achados.add(c)); });
+    return achados.size === 1 ? Array.from(achados) : [];
+  };
+  // igualdade exata: usada para decidir se um trecho é um nome de cargo (ou parte dele)
+  localizar.exato = nome => mapa.get(normChaveEpi(nome)) || [];
+  return localizar;
+}
+
+/* Junta o que foi lido do PDF: colunas na ordem em que aparecem e marcas por cargo. */
+function extrairEpisDoPdf(texto, paginas, localizarCargo) {
+  const colunas = [];
+  const vistas = new Set();
+  const marcas = new Map(); // chave do cargo → Map(chave do EPI → "P" | "E" | "")
+  const doQuadro = new Set(); // "cargo|EPI" que o quadro já trouxe: têm prioridade
+  const info = { quadro: false, tabela: false, listas: false, interpretouX: false };
+  const incluirColuna = nome => {
+    const chave = normChaveEpi(nome);
+    if (chave && !vistas.has(chave)) { vistas.add(chave); colunas.push({ nome, chave }); }
+    return chave;
+  };
+  (paginas || []).forEach(itens => {
+    const quadro = lerQuadroEpi(itens, localizarCargo);
+    if (!quadro) return;
+    info.quadro = true;
+    if (quadro.interpretouX) info.interpretouX = true;
+    quadro.colunas.forEach(c => incluirColuna(c.nome));
+    quadro.registros.forEach(reg => {
+      const chaveCargo = normChaveEpi(reg.nome);
+      if (!marcas.has(chaveCargo)) marcas.set(chaveCargo, new Map());
+      const alvo = marcas.get(chaveCargo);
+      reg.marcas.forEach((valor, idx) => {
+        const col = quadro.colunas[idx];
+        if (col) { alvo.set(col.chave, valor); doQuadro.add(chaveCargo + "|" + col.chave); }
+      });
+    });
+  });
+  // tabelas "EPIS - <CARGO>": todo EPI listado é identificado no PDF; o que está
+  // marcado como "Utilizado" vale como P e o que não está, como "não se aplica"
+  let tabelaAnterior = null;
+  (paginas || []).forEach(itens => {
+    const tabelas = lerTabelasEpiPagina(itens, tabelaAnterior);
+    tabelaAnterior = tabelas.length ? tabelas[tabelas.length - 1] : null;
+    tabelas.forEach(t => {
+      const chaveCargo = normChaveEpi(t.cargo);
+      const alvo = marcas.get(chaveCargo) || new Map();
+      t.epis.forEach(item => {
+        const chave = incluirColuna(item.nome);
+        if (!chave || doQuadro.has(chaveCargo + "|" + chave)) return;
+        if (!alvo.has(chave) || item.usado) alvo.set(chave, item.usado ? "P" : "");
+        if (item.usado) info.tabela = true;
+      });
+      if (alvo.size) marcas.set(chaveCargo, alvo);
+    });
+  });
+  extrairListasEpiPorCargo(texto).forEach((nomes, chaveCargo) => {
+    const alvo = marcas.get(chaveCargo) || new Map();
+    nomes.forEach(nome => {
+      const chave = incluirColuna(nome);
+      // o quadro e a tabela têm prioridade: a lista só entra onde não há marca
+      if (chave && !alvo.has(chave)) { alvo.set(chave, "P"); info.listas = true; }
+    });
+    if (alvo.size) marcas.set(chaveCargo, alvo);
+  });
+  const doc = String(texto || "");
+  info.pcmso = /\bPCMSO\b/i.test(doc);
+  info.pgr = /\bPGR\b|Programa de Gerenciamento de Riscos/i.test(doc);
+  return { colunas, marcas, info };
+}
+
+/* Aplica ao projeto o que foi lido do PDF: as colunas do quadro passam a ser só
+   os EPIs identificados no PDF (os que já existiam com o mesmo nome são
+   reaproveitados) e as marcações são gravadas nos cargos de mesmo nome. */
+function aplicarEpisDoPdf(dados, localizarCargo, opcoes) {
+  const res = { colunas: 0, colunasNovas: 0, removidas: 0, marcacoes: 0, cargos: 0 };
+  if (!dados || !dados.colunas.length) return res;
+  const substituir = !!(opcoes && opcoes.substituir);
+  garantirEpis();
+  const porChave = new Map(state.epis.map(e => [normChaveEpi(e.nome), e]));
+  const identificadas = dados.colunas.map(c => {
+    const existente = porChave.get(c.chave);
+    if (existente) return existente;
+    res.colunasNovas++;
+    return newEpi(c.nome);
+  });
+  if (substituir) {
+    // os EPIs que não estão no PDF saem do quadro, com as suas marcações
+    const mantidas = new Set(identificadas.map(e => e.id));
+    const removidas = state.epis.filter(e => !mantidas.has(e.id));
+    res.removidas = removidas.length;
+    if (removidas.length) {
+      const ids = new Set(removidas.map(e => e.id));
+      (state.cargos || []).forEach(c => {
+        if (c.epis) ids.forEach(id => { delete c.epis[id]; });
+      });
+    }
+    state.epis = identificadas;
+  } else {
+    identificadas.forEach(e => { if (!state.epis.includes(e)) state.epis.push(e); });
+  }
+  res.colunas = dados.colunas.length;
+  const porNome = new Map(state.epis.map(e => [normChaveEpi(e.nome), e]));
+  dados.marcas.forEach((porEpi, chaveCargo) => {
+    const alvos = localizarCargo(chaveCargo);
+    if (!alvos.length) return;
+    let marcou = false;
+    porEpi.forEach((valor, chaveEpi) => {
+      const epi = porNome.get(chaveEpi);
+      if (!epi) return;
+      alvos.forEach(c => {
+        aplicarMarcaEpi(c, epi.id, valor);
+        if (valor) { res.marcacoes++; marcou = true; }
+      });
+    });
+    if (marcou) res.cargos++;
+  });
+  return res;
+}
+
+function mensagemImportacaoPdf(nCargos, res, info) {
+  if (!nCargos && !res.colunas) {
+    return "⚠ Texto extraído, mas nenhum cargo nem EPI identificado. Adicione os cargos manualmente.";
+  }
+  const inicio = nCargos ? "✓ Extraídos " + nCargos + " cargo(s)." : "⚠ Nenhum cargo identificado.";
+  let ep;
+  if (res.colunas) {
+    ep = "EPIs do PDF: " + res.colunas + " coluna(s)" +
+      (res.colunasNovas ? " (" + res.colunasNovas + " nova(s))" : "") +
+      (res.marcacoes ? ", " + res.marcacoes + " marcação(ões) em " + res.cargos + " cargo(s)" : ", nenhuma marcação para os cargos atuais") + ".";
+    if (res.removidas) ep += " " + res.removidas + " coluna(s) que não estão no PDF saíram do quadro.";
+    if (info.tabela) ep += " EPIs da tabela por cargo foram marcados como P.";
+    if (info.listas) ep += " Listas por cargo foram marcadas como P.";
+    if (info.interpretouX) ep += " Marcas “X” foram interpretadas como P.";
+  } else {
+    ep = "Nenhum EPI encontrado no PDF.";
+    if (info.pcmso && !info.pgr) ep += " O PCMSO não traz a lista de EPIs; ela costuma estar no PGR.";
+    if (info.marcacoesAnteriores) ep += " As marcações de EPI anteriores foram zeradas; para manter tudo, importe todos os PDFs de uma só vez.";
+  }
+  return inicio + " " + ep + (nCargos ? " Revise e ajuste os campos." : "");
+}
+
+/* Campos de texto longo do quadro de cargos: textarea que cresce com o conteúdo,
+   para o texto lido do PDF aparecer inteiro, sem rolagem dentro do campo. */
+function ajustarAltura(el) {
+  if (!el || el.tagName !== "TEXTAREA") return;
+  el.style.height = "auto";
+  el.style.height = Math.max(el.scrollHeight + 2, 30) + "px";
+}
+function ajustarAlturasCargo() {
+  $$("#cargosList textarea").forEach(ajustarAltura);
+}
+/* Campos vazios (não preenchidos na leitura do PDF) ficam destacados. */
+function classeCampoVazio(valor) {
+  return String(valor ?? "").trim() ? "" : "campo-vazio";
+}
+function marcarCampoVazio(el) {
+  if (el) el.classList.toggle("campo-vazio", !String(el.value || "").trim());
 }
 
 function renderCargos() {
@@ -1230,17 +2170,18 @@ function renderCargos() {
         <button class="icon-btn" data-del-cargo="${c.id}">Remover</button>
       </header>
       <div class="form-grid">
-        <div class="fg"><label>Cargo</label><input data-cargo="${c.id}" data-f="cargo" value="${esc(c.cargo)}"></div>
-        <div class="fg"><label>Setor</label><input data-cargo="${c.id}" data-f="setor" value="${esc(c.setor)}"></div>
-        <div class="fg"><label>Local</label><input data-cargo="${c.id}" data-f="local" value="${esc(c.local)}"></div>
-        <div class="fg"><label>Horário de trabalho</label><input data-cargo="${c.id}" data-f="horário" value="${esc(c.horário)}"></div>
+        <div class="fg"><label>Cargo</label><input data-cargo="${c.id}" data-f="cargo" value="${esc(c.cargo)}" class="${classeCampoVazio(c.cargo)}"></div>
+        <div class="fg"><label>CBO</label><input data-cargo="${c.id}" data-f="cbo" value="${esc(c.cbo || "")}" class="${classeCampoVazio(c.cbo)}"></div>
+        <div class="fg"><label>Setor</label><input data-cargo="${c.id}" data-f="setor" value="${esc(c.setor)}" class="${classeCampoVazio(c.setor)}"></div>
+        <div class="fg"><label>Local</label><input data-cargo="${c.id}" data-f="local" value="${esc(c.local)}" class="${classeCampoVazio(c.local)}"></div>
+        <div class="fg"><label>Horário de trabalho</label><input data-cargo="${c.id}" data-f="horário" value="${esc(c.horário)}" class="${classeCampoVazio(c.horário)}"></div>
         <div class="fg"><label>Colaboradores — M</label><input type="number" data-cargo="${c.id}" data-f="numMasc" value="${c.numMasc}"></div>
         <div class="fg"><label>Colaboradores — F</label><input type="number" data-cargo="${c.id}" data-f="numFem" value="${c.numFem}"></div>
-        <div class="fg" style="grid-column:1/-1"><label>Descrição do ambiente de trabalho</label><input data-cargo="${c.id}" data-f="descAmbiente" value="${esc(c.descAmbiente)}"></div>
-        <div class="fg" style="grid-column:1/-1"><label>Descrição das atividades</label><input data-cargo="${c.id}" data-f="descAtividades" value="${esc(c.descAtividades)}"></div>
+        <div class="fg" style="grid-column:1/-1"><label>Descrição do ambiente de trabalho</label><textarea data-cargo="${c.id}" data-f="descAmbiente" rows="2" class="${classeCampoVazio(c.descAmbiente)}">${esc(c.descAmbiente)}</textarea></div>
+        <div class="fg" style="grid-column:1/-1"><label>Descrição das atividades</label><textarea data-cargo="${c.id}" data-f="descAtividades" rows="2" class="${classeCampoVazio(c.descAtividades)}">${esc(c.descAtividades)}</textarea></div>
       </div>
       <div class="cargo-sub">
-        <h4>Riscos ocupacionais</h4>
+        <h4>Riscos ocupacionais <span class="cargo-hint">campos em destaque estão vazios</span></h4>
         <div class="riscos-table-wrap">
           <table class="data riscos-data">
             <thead><tr>
@@ -1269,13 +2210,18 @@ function renderCargos() {
     renderRiscos(c);
     renderExames(c);
   });
+  ajustarAlturasCargo();
   // bind cargo fields
   $$("[data-cargo]").forEach(inp => {
     inp.addEventListener("input", e => {
       const c = state.cargos.find(x => x.id === inp.dataset.cargo);
       if (!c) return;
       c[inp.dataset.f] = inp.type === "number" ? (+inp.value || 0) : inp.value;
+      if (inp.tagName === "TEXTAREA") ajustarAltura(inp);
+      marcarCampoVazio(inp);
       save();
+      // o quadro de EPI usa nome do cargo e setor: acompanha a digitação
+      if (["cargo", "função", "setor"].includes(inp.dataset.f)) renderQuadroEpi();
     });
   });
   $$("[data-del-cargo]").forEach(btn => btn.addEventListener("click", () => {
@@ -1290,6 +2236,7 @@ function renderCargos() {
     const c = state.cargos.find(x => x.id === btn.dataset.addExame);
     c.exames.push(newExame()); renderExames(c); save();
   }));
+  renderQuadroEpi();
 }
 function renderRiscos(c) {
   const tb = $("#riscos-" + c.id);
@@ -1303,20 +2250,24 @@ function renderRiscos(c) {
     const quantificacaoManual = !!quantificacaoAtual && !QUANTIFICACOES.includes(quantificacaoAtual);
     const focoAtual = r.focoExame || "";
     const focoManual = !!focoAtual && !FOCOS_EXAME_CLINICO.includes(focoAtual);
+    const campoCurto = (campo, valor) =>
+      `<input data-r="${c.id}:${i}" data-rf="${campo}" value="${esc(valor)}" class="${classeCampoVazio(valor)}">`;
+    const campoLongo = (campo, valor) =>
+      `<textarea data-r="${c.id}:${i}" data-rf="${campo}" rows="1" class="${classeCampoVazio(valor)}">${esc(valor)}</textarea>`;
     tr.innerHTML = `
-      <td class="class-cell ${classCell(classificacaoDe(r))}"><select data-r="${c.id}:${i}" data-rf="classificacao">${classOptions(classificacaoDe(r))}</select></td>
-      <td><input data-r="${c.id}:${i}" data-rf="agente" value="${esc(r.agente)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="lesoesAgravos" value="${esc(r.lesoesAgravos)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="codigoEsical" value="${esc(r.codigoEsical)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="fontesCircunstancias" value="${esc(r.fontesCircunstancias)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="controlesExistentes" value="${esc(r.controlesExistentes)}"></td>
-      <td><select data-r="${c.id}:${i}" data-rf="meioAbsorcaoOrganismo" data-meio-select data-opcao-manual="${MEIO_ABSORCAO_MANUAL}" aria-label="Meio de Absorção pelo Organismo">${meioAbsorcaoOptions(meioAtual)}</select><input data-r="${c.id}:${i}" data-rf="meioAbsorcaoOrganismo" data-meio-manual data-entrada-manual aria-label="Meio de Absorção pelo Organismo (preenchimento manual)" value="${esc(meioManual ? meioAtual : "")}" placeholder="Digite o meio de absorção" style="${meioManual ? "" : "display:none"};margin-top:4px" ${meioManual ? "" : "disabled"}></td>
-      <td><input data-r="${c.id}:${i}" data-rf="tipoDeExposicao" value="${esc(r.tipoDeExposicao)}"></td>
-      <td><select data-r="${c.id}:${i}" data-rf="quantificacao" data-quantificacao-select data-opcao-manual="${QUANTIFICACAO_MANUAL}" aria-label="Quantificação">${quantificacaoOptions(quantificacaoAtual)}</select><input data-r="${c.id}:${i}" data-rf="quantificacao" data-quantificacao-manual data-entrada-manual aria-label="Quantificação (preenchimento manual)" value="${esc(quantificacaoManual ? quantificacaoAtual : "")}" placeholder="Digite a quantificação" style="${quantificacaoManual ? "" : "display:none"};margin-top:4px" ${quantificacaoManual ? "" : "disabled"}></td>
-      <td><input data-r="${c.id}:${i}" data-rf="probabilidadeFrequencia" value="${esc(r.probabilidadeFrequencia)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="severidadeGravidade" value="${esc(r.severidadeGravidade)}"></td>
-      <td><input data-r="${c.id}:${i}" data-rf="nivelClassificacaoRisco" value="${esc(r.nivelClassificacaoRisco)}"></td>
-      <td><select data-r="${c.id}:${i}" data-rf="focoExame" data-foco-exame-select data-opcao-manual="${FOCO_EXAME_MANUAL}" aria-label="Foco do Exame Clínico">${focoExameOptions(focoAtual)}</select><input data-r="${c.id}:${i}" data-rf="focoExame" data-foco-exame-manual data-entrada-manual aria-label="Foco do Exame Clínico (preenchimento manual)" value="${esc(focoManual ? focoAtual : "")}" placeholder="Digite o foco do exame clínico" style="${focoManual ? "" : "display:none"};margin-top:4px" ${focoManual ? "" : "disabled"}></td>
+      <td class="class-cell ${classCell(classificacaoDe(r))}"><select data-r="${c.id}:${i}" data-rf="classificacao" class="${classeCampoVazio(classificacaoDe(r))}">${classOptions(classificacaoDe(r))}</select></td>
+      <td>${campoCurto("agente", r.agente)}</td>
+      <td>${campoLongo("lesoesAgravos", r.lesoesAgravos)}</td>
+      <td>${campoCurto("codigoEsical", r.codigoEsical)}</td>
+      <td>${campoLongo("fontesCircunstancias", r.fontesCircunstancias)}</td>
+      <td>${campoLongo("controlesExistentes", r.controlesExistentes)}</td>
+      <td><select data-r="${c.id}:${i}" data-rf="meioAbsorcaoOrganismo" class="${classeCampoVazio(meioAtual)}" data-meio-select data-opcao-manual="${MEIO_ABSORCAO_MANUAL}" aria-label="Meio de Absorção pelo Organismo">${meioAbsorcaoOptions(meioAtual)}</select><input data-r="${c.id}:${i}" data-rf="meioAbsorcaoOrganismo" data-meio-manual data-entrada-manual aria-label="Meio de Absorção pelo Organismo (preenchimento manual)" value="${esc(meioManual ? meioAtual : "")}" placeholder="Digite o meio de absorção" style="${meioManual ? "" : "display:none"};margin-top:4px" ${meioManual ? "" : "disabled"}></td>
+      <td>${campoCurto("tipoDeExposicao", r.tipoDeExposicao)}</td>
+      <td><select data-r="${c.id}:${i}" data-rf="quantificacao" class="${classeCampoVazio(quantificacaoAtual)}" data-quantificacao-select data-opcao-manual="${QUANTIFICACAO_MANUAL}" aria-label="Quantificação">${quantificacaoOptions(quantificacaoAtual)}</select><input data-r="${c.id}:${i}" data-rf="quantificacao" data-quantificacao-manual data-entrada-manual aria-label="Quantificação (preenchimento manual)" value="${esc(quantificacaoManual ? quantificacaoAtual : "")}" placeholder="Digite a quantificação" style="${quantificacaoManual ? "" : "display:none"};margin-top:4px" ${quantificacaoManual ? "" : "disabled"}></td>
+      <td>${campoCurto("probabilidadeFrequencia", r.probabilidadeFrequencia)}</td>
+      <td>${campoCurto("severidadeGravidade", r.severidadeGravidade)}</td>
+      <td>${campoCurto("nivelClassificacaoRisco", r.nivelClassificacaoRisco)}</td>
+      <td><select data-r="${c.id}:${i}" data-rf="focoExame" class="${classeCampoVazio(focoAtual)}" data-foco-exame-select data-opcao-manual="${FOCO_EXAME_MANUAL}" aria-label="Foco do Exame Clínico">${focoExameOptions(focoAtual)}</select><input data-r="${c.id}:${i}" data-rf="focoExame" data-foco-exame-manual data-entrada-manual aria-label="Foco do Exame Clínico (preenchimento manual)" value="${esc(focoManual ? focoAtual : "")}" placeholder="Digite o foco do exame clínico" style="${focoManual ? "" : "display:none"};margin-top:4px" ${focoManual ? "" : "disabled"}></td>
       <td><button class="row-del" data-delr="${c.id}:${i}">×</button></td>`;
     tb.appendChild(tr);
   });
@@ -1333,6 +2284,7 @@ function renderRiscos(c) {
         manual.style.display = preencherManualmente ? "" : "none";
         if (!preencherManualmente) manual.value = "";
         risco[campo] = preencherManualmente ? manual.value : inp.value;
+        marcarCampoVazio(inp);
         save();
         if (preencherManualmente) manual.focus();
       });
@@ -1344,6 +2296,8 @@ function renderRiscos(c) {
       const cargo = state.cargos.find(x => x.id === cid);
       const campo = inp.dataset.rf;
       cargo.riscos[+i][campo] = inp.value;
+      if (inp.tagName === "TEXTAREA") ajustarAltura(inp);
+      marcarCampoVazio(inp);
       if (campo === "classificacao") renderRiscos(cargo);
       save();
     });
@@ -1353,6 +2307,7 @@ function renderRiscos(c) {
     state.cargos.find(x => x.id === cid).riscos.splice(+i, 1);
     renderRiscos(state.cargos.find(x => x.id === cid)); save();
   }));
+  ajustarAlturasCargo();
 }
 function renderExames(c) {
   const tb = $("#exames-" + c.id);
@@ -1385,6 +2340,278 @@ function renderExames(c) {
     state.cargos.find(x => x.id === cid).exames.splice(+i, 1);
     renderExames(state.cargos.find(x => x.id === cid)); save();
   }));
+}
+
+/* ---------------- Tab 3: quadro de distribuição de EPI ----------------
+   Matriz cargos × EPIs. Cada célula alterna – (não se aplica) → P (permanente)
+   → E (específico para determinadas atividades). No PGR (NR-01) a matriz vira
+   o ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI. As colunas não têm padrão: só
+   aparecem os EPIs identificados no PDF importado (ou incluídos à mão). */
+const EPI_MARCA_CICLO = ["", "P", "E"];
+const EPI_MARCA_ROTULOS = {
+  "": "Não se aplica",
+  P: "Permanente",
+  E: "Específico para determinadas atividades",
+};
+const SETOR_SEM_DEFINICAO = "SEM SETOR DEFINIDO";
+
+function newEpi(nome) { return { id: uid(), nome: String(nome || "") }; }
+
+/* Garante a estrutura em projetos salvos antes do quadro de EPI.
+   Sem colunas por padrão: o quadro começa vazio e é preenchido pela importação
+   de PDF ou manualmente. */
+function garantirEpis() {
+  if (!Array.isArray(state.epis)) state.epis = [];
+  state.epis = state.epis
+    .filter(e => e && typeof e === "object" && e.id)
+    .map(e => ({ id: String(e.id), nome: String(e.nome || "") }));
+  (state.cargos || []).forEach(c => {
+    if (!c.epis || typeof c.epis !== "object" || Array.isArray(c.epis)) c.epis = {};
+  });
+}
+
+function marcaEpi(c, epiId) {
+  const v = c && c.epis ? c.epis[epiId] : "";
+  return v === "P" || v === "E" ? v : "";
+}
+
+function aplicarMarcaEpi(c, epiId, valor) {
+  if (!c.epis || typeof c.epis !== "object" || Array.isArray(c.epis)) c.epis = {};
+  if (valor === "P" || valor === "E") c.epis[epiId] = valor;
+  else delete c.epis[epiId];
+}
+
+function nomeCargoEpi(c) {
+  return String((c && (c.cargo || c.função)) || "").trim() || "Cargo sem nome";
+}
+
+function chaveSetorEpi(c) {
+  const limpo = String((c && c.setor) || "").trim().replace(/^setor\s+/i, "").replace(/\s+/g, " ");
+  return limpo ? limpo.toUpperCase() : SETOR_SEM_DEFINICAO;
+}
+
+function rotuloSetorEpi(chave) {
+  return chave === SETOR_SEM_DEFINICAO ? chave : "SETOR " + chave;
+}
+
+/* Agrupa os cargos por setor preservando a ordem em que aparecem. */
+function gruposSetorEpi(cargos) {
+  const grupos = [];
+  const mapa = new Map();
+  (cargos || []).forEach(c => {
+    const chave = chaveSetorEpi(c);
+    if (!mapa.has(chave)) {
+      const grupo = { chave, cargos: [] };
+      mapa.set(chave, grupo);
+      grupos.push(grupo);
+    }
+    mapa.get(chave).cargos.push(c);
+  });
+  return grupos;
+}
+
+function rotuloCelulaEpi(c, e) {
+  const marca = marcaEpi(c, e.id);
+  return `${nomeCargoEpi(c)} — ${e.nome || "EPI sem nome"}: ${EPI_MARCA_ROTULOS[marca]}. Clique para alternar.`;
+}
+
+function celulaEpiHtml(c, e) {
+  const marca = marcaEpi(c, e.id);
+  const rotulo = rotuloCelulaEpi(c, e);
+  return `<button type="button" class="epi-cell epi-${marca || "vazio"}" data-epi-cargo="${c.id}" data-epi-id="${e.id}" title="${esc(rotulo)}" aria-label="${esc(rotulo)}">${marca || "–"}</button>`;
+}
+
+/* Select de ação em lote: aplica uma marcação a um conjunto de células. */
+function selectLoteEpi(atributos, rotulo) {
+  return `<select class="epi-lote" ${atributos} title="${esc(rotulo)}" aria-label="${esc(rotulo)}">
+    <option value="">Aplicar…</option>
+    <option value="vazio">– Não se aplica</option>
+    <option value="P">P Permanente</option>
+    <option value="E">E Específico</option>
+  </select>`;
+}
+
+function atualizarInfoEpi() {
+  const info = $("#epiInfo");
+  if (!info) return;
+  const epis = state.epis || [];
+  const total = state.cargos.length * epis.length;
+  let preenchidas = 0;
+  state.cargos.forEach(c => epis.forEach(e => { if (marcaEpi(c, e.id)) preenchidas++; }));
+  info.textContent = total ? `Marcações preenchidas: ${preenchidas} de ${total}.` : "";
+}
+
+function renderQuadroEpi() {
+  const tabela = $("#epiMatrix");
+  if (!tabela) return;
+  const epis = state.epis || [];
+  const cargos = state.cargos || [];
+  const vazio = $("#epiEmpty");
+  const copiaDe = $("#epiCopiaDe");
+  const copiaPara = $("#epiCopiaPara");
+
+  // selects de cópia: preserva a seleção atual quando ela ainda existe
+  const deAtual = copiaDe.value;
+  const paraAtual = copiaPara.value;
+  copiaDe.innerHTML = cargos.map(c => `<option value="${c.id}">${esc(nomeCargoEpi(c))}</option>`).join("");
+  copiaPara.innerHTML = `<option value="__todos__">Todos os cargos</option>` +
+    gruposSetorEpi(cargos).map(g => `<option value="${esc(g.chave)}">${esc(rotuloSetorEpi(g.chave))}</option>`).join("");
+  if (cargos.some(c => c.id === deAtual)) copiaDe.value = deAtual;
+  if (Array.from(copiaPara.options).some(o => o.value === paraAtual)) copiaPara.value = paraAtual;
+  $("#btnCopiarEpi").disabled = !cargos.length;
+
+  if (!cargos.length || !epis.length) {
+    tabela.hidden = true;
+    vazio.hidden = false;
+    vazio.textContent = !cargos.length
+      ? "Nenhum cargo cadastrado. Adicione ou importe os cargos acima para preencher o quadro."
+      : "Nenhum EPI cadastrado. Use o campo “Novo EPI” para adicionar o primeiro.";
+    atualizarInfoEpi();
+    return;
+  }
+  tabela.hidden = false;
+  vazio.hidden = true;
+  // cada coluna de EPI mantém um mínimo legível; com muitas colunas a tabela rola na horizontal
+  tabela.style.minWidth = Math.max(760, 250 + epis.length * 110) + "px";
+
+  let h = `<thead><tr><th class="epi-th-funcoes">Funções</th>`;
+  epis.forEach(e => {
+    h += `<th class="epi-th-col"><div class="epi-th-edit">
+      <input type="text" data-epi-nome="${e.id}" value="${esc(e.nome)}" placeholder="Nome do EPI" aria-label="Nome do EPI">
+      <button type="button" class="row-del" data-epi-del="${e.id}" title="Remover este EPI" aria-label="Remover ${esc(e.nome || "EPI")}">×</button>
+    </div></th>`;
+  });
+  h += `</tr><tr class="epi-th-lote"><th>Todos os cargos</th>`;
+  epis.forEach(e => {
+    h += `<th>${selectLoteEpi(`data-epi-lote-col="${e.id}"`, `Aplicar a todos os cargos — ${e.nome || "EPI"}`)}</th>`;
+  });
+  h += `</tr></thead><tbody>`;
+  gruposSetorEpi(cargos).forEach(g => {
+    const rotulo = rotuloSetorEpi(g.chave);
+    h += `<tr class="epi-setor-row"><td class="epi-setor-nome"><span class="epi-setor-rotulo">${esc(rotulo)}</span>` +
+      selectLoteEpi(`data-epi-lote-setor="${esc(g.chave)}"`, `Aplicar a todos os EPIs — ${rotulo}`) + `</td>`;
+    epis.forEach(e => {
+      h += `<td>${selectLoteEpi(`data-epi-lote-setor-col="${esc(g.chave)}" data-epi-id="${e.id}"`, `Aplicar ${e.nome || "EPI"} — ${rotulo}`)}</td>`;
+    });
+    h += `</tr>`;
+    g.cargos.forEach(c => {
+      h += `<tr><td class="epi-cargo-nome">${esc(nomeCargoEpi(c))}</td>`;
+      epis.forEach(e => { h += `<td>${celulaEpiHtml(c, e)}</td>`; });
+      h += `</tr>`;
+    });
+  });
+  h += `</tbody>`;
+  tabela.innerHTML = h;
+  atualizarInfoEpi();
+}
+
+function adicionarEpi() {
+  const inp = $("#epiNovoInput");
+  const nome = (inp.value || "").trim();
+  if (!nome) { toast("Informe o nome do EPI.", "err"); return; }
+  if (state.epis.some(e => e.nome.trim().toLowerCase() === nome.toLowerCase())) {
+    toast("Este EPI já está no quadro.", "err");
+    return;
+  }
+  state.epis.push(newEpi(nome));
+  inp.value = "";
+  save();
+  renderQuadroEpi();
+  inp.focus();
+}
+
+function removerEpi(id) {
+  const e = state.epis.find(x => x.id === id);
+  if (!e) return;
+  if (!confirm(`Remover o EPI "${e.nome || "sem nome"}" e todas as suas marcações?`)) return;
+  state.epis = state.epis.filter(x => x.id !== id);
+  state.cargos.forEach(c => { if (c.epis) delete c.epis[id]; });
+  save();
+  renderQuadroEpi();
+}
+
+function copiarMarcacoesEpi() {
+  const origem = state.cargos.find(c => c.id === $("#epiCopiaDe").value);
+  if (!origem) { toast("Selecione o cargo de origem.", "err"); return; }
+  const destino = $("#epiCopiaPara").value;
+  const alvos = (destino === "__todos__" ? state.cargos : state.cargos.filter(c => chaveSetorEpi(c) === destino))
+    .filter(c => c !== origem);
+  if (!alvos.length) { toast("Nenhum cargo de destino.", "err"); return; }
+  alvos.forEach(c => {
+    c.epis = {};
+    state.epis.forEach(e => {
+      const marca = marcaEpi(origem, e.id);
+      if (marca) c.epis[e.id] = marca;
+    });
+  });
+  save();
+  renderQuadroEpi();
+  toast(`Marcações copiadas para ${alvos.length} cargo(s).`, "ok");
+}
+
+function bindQuadroEpi() {
+  const tabela = $("#epiMatrix");
+  if (!tabela) return;
+  tabela.addEventListener("click", ev => {
+    const btnDel = ev.target.closest("[data-epi-del]");
+    if (btnDel) { removerEpi(btnDel.dataset.epiDel); return; }
+    const btn = ev.target.closest("[data-epi-cargo]");
+    if (!btn) return;
+    const c = state.cargos.find(x => x.id === btn.dataset.epiCargo);
+    const e = state.epis.find(x => x.id === btn.dataset.epiId);
+    if (!c || !e) return;
+    const atual = marcaEpi(c, e.id);
+    const proxima = EPI_MARCA_CICLO[(EPI_MARCA_CICLO.indexOf(atual) + 1) % EPI_MARCA_CICLO.length];
+    aplicarMarcaEpi(c, e.id, proxima);
+    save();
+    // atualiza só a célula clicada: mantém foco, rolagem e selects de lote
+    const marca = marcaEpi(c, e.id);
+    const rotulo = rotuloCelulaEpi(c, e);
+    btn.className = "epi-cell epi-" + (marca || "vazio");
+    btn.textContent = marca || "–";
+    btn.title = rotulo;
+    btn.setAttribute("aria-label", rotulo);
+    atualizarInfoEpi();
+  });
+  tabela.addEventListener("input", ev => {
+    const inp = ev.target.closest("[data-epi-nome]");
+    if (!inp) return;
+    const e = state.epis.find(x => x.id === inp.dataset.epiNome);
+    if (!e) return;
+    e.nome = inp.value;
+    save();
+  });
+  tabela.addEventListener("change", ev => {
+    const sel = ev.target.closest(".epi-lote");
+    if (!sel || !sel.value) return;
+    const valor = sel.value;
+    const d = sel.dataset;
+    let alvos = state.cargos;
+    let colunas = state.epis.map(e => e.id);
+    let seletor;
+    if (d.epiLoteCol) {
+      colunas = [d.epiLoteCol];
+      seletor = `[data-epi-lote-col="${CSS.escape(d.epiLoteCol)}"]`;
+    } else if (d.epiLoteSetor) {
+      alvos = state.cargos.filter(c => chaveSetorEpi(c) === d.epiLoteSetor);
+      seletor = `[data-epi-lote-setor="${CSS.escape(d.epiLoteSetor)}"]`;
+    } else if (d.epiLoteSetorCol) {
+      alvos = state.cargos.filter(c => chaveSetorEpi(c) === d.epiLoteSetorCol);
+      colunas = [d.epiId];
+      seletor = `[data-epi-lote-setor-col="${CSS.escape(d.epiLoteSetorCol)}"][data-epi-id="${CSS.escape(d.epiId)}"]`;
+    }
+    alvos.forEach(c => colunas.forEach(id => aplicarMarcaEpi(c, id, valor)));
+    save();
+    renderQuadroEpi();
+    const novoSelect = seletor && tabela.querySelector(seletor);
+    if (novoSelect) novoSelect.focus();
+    toast(`Marcação aplicada em ${alvos.length} cargo(s).`, "ok");
+  });
+  $("#btnAdicionarEpi").addEventListener("click", adicionarEpi);
+  $("#epiNovoInput").addEventListener("keydown", ev => {
+    if (ev.key === "Enter") { ev.preventDefault(); adicionarEpi(); }
+  });
+  $("#btnCopiarEpi").addEventListener("click", copiarMarcacoesEpi);
 }
 
 /* ---------------- Tab 4: plano de ação ---------------- */
@@ -1718,6 +2945,16 @@ function renderAnexo() {
 $("#btnGerar").addEventListener("click", gerarDocumento);
 $("#btnImprimir").addEventListener("click", () => window.print());
 
+/* Resumo do quadro de EPI para a etapa 7: colunas e marcações preenchidas. */
+function resumoQuadroEpi() {
+  const epis = state.epis || [];
+  const total = epis.length * state.cargos.length;
+  if (!total) return epis.length ? `${epis.length} EPI(s) · sem cargos` : "não preenchido";
+  let preenchidas = 0;
+  state.cargos.forEach(c => epis.forEach(e => { if (marcaEpi(c, e.id)) preenchidas++; }));
+  return `${epis.length} EPI(s) · ${preenchidas} de ${total} marcações`;
+}
+
 function renderResumo() {
   if (!state.doc) { $("#resumo").innerHTML = "<p class='muted'>Selecione um modelo na etapa 1.</p>"; return; }
   const d = DOCS[state.doc];
@@ -1729,6 +2966,7 @@ function renderResumo() {
     <div class="item"><b>Elaboração</b>${esc(state.docInfo.dataElaboracao || "—")}</div>
     <div class="item"><b>Vigência</b>${vig.inicio} À ${vig.final}</div>
     <div class="item"><b>Cargos</b>${state.cargos.length}</div>
+    <div class="item"><b>Quadro de EPI</b>${esc(resumoQuadroEpi())}</div>
     <div class="item"><b>Ações no cronograma</b>${state.acoes.length}</div>
     <div class="item"><b>Imagens Anexo X</b>${state.anexos.length}</div>
     <div class="item"><b>Imagens Anexo XI – ART</b>${(state.anexosArt || []).length}</div>
@@ -1852,7 +3090,18 @@ function gerarDocumento() {
   html = html.split("{{BLOCK:empresa}}").join(blocoEmpresa(state.empresa));
   html = html.split("{{BLOCK:elaboradora}}").join(blocoElaboradora(state.elaboradora));
   html = html.split("{{BLOCK:elaboradoraTexto}}").join(blocoElaboradoraTexto());
-  if (d.template === "pgr_nr01") html = html.split("{{BLOCK:planoAcao}}").join(blocoPlanoAcao());
+  if (d.template === "pgr_nr01") {
+    html = html.split("{{BLOCK:planoAcao}}").join(blocoPlanoAcao());
+    html = html.split("{{BLOCK:quadroEpi}}").join(blocoQuadroEpi());
+    html = html.split("{{BLOCK:fichaEpi}}").join(blocoFichaEpi());
+    html = html.split("{{BLOCK:listaPresenca}}").join(blocoListaPresenca("divulgacao"));
+    html = html.split("{{BLOCK:listaPresencaCapacitacao}}").join(blocoListaPresenca("capacitacao"));
+    html = html.split("{{BLOCK:anexoV}}").join(blocoAnexoV());
+    html = html.split("{{BLOCK:emergencia}}").join(blocoEmergencia());
+    html = html.split("{{BLOCK:formulario}}").join(blocoFormulario());
+    html = html.split("{{BLOCK:divulgacao}}").join(blocoDivulgacao());
+    html = html.split("{{BLOCK:anexoXTexto}}").join(blocoAnexoXTexto());
+  }
   html = html.split("{{BLOCK:cronograma}}").join(blocoCronograma());
   if (d.temCargos) html = html.split("{{BLOCK:cargos}}").join(blocoCargos(d));
   if (d.podeAnexo) {
@@ -2134,16 +3383,547 @@ function blocoCronograma() {
 function paginasAnexo(imagens, titulo, alt) {
   if (!Array.isArray(imagens) || !imagens.length) return "";
   return imagens.map((src, i) =>
-    `<div class="page anexo-imagem-page"><div class="anexo-imagem-titulo">${esc(titulo)}</div>` +
+    `<div class="page anexo-imagem-page"><div class="epi-anexo-titulo anexo-imagem-titulo">${esc(titulo)}</div>` +
     `<div class="anexo-imagem-conteudo"><img class="anexo-img" src="${esc(src)}" alt="${esc(alt)} ${i + 1}"></div></div>`
   ).join("");
 }
+const ANEXO_X_PSICO_TITULO = "ANEXO X – REGISTROS E INFORMAÇÕES RELATIVAS AO LEVANTAMENTO E MAPEAMENTO DOS FATORES PSICOSSOCIAIS RELACIONADOS AO TRABALHO COM PARTICIPAÇÃO DOS EMPREGADOS";
+const PSICO_RESPOSTAS = ["Sempre", "Frequentemente", "Às vezes", "Raramente", "Nunca"];
+const PSICO_FAIXA_CORES = ["#92D050", "#87B0E1", "#FFFF00", "#F79646", "#FF2525"];
+
+function psicossocialTabelaRespostas() {
+  return `<table class="psico-respostas"><thead><tr><th>Resposta</th><th>Pontuação</th></tr></thead><tbody>` +
+    PSICO_RESPOSTAS.map((nome, i) => `<tr><td>${esc(nome)}</td><td>${i + 1}</td></tr>`).join("") + `</tbody></table>`;
+}
+function psicossocialRostos() {
+  const arquivos = ["sempre", "frequentemente", "as-vezes", "raramente", "nunca"];
+  return `<div class="psico-rostos" aria-label="Escala visual das expressões, da mais negativa à mais positiva">` +
+    arquivos.map((nome, i) => `<img src="assets/psico-rosto-${nome}.png" alt="${esc(PSICO_RESPOSTAS[i])}" title="${esc(PSICO_RESPOSTAS[i])}">`).join("") + `</div>`;
+}
+function psicossocialTabelaPercentuais() {
+  const formulas = [
+    `(nº de respostas "Sempre" ÷ N total) × 100`,
+    `(nº de respostas "Frequentemente" ÷ N total) × 100`,
+    `(nº de respostas "Às vezes" ÷ N total) × 100`,
+    `(nº de respostas "Raramente" ÷ N total) × 100`,
+    `(nº de respostas "Nunca" ÷ N total) × 100`,
+  ];
+  return `<table class="psico-tabela psico-percentuais"><colgroup><col style="width:31%"><col style="width:69%"></colgroup><thead><tr><th>Alternativa</th><th>Fórmula</th></tr></thead><tbody>` +
+    PSICO_RESPOSTAS.map((nome, i) => `<tr><td>% ${esc(nome)}</td><td>${formulas[i]}</td></tr>`).join("") + `</tbody></table>`;
+}
+function psicossocialTabelaPesos() {
+  return `<table class="psico-tabela psico-pesos"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>Alternativa</th><th>Peso</th></tr></thead><tbody>` +
+    PSICO_RESPOSTAS.map((nome, i) => `<tr><td>${esc(nome)}</td><td>${i + 1}</td></tr>`).join("") + `</tbody></table>`;
+}
+function psicossocialTabelaClassificacao() {
+  const rows = [
+    ["4,01 a 5,00", "Muito Baixo", "Ambiente saudável, manter e reforçar ações"],
+    ["3,01 a 4,00", "Baixo", "Situação sob controle, manter boas práticas"],
+    ["2,01 a 3,00", "Moderado", "Atenção pontual e medidas preventivas"],
+    ["1,51 a 2,00", "Alto", "Situação preocupante, ações corretivas imediatas"],
+    ["1,00 a 1,50", "Crítico", "Risco elevado e difuso, exige intervenção urgente"],
+  ];
+  return `<table class="psico-tabela psico-classificacao"><colgroup><col style="width:24%"><col style="width:24%"><col style="width:52%"></colgroup><thead><tr><th>ICQ</th><th>Alternativas<br>agrupadas</th><th>Significado</th></tr></thead><tbody>` +
+    rows.map((r, i) => `<tr><td class="psico-faixa" style="background-color:${PSICO_FAIXA_CORES[i]}">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="psico-significado">${esc(r[2])}</td></tr>`).join("") + `</tbody></table>`;
+}
+function psicossocialTabelaAcoes() {
+  const rows = [
+    ["Crítico", "Intervenção sistêmica imediata. Auditoria de processos, apoio psicológico coletivo, revisão de políticas de gestão, comunicação institucional de crise."],
+    ["Alto", "Plano de ação por dimensão. Capacitação de lideranças, revisão de carga e metas, implantação de canais de escuta, monitoramento mensal."],
+    ["Moderado", "Ações preventivas focalizadas nas dimensões com ICQ mais elevado. Rodas de conversa, pesquisas de clima, campanhas de bem-estar."],
+    ["Baixo", "Manutenção e reforço. Reconhecimento de boas práticas, comunicação positiva, avaliação semestral."],
+    ["Muito Baixo", "Compartilhar práticas com outras áreas, manter monitoramento periódico, celebrar resultados."],
+  ];
+  return `<table class="psico-tabela psico-acoes"><colgroup><col style="width:31%"><col style="width:69%"></colgroup><thead><tr><th>NÍVEL</th><th>AÇÕES (RECOMENDAÇÃO)</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="psico-acao-texto">${esc(r[1])}</td></tr>`).join("") + `</tbody></table>`;
+}
+function blocoAnexoXTexto() {
+  return `<div class="page anexo-psicossocial-page psico-pagina-1"><div class="epi-anexo-titulo">${esc(ANEXO_X_PSICO_TITULO)}</div>
+    <p class="psico-paragrafo">Foi realizada pesquisa anônima com o objetivo de entender melhor o ambiente de trabalho e identificar possíveis fatores que possam afetar o bem-estar mental e emocional dos colaboradores.</p>
+    <p class="psico-paragrafo">Através deste levantamento / mapeamento foi realizado um estudo estatístico, reconhecimento de riscos e análise junto à empresa dos planos de ações pertinentes.</p>
+    <p class="psico-paragrafo">O questionário apresentado aos colaboradores possui escala de pontuação entre os níveis:</p>
+    <h3 class="psico-subtitulo">Escala de Respostas e Pontuação:</h3>
+    ${psicossocialTabelaRespostas()}${psicossocialRostos()}
+    <p class="psico-paragrafo psico-explicacao">Nesta escala de pontuação o Sempre possuirá peso de maior penosidade na percepção do colaborador e o Nunca possuirá peso de menor penosidade.</p>
+    <p class="psico-paragrafo">Conforme apuração de respostas será definido o “Índice de Desempenho de Risco Psicossocial (IDRP)” para mapear a penosidade segundo a percepção dos colaboradores.</p>
+  </div>
+  <div class="page anexo-psicossocial-page psico-pagina-2">
+    <h3 class="psico-titulo-secao">Cálculo do Índice de Desempenho de Risco Psicossocial – IDRP</h3>
+    <p class="psico-paragrafo">Para cada questão respondida calcula-se o percentual de respondentes em cada alternativa:</p>
+    ${psicossocialTabelaPercentuais()}
+    <p class="psico-nota"><b>Obs.:</b> Nº total = Número total de respondentes válidos.</p>
+    <h3 class="psico-titulo-secao psico-titulo-icq">Cálculo de Índice de Desempenho de Criticidade por Questão – ICQ</h3>
+    <p class="psico-paragrafo">Fundamentação: Para atribuir um valor numérico único a cada questão, utiliza-se a média ponderada das respostas, considerando o peso de penosidade de cada alternativa:</p>
+    ${psicossocialTabelaPesos()}
+    <h3 class="psico-subtitulo psico-formula-titulo">Fórmula do ICQ</h3>
+    <p class="psico-paragrafo psico-formula">IDCQ = (Peso 5 x % de respostas sempre) + (Peso 4 x % de respostas frequentemente) + (Peso 3 x % de respostas às vezes) + (Peso 2 x % de respostas raramente) + (Peso 1 x % de respostas nunca) / 100</p>
+    <p class="psico-paragrafo psico-variacao">O IDCQ varia de 1,00 (todos responderam sempre) a 5,00 (todos responderam nunca).</p>
+  </div>
+  <div class="page anexo-psicossocial-page psico-pagina-3">
+    <h3 class="psico-titulo-secao">Faixas de classificação do ICQ</h3>
+    ${psicossocialTabelaClassificacao()}
+    <h3 class="psico-titulo-central">AÇÕES PROPORCIONAIS POR NÍVEL DE RISCO</h3>
+    ${psicossocialTabelaAcoes()}
+    <p class="psico-nota psico-nota-final"><b>Obs.:</b> As ações citadas acima devem ser consideradas como referência proporcional a cada nível de risco identificado pelo método, havendo oportunidade também para inclusão de ações não citadas anteriormente.</p>
+  </div>`;
+}
+
 function blocoAnexox() {
   return paginasAnexo(state.anexos, "ANEXO X – IMAGENS DO LEVANTAMENTO PSICOSSOCIAL", "Levantamento psicossocial");
 }
 function blocoAnexoxi() {
   return paginasAnexo(state.anexosArt, "ANEXO XI – ART", "ART");
 }
+
+/* ---------------- ANEXO I – quadro de distribuição de EPI (documento) ---------------- */
+const EPI_COLUNAS_POR_PAGINA = 14;   // 60 mm (funções) + 9 mm por EPI cabem em uma A4
+const EPI_MARGEM_SEGURANCA_MM = 3;
+const MM_PX = 96 / 25.4;             // 1 mm em pixels CSS
+
+function legendaQuadroEpiHtml() {
+  return `<table class="epi-legenda">
+    <thead><tr><th colspan="3">LEGENDA</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2" class="epi-legenda-na">NÃO SE APLICA</td><td class="epi-legenda-sigla-p">P</td><td class="epi-legenda-sigla-e">E</td></tr>
+      <tr><td>PERMANENTE</td><td>ESPECÍFICO PARA DETERMINADAS ATIVIDADES</td></tr>
+    </tbody>
+  </table>`;
+}
+
+function cabecalhoQuadroEpiHtml(colunas) {
+  return `<tr><th class="epi-funcoes">FUNÇÕES</th>` +
+    colunas.map(e => `<th class="epi-col"><span>${esc(e.nome)}</span></th>`).join("") + `</tr>`;
+}
+
+function linhaQuadroEpiHtml(linha, colunas) {
+  if (linha.setor) {
+    return `<tr class="epi-setor"><td colspan="${colunas.length + 1}">${esc(linha.setor)}</td></tr>`;
+  }
+  return `<tr><td class="epi-cargo">${esc(nomeCargoEpi(linha.cargo))}</td>` +
+    colunas.map(e => `<td class="epi-marca">${marcaEpi(linha.cargo, e.id) || "-"}</td>`).join("") + `</tr>`;
+}
+
+/* Mede no próprio navegador a altura de cada linha e o espaço livre da página.
+   Assim a quebra em páginas não depende da fonte instalada nem do tamanho do texto. */
+function medirQuadroEpi(d, colunas, linhas) {
+  const probe = document.createElement("div");
+  probe.className = "doc-print show"; // "show": o documento só é exibido com essa classe
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute; left:-10000px; top:0; width:210mm; visibility:hidden; pointer-events:none;";
+  probe.innerHTML = `<div class="page epi-quadro-page" style="min-height:0">` +
+    buildHeader(1, 1, d, state) +
+    `<div class="epi-anexo-titulo">ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI</div>` +
+    `<table class="epi-quadro-table"><thead>${cabecalhoQuadroEpiHtml(colunas)}</thead><tbody>` +
+    linhas.map(linha => linhaQuadroEpiHtml(linha, colunas)).join("") +
+    `</tbody></table>` + legendaQuadroEpiHtml() + buildFooter(state, d) + `</div>`;
+  document.body.appendChild(probe);
+  const pagina = probe.firstElementChild;
+  const alturas = Array.from(pagina.querySelectorAll(".epi-quadro-table tbody tr")).map(tr => tr.getBoundingClientRect().height);
+  const fixo = pagina.getBoundingClientRect().height - alturas.reduce((soma, altura) => soma + altura, 0);
+  probe.remove();
+  return {
+    alturas,
+    disponivel: 297 * MM_PX - fixo - EPI_MARGEM_SEGURANCA_MM * MM_PX,
+  };
+}
+
+/* Divide as linhas em páginas sem deixar faixa de setor órfã no fim da página. */
+function paginarLinhasEpi(linhas, medidas) {
+  const paginas = [];
+  let atual = [];
+  let usado = 0;
+  linhas.forEach((linha, i) => {
+    const altura = medidas.alturas[i] || 0;
+    if (atual.length && usado + altura > medidas.disponivel) {
+      paginas.push(atual);
+      atual = [];
+      usado = 0;
+    }
+    atual.push(linha);
+    usado += altura;
+    const proxima = medidas.alturas[i + 1];
+    if (linha.setor && atual.length > 1 && proxima !== undefined && usado + proxima > medidas.disponivel) {
+      paginas.push(atual);
+      atual = [];
+      usado = 0;
+    }
+  });
+  if (atual.length) paginas.push(atual);
+  return paginas;
+}
+
+function paginaQuadroEpiHtml(colunas, linhas, sufixoTitulo) {
+  return `<div class="page epi-quadro-page"><div class="epi-anexo-titulo">ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI${sufixoTitulo}</div>` +
+    `<table class="epi-quadro-table"><thead>${cabecalhoQuadroEpiHtml(colunas)}</thead><tbody>` +
+    linhas.map(linha => linhaQuadroEpiHtml(linha, colunas)).join("") +
+    `</tbody></table>${legendaQuadroEpiHtml()}</div>`;
+}
+
+function blocoQuadroEpi() {
+  const d = DOCS[state.doc] || DOCS.pgr_nr01;
+  const epis = (state.epis || []).filter(e => String(e.nome || "").trim());
+  const cargos = state.cargos || [];
+  if (!cargos.length || !epis.length) {
+    const aviso = !cargos.length ? "Nenhum cargo registrado." : "Nenhum EPI cadastrado.";
+    return `<div class="page epi-quadro-page"><div class="epi-anexo-titulo">ANEXO I – QUADRO DE DISTRIBUIÇÃO DE EPI</div><p><em>${aviso}</em></p></div>`;
+  }
+  const linhas = [];
+  gruposSetorEpi(cargos).forEach(g => {
+    linhas.push({ setor: rotuloSetorEpi(g.chave) });
+    g.cargos.forEach(c => linhas.push({ cargo: c }));
+  });
+  let h = "";
+  for (let i = 0; i < epis.length; i += EPI_COLUNAS_POR_PAGINA) {
+    const colunas = epis.slice(i, i + EPI_COLUNAS_POR_PAGINA);
+    const medidas = medirQuadroEpi(d, colunas, linhas);
+    const paginas = paginarLinhasEpi(linhas, medidas);
+    paginas.forEach((linhasPagina, idx) => {
+      h += paginaQuadroEpiHtml(colunas, linhasPagina, i > 0 && idx === 0 ? " (continuação)" : "");
+    });
+  }
+  return h;
+}
+
+/* ---------------- ANEXO II – ficha individual de controle de fornecimento de EPI ---------------- */
+const FICHA_EPI_TEXTO = "Recebi o(s) Equipamento(s) Individual abaixo discriminados para serem usados no exercício de minhas funções, de acordo com a portaria nº 3214 - NR-06, tendo sido devidamente treinado para usar o mesmo. Estou ciente de que o uso incorreto ou não uso, implicará em insubordinação sujeita as sanções disciplinares conforme normas estabelecidas na CLT. A perda, destruição precoce, por mau uso ou falta de cuidado do EPI, fica a Empresa com o direito a efetuar o desconto em seu salário na forma estabelecida da art. 462 da CLT. Minhas assinaturas ou rubrica no local indicado nesta ficha conforme minha concordância.";
+const FICHA_EPI_LINHAS_PADRAO = 24;
+const FICHA_EPI_LINHAS_MIN = 10;
+const FICHA_EPI_LINHAS_MAX = 40;
+const FICHA_EPI_LINHA_MM = 6.5;      // altura mínima de cada linha em branco
+const FICHA_EPI_LINHA_MAX_MM = 8;    // acima disso a linha não ajuda a escrever
+const ANEXO_FOLGA_MM = 2;            // folga no fim da folha dos anexos em tabela
+
+/* Ficha em A4 retrato: identificação, termo de recebimento e a lista de EPIs
+   com linhas em branco para preenchimento manual (entrega, devolução e assinatura). */
+function fichaEpiHtml(linhas, alturaLinhaMm) {
+  const linhaVazia = '<tr class="ficha-epi-linha"><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+  const estiloLinha = alturaLinhaMm ? ` style="--ficha-linha:${alturaLinhaMm.toFixed(2)}mm"` : "";
+  return `<div class="page ficha-epi-page">
+    <div class="epi-anexo-titulo">ANEXO II – FICHA DE EPI (MODELO)</div>
+    <table class="ficha-epi"${estiloLinha}>
+      <colgroup><col style="width:28%"><col style="width:10%"><col style="width:10%"><col style="width:14%"><col style="width:14%"><col style="width:24%"></colgroup>
+      <tbody>
+        <tr><th colspan="6" class="ficha-epi-titulo">FICHA INDIVIDUAL DE CONTROLE DE FORNECIMENTO DE EPI'S</th></tr>
+        <tr class="ficha-epi-campos"><td colspan="3"><b>NOME:</b></td><td colspan="3"><b>FUNÇÃO:</b></td></tr>
+        <tr><td colspan="6" class="ficha-epi-texto">${esc(FICHA_EPI_TEXTO)}</td></tr>
+        <tr class="ficha-epi-campos"><td colspan="3"><b>Data:</b> _____/_____/_____</td><td colspan="3" class="ficha-epi-centro">Assinatura do Colaborador</td></tr>
+        <tr class="ficha-epi-cabecalho"><th rowspan="2">TIPO DE EPI</th><th rowspan="2">CA</th><th rowspan="2">QUANT.</th><th colspan="2">DATA</th><th rowspan="2">ASSINATURA</th></tr>
+        <tr class="ficha-epi-cabecalho"><th>ENTREGA</th><th>DEVOLUÇÃO</th></tr>
+        ${linhaVazia.repeat(linhas)}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* Mede uma página de anexo com o cabeçalho e o rodapé reais da folha A4 retrato:
+   devolve a altura de uma linha da tabela e o espaço livre (em px) que sobra
+   para as linhas, já descontando a folga de segurança. */
+function medirPaginaAnexo(d, html, seletorLinha, larguraMm = 210, alturaMm = 297) {
+  const probe = document.createElement("div");
+  probe.className = "doc-print show"; // "show": o documento só é exibido com essa classe
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = `position:absolute; left:-10000px; top:0; width:${larguraMm}mm; visibility:hidden; pointer-events:none;`;
+  probe.innerHTML = html;
+  const pagina = probe.firstElementChild;
+  pagina.style.height = "auto";
+  pagina.style.minHeight = "0";
+  pagina.insertAdjacentHTML("afterbegin", buildHeader(1, 1, d, state));
+  pagina.insertAdjacentHTML("beforeend", buildFooter(state, d));
+  // logo do cabeçalho ainda não carregada: usa a altura máxima do CSS para não
+  // subestimar o cabeçalho; carregada, vale o tamanho real
+  pagina.querySelectorAll(".phead-logo").forEach(img => {
+    if (img.complete && img.naturalWidth) return;
+    img.style.height = img.classList.contains("phead-logo-client") ? "64px" : "52px";
+  });
+  document.body.appendChild(probe);
+  const linhas = pagina.querySelectorAll(seletorLinha);
+  const alturaLinha = linhas.length ? linhas[0].getBoundingClientRect().height : 0;
+  const fixo = pagina.getBoundingClientRect().height - linhas.length * alturaLinha;
+  probe.remove();
+  return { alturaLinha, livre: alturaMm * MM_PX - fixo - ANEXO_FOLGA_MM * MM_PX };
+}
+
+/* Quantas linhas em branco cabem na ficha e com que altura preenchem a folha. */
+function medirFichaEpi(d) {
+  const { alturaLinha, livre } = medirPaginaAnexo(d, fichaEpiHtml(2), ".ficha-epi-linha");
+  if (!alturaLinha) return { linhas: FICHA_EPI_LINHAS_PADRAO, alturaMm: 0 };
+  const total = Math.max(FICHA_EPI_LINHAS_MIN,
+    Math.min(FICHA_EPI_LINHAS_MAX, Math.floor(livre / (FICHA_EPI_LINHA_MM * MM_PX))));
+  const alturaMm = Math.min(FICHA_EPI_LINHA_MAX_MM, livre / total / MM_PX);
+  return { linhas: total, alturaMm };
+}
+
+function blocoFichaEpi() {
+  const d = DOCS[state.doc] || DOCS.pgr_nr01;
+  let medida = { linhas: FICHA_EPI_LINHAS_PADRAO, alturaMm: 0 };
+  try { medida = medirFichaEpi(d); } catch (e) { /* sem DOM: mantém o padrão */ }
+  return fichaEpiHtml(medida.linhas, medida.alturaMm);
+}
+
+/* ---------------- ANEXO III e ANEXO IV – listas de presença (A4 paisagem) ---------------- */
+const LISTA_PRESENCA_LINHA_MIN_MM = 5;   // abaixo disso não dá para escrever
+const LISTA_PRESENCA_LINHA_MAX_MM = 9;
+const LISTA_PRESENCA_INSTRUTOR = "Fica o Instrutor obrigado a observar no curso deste evento, técnicas e ou métodos que não gerem implicações que possam ser consideradas como agressões que atentem contra a honra e a dignidade humana.";
+const LISTAS_PRESENCA = {
+  divulgacao: {
+    titulo: "ANEXO III – LISTA DE PRESENÇA PARA DIVULGAÇÃO DO PGR E PCMSO",
+    evento: "Divulgação do PGR (Programa de Gerenciamento de Riscos) e PCMSO (Programa de Controle Médico de Saúde Ocupacional)",
+    objetivo: "Divulgar e instruir o cliente na aplicação e instrução sobre os programas de prevenção considerados como base de referência na área de saúde e segurança ocupacional previstos na Portaria 3.214/78 em suas Normas Regulamentadoras nº 7 (PCMSO) e nº 1 (PGR).",
+    conteudo: "NR 1 – Disposições Gerais; NR 7 - Programa de Controle Médico de Saúde Ocupacional.",
+    linhas: 10
+  },
+  capacitacao: {
+    titulo: "ANEXO IV – LISTA DE PRESENÇA PARA CAPACITAÇÃO",
+    evento: "Capacitação e Treinamento dos colaboradores em conformidade com a Norma Regulamentadora Nº 1 (item 1.7)",
+    objetivo: "Apresentação da empresa e sua infraestrutura; Informações sobre hierarquia da empresa; Orientação sobre atividades laborais que irá executar e processos de trabalho que envolvem a atividade; orientações sobre procedimentos de trabalho com o foco na segurança, saúde, qualidade e preservação do meio ambiente; Orientação em serviço (supervisão e orientações ao trabalhador no decorrer de sua experiência profissional na empresa ou até que haja aptidão do mesmo para execução de suas atividades).",
+    conteudo: "NR 1 – Disposições Gerais (item 1.7).",
+    linhas: 8
+  }
+};
+
+/* Lista de presença em A4 paisagem, no layout do modelo: dados do evento, assinatura
+   do instrutor e a relação de participantes com linhas numeradas em branco.
+   A tabela usa uma grade de 30 colunas para respeitar as proporções do modelo:
+   Evento/Entidade 16 (53,3%), Período e Carga Horária 8 cada (26,7%), lado direito 14
+   (46,7%); na relação de participantes, Nº 2, Nome 9, CPF 6 e Assinaturas 13. */
+function listaPresencaHtml(cfg, alturaLinhaMm) {
+  const estiloLinha = alturaLinhaMm ? ` style="--lista-linha:${alturaLinhaMm.toFixed(2)}mm"` : "";
+  const linhas = Array.from({ length: cfg.linhas }, (_, i) =>
+    `<tr class="lista-presenca-linha"><td colspan="2" class="lista-presenca-num">${i + 1}.</td><td colspan="9"></td><td colspan="6"></td><td colspan="13"></td></tr>`).join("");
+  return `<div class="page lista-presenca-page">
+    <div class="epi-anexo-titulo">${esc(cfg.titulo)}</div>
+    <table class="lista-presenca"${estiloLinha}>
+      <colgroup>${"<col>".repeat(30)}</colgroup>
+      <tbody>
+        <tr><th colspan="30" class="lista-presenca-titulo">LISTA DE PRESENÇA</th></tr>
+        <tr><td colspan="16"><b>Evento:</b> ${esc(cfg.evento)}</td><td colspan="14"><b>Nome do Instrutor (a):</b></td></tr>
+        <tr class="lista-presenca-campos"><td colspan="8"><b>Período:</b></td><td colspan="8"><b>Carga Horária:</b></td><td colspan="14"><b>Assinatura do Instrutor (a):</b></td></tr>
+        <tr class="lista-presenca-campos"><td colspan="16"><b>Entidade/Unidade:</b><br>${esc(state.empresa.razaoSocial || "")}</td><td colspan="14"><b>Local:</b></td></tr>
+        <tr><td colspan="30" class="lista-presenca-texto"><b>Objetivo:</b> ${esc(cfg.objetivo)}</td></tr>
+        <tr><td colspan="30" class="lista-presenca-texto"><b>Conteúdo:</b> ${esc(cfg.conteudo)}</td></tr>
+        <tr><td colspan="30" class="lista-presenca-texto"><b>Fica o Instrutor</b> ${esc(LISTA_PRESENCA_INSTRUTOR.slice("Fica o Instrutor".length))}</td></tr>
+        <tr class="lista-presenca-cabecalho"><th colspan="2" rowspan="3">Nº</th><th colspan="9" rowspan="3">Nome</th><th colspan="6" rowspan="3">CPF</th><th colspan="13">Assinaturas Participantes</th></tr>
+        <tr class="lista-presenca-cabecalho"><th colspan="13">Horário:</th></tr>
+        <tr class="lista-presenca-cabecalho"><th colspan="13">Dia:</th></tr>
+        ${linhas}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* Altura que as linhas numeradas podem ter sem passar da folha A4 paisagem. */
+function medirListaPresenca(d, cfg) {
+  const { alturaLinha, livre } = medirPaginaAnexo(d, listaPresencaHtml(cfg, 0), ".lista-presenca-linha", 297, 210);
+  if (!alturaLinha) return 0;
+  return Math.max(LISTA_PRESENCA_LINHA_MIN_MM,
+    Math.min(LISTA_PRESENCA_LINHA_MAX_MM, livre / cfg.linhas / MM_PX));
+}
+
+function blocoListaPresenca(chave) {
+  const cfg = LISTAS_PRESENCA[chave];
+  const d = DOCS[state.doc] || DOCS.pgr_nr01;
+  let alturaMm = 0;
+  try { alturaMm = medirListaPresenca(d, cfg); } catch (e) { /* sem DOM: mantém a altura do CSS */ }
+  return listaPresencaHtml(cfg, alturaMm);
+}
+
+/* ---------------- ANEXO V – identificação do profissional elaborador do PGR ---------------- */
+const ANEXO_V_TITULO = "ANEXO V – IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR";
+/* Documento de cada responsável fixo: imagem em assets/ e CPF (consta no documento). */
+const ANEXO_V_DOCS = {
+  peterson: { cpf: "345.383.038-52", imagens: ["assets/resp-peterson.png"] },
+  robson: { cpf: "051.721.676-09", imagens: ["assets/resp-robson.png"] },
+};
+const ANEXO_V_PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+function anexoVImagens() {
+  if (state.docInfo.respTec === "manual") return garantirRespDocs().map(d => d.dataUrl).filter(Boolean);
+  const doc = ANEXO_V_DOCS[state.docInfo.respTec];
+  return doc ? doc.imagens : [];
+}
+
+/* Tabela com os dados do responsável selecionado (preset ou manual). */
+function anexoVTabela() {
+  const r = respTecDados();
+  const doc = ANEXO_V_DOCS[state.docInfo.respTec] || {};
+  const linhas = [["Nome", r.nome], ["Título / Profissão", r.titulo], ["Registro", r.registro]];
+  if (doc.cpf && !/CPF/i.test(r.extra || "")) linhas.push(["CPF", doc.cpf]); // evita repetir o CPF já citado em "Outros registros"
+  linhas.push(["Contato", r.contato]);
+  if (r.extra) linhas.push(["Outros registros", r.extra]);
+  return `<table class="anexo-resp"><tbody>` +
+    `<tr><th colspan="2" class="anexo-resp-titulo">DADOS DO PROFISSIONAL ELABORADOR</th></tr>` +
+    linhas.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v || "—")}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+/* Imagem centralizada na largura da página; maxMm limita a altura para não passar da folha. */
+function anexoVImagemHtml(src, maxMm, alturaFixaMm) {
+  const estilos = [];
+  if (maxMm) estilos.push(`--doc-img-max:${maxMm.toFixed(1)}mm`);
+  if (alturaFixaMm) estilos.push(`height:${alturaFixaMm}mm`);
+  const estilo = estilos.length ? ` style="${estilos.join(";")}"` : "";
+  return `<img class="anexo-doc-img" src="${src}" alt="Documento do responsável técnico"${estilo}>`;
+}
+
+/* Primeira página: título, tabela de dados e a primeira imagem. */
+function anexoVPrimeiraPagina(imagens, maxMm, alturaFixaMm) {
+  const conteudo = imagens.length
+    ? anexoVImagemHtml(imagens[0], maxMm, alturaFixaMm)
+    : `<p class="anexo-v-vazio">Nenhum documento do responsável técnico foi anexado.</p>`;
+  return `<div class="page anexo-v-page">
+    <div class="epi-anexo-titulo">${ANEXO_V_TITULO}</div>
+    ${anexoVTabela()}
+    ${conteudo}
+  </div>`;
+}
+
+/* Páginas seguintes: uma imagem por página. */
+function anexoVPaginaImagem(src, maxMm, alturaFixaMm) {
+  return `<div class="page anexo-v-page">${anexoVImagemHtml(src, maxMm, alturaFixaMm)}</div>`;
+}
+
+/* Altura (em mm) que sobra para a imagem depois do cabeçalho, do título, da tabela e do rodapé. */
+function medirAnexoV(d, html) {
+  const { alturaLinha, livre } = medirPaginaAnexo(d, html, "img.anexo-doc-img");
+  if (!alturaLinha) return 0;
+  return Math.max(20, livre / MM_PX);
+}
+
+function blocoAnexoV() {
+  const d = DOCS[state.doc] || DOCS.pgr_nr01;
+  const imagens = anexoVImagens();
+  let maxPrimeira = 0, maxPagina = 0;
+  try {
+    if (imagens.length) {
+      maxPrimeira = medirAnexoV(d, anexoVPrimeiraPagina([ANEXO_V_PLACEHOLDER], 0, 10));
+      if (imagens.length > 1) maxPagina = medirAnexoV(d, anexoVPaginaImagem(ANEXO_V_PLACEHOLDER, 0, 10));
+    }
+  } catch (e) { /* sem DOM: mantém a altura padrão do CSS */ }
+  return anexoVPrimeiraPagina(imagens, maxPrimeira) +
+    imagens.slice(1).map(src => anexoVPaginaImagem(src, maxPagina)).join("");
+}
+
+/* ---------------- ANEXO VI – procedimentos em cenários de emergências ---------------- */
+/* Telefones de emergência de alcance regional/nacional. */
+const EMERGENCIA_CONTATOS = [
+  { nome: "Hospital João XXIII (24 horas)", endereco: "Av. Prof. Alfredo Alencar, 400 – Centro – Belo Horizonte / MG", telefone: "(31) 3239-9200" },
+  { nome: "Corpo de Bombeiros Militar", telefone: "193" },
+  { nome: "CEMIG", telefone: "116 ou (99) 08003-10196" },
+  { nome: "FEAM (Fundação Estadual do Meio Ambiente)", endereco: "Rua Espírito Santo, 495 – Centro – Belo Horizonte / MG", telefone: "(31) 3228-7700 / 3228-7831" },
+  { nome: "CEATOX (Centro de Assistência Toxicológica)", telefone: "0800 0148 110" },
+  { nome: "Defesa Civil", telefone: "199" },
+  { nome: "Polícia Militar", telefone: "190" },
+  { nome: "Polícia Civil", telefone: "197" },
+];
+
+/* Tabela de contatos de emergência com as cores da tabela do cronograma (doc-table).
+   O nome e o telefone do responsável/preposto vêm dos dados da empresa cliente. */
+function blocoEmergencia() {
+  const nome = (state.empresa.responsavel || "").trim();
+  const telefone = (state.empresa.telefone || "").trim();
+  const linhas = EMERGENCIA_CONTATOS.map(c =>
+    `<tr><td><b>${esc(c.nome)}</b>${c.endereco ? `<br><span class="emergencia-end">${esc(c.endereco)}</span>` : ""}</td><td>${esc(c.telefone)}</td></tr>`).join("");
+  return `<table class="doc-table emergencia-table"><colgroup><col style="width:60%"><col style="width:40%"></colgroup>
+    <thead>
+      <tr><th colspan="2">CONTATO DA EMPRESA PARA EMERGÊNCIA:</th></tr>
+      <tr><th>EMPREGADO/FUNÇÃO</th><th>TELEFONES DE EMERGÊNCIA</th></tr>
+    </thead>
+    <tbody>
+      <tr class="emergencia-destaque"><td><b>Nome do Responsável ou Preposto:</b> ${esc(nome)}</td><td>${esc(telefone)}</td></tr>
+      <tr><th colspan="2" class="emergencia-secao">HOSPITAIS E PRONTO ATENDIMENTO CONVENIADO PARA ATENDIMENTOS ÀS EMERGÊNCIAS</th></tr>
+      ${linhas}
+    </tbody></table>`;
+}
+
+/* ---------------- ANEXO VII – formulário de contribuição dos empregados ---------------- */
+const FORMULARIO_TITULO = "ANEXO VII – FORMULÁRIO DE CONTRIBUIÇÃO DOS EMPREGADOS QUANTO A PERCEPÇÃO DE RISCOS, IMPLANTAÇÃO DAS MEDIDAS DE PREVENÇÃO";
+const FORMULARIO_TEXTO_1 = "Todo trabalhador da <b>{{RAZAO_SOCIAL}}</b> pode contribuir com sua percepção de riscos e/ou sugerir medidas de prevenção conforme seu conhecimento pessoal de modo que as informações serão analisadas pelo SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) ou na ausência do mesmo será analisado pela administração responsável pela empresa no estabelecimento.";
+const FORMULARIO_TEXTO_2 = "O formulário que estará disponível na empresa para contribuição de informações quanto a percepção de riscos e/ou medidas de prevenção, cujo qual deverá ser entregue ao SESMT ou administração da empresa no estabelecimento.";
+const FORMULARIO_LINHAS = ["NOME DA EMPRESA", "CNPJ DA EMPRESA", "NOME DO EMPREGADO", "DATA", "LOCALIDADE / OBRA"];
+const FORMULARIO_CAMPOS = ["IDENTIFICAÇÃO DE RISCOS (PERCEPÇÃO DE RISCOS)", "IMPLANTAÇÃO DE MEDIDAS DE PREVENÇÃO E FORMULÁRIO"];
+
+/* Tabela do formulário: linhas pequenas de 7 mm e dois campos grandes para escrita.
+   alturaCampoMm é a altura de cada campo grande; alturaFixaMm (usada só na medição)
+   fixa a altura das células para calcular quanto sobra da folha. */
+function formularioTabelaHtml(alturaCampoMm, alturaFixaMm) {
+  const estiloTabela = alturaCampoMm ? ` style="--form-campo:${alturaCampoMm.toFixed(1)}mm"` : "";
+  const estiloCampo = alturaFixaMm ? ` style="height:${alturaFixaMm}mm"` : "";
+  const linhas = FORMULARIO_LINHAS.map(r => `<tr class="formulario-linha"><td>${r}</td><td></td></tr>`).join("");
+  const campos = FORMULARIO_CAMPOS.map(c => `<tr class="formulario-campo"><td${estiloCampo}>${c}</td><td${estiloCampo}></td></tr>`).join("");
+  return `<table class="formulario"${estiloTabela}><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tbody>
+    <tr><th colspan="2" class="formulario-titulo">FORMULÁRIO DE CONTRIBUIÇÃO DOS EMPREGADOS QUANTO A PERCEPÇÃO DE RISCOS, IMPLANTAÇÃO DAS MEDIDAS DE PREVENÇÃO</th></tr>
+    ${linhas}
+    ${campos}
+  </tbody></table>`;
+}
+
+/* Página do anexo: título em negrito, os dois parágrafos e a tabela na mesma folha. */
+function formularioPaginaHtml(alturaCampoMm, alturaFixaMm) {
+  const razao = esc(state.empresa.razaoSocial || "");
+  return `<div class="page formulario-page">
+    <div class="epi-anexo-titulo">${FORMULARIO_TITULO}</div>
+    <div class="doc-p">${FORMULARIO_TEXTO_1.split("{{RAZAO_SOCIAL}}").join(razao)}</div>
+    <div class="doc-p">${FORMULARIO_TEXTO_2}</div>
+    ${formularioTabelaHtml(alturaCampoMm, alturaFixaMm)}
+  </div>`;
+}
+
+/* Altura (em mm) de cada campo grande: o que sobra da folha depois do texto e da tabela. */
+function medirFormulario(d) {
+  const { alturaLinha, livre } = medirPaginaAnexo(d, formularioPaginaHtml(0, 10), "tr.formulario-campo");
+  if (!alturaLinha) return 0;
+  return Math.max(20, livre / FORMULARIO_CAMPOS.length / MM_PX);
+}
+
+function blocoFormulario() {
+  const d = DOCS[state.doc] || DOCS.pgr_nr01;
+  let alturaMm = 0;
+  try { alturaMm = medirFormulario(d); } catch (e) { /* sem DOM: mantém a altura do CSS */ }
+  return formularioPaginaHtml(alturaMm);
+}
+
+/* ---------- ANEXO VIII – divulgação do inventário de riscos (lista de assinatura) ---------- */
+const DIVULGACAO_TITULO = "ANEXO VIII – DIVULGAÇÃO DO INVENTÁRIO DE RISCOS E AS MEDIDAS DE PREVENÇÃO DO PLANO DE AÇÃO DO PGR.";
+const DIVULGACAO_DATA = "___ / ____ / ______ - DDS – Diálogo Diário de Segurança";
+const DIVULGACAO_ASSUNTO = "DIVULGAÇÃO DO INVENTÁRIO DE RISCOS E AS MEDIDAS DE PREVENÇÃO DO PLANO DE AÇÃO DO PGR (PROGRAMA DE GERENCIAMENTO DE RISCOS)";
+const DIVULGACAO_TEXTO = "Comunicar aos trabalhadores sobre os riscos consolidados no inventário de riscos e as medidas de prevenção do plano de ação do PGR (Programa de Gerenciamento de Riscos).";
+const DIVULGACAO_CAMPOS = ["Palestrante:", "Convidados:"];
+const DIVULGACAO_NOTA = "Caso tenha alguma dúvida ou pergunta sobre o tema, solicitar ao palestrante antes de assinar;";
+const DIVULGACAO_COLUNAS = ["NOME", "RG / CPF", "ASSINATURA"];
+const DIVULGACAO_LARGURAS = [41.4, 25.3, 33.3];   // %: NOME | RG / CPF | ASSINATURA (proporções do modelo)
+const DIVULGACAO_LINHAS = 21;                    // linhas de assinatura
+const DIVULGACAO_LINHA_MM = 6;                   // altura desejada de cada linha
+
+function divulgacaoTabelaHtml(alturaLinhaMm) {
+  const estilo = alturaLinhaMm ? ` style="--divulgacao-linha:${alturaLinhaMm.toFixed(2)}mm"` : "";
+  const linhas = Array.from({ length: DIVULGACAO_LINHAS }, () => `<tr class="divulgacao-linha"><td></td><td></td><td></td></tr>`).join("");
+  return `<table class="divulgacao"${estilo}><colgroup>${DIVULGACAO_LARGURAS.map(w => `<col style="width:${w}%">`).join("")}</colgroup><thead><tr>${DIVULGACAO_COLUNAS.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${linhas}</tbody></table>`;
+}
+function divulgacaoPaginaHtml(alturaLinhaMm) {
+  const razao = esc(state.empresa.razaoSocial || "");
+  return `<div class="page divulgacao-page">
+    <div class="epi-anexo-titulo">${DIVULGACAO_TITULO}</div>
+    <div class="divulgacao-centro">${razao}</div>
+    <div class="divulgacao-centro">${DIVULGACAO_DATA}</div>
+    <div class="divulgacao-centro divulgacao-assunto">${DIVULGACAO_ASSUNTO}</div>
+    <div class="doc-p">${DIVULGACAO_TEXTO}</div>
+    ${DIVULGACAO_CAMPOS.map(c => `<div class="divulgacao-campo">${c}</div>`).join("")}
+    <div class="divulgacao-centro divulgacao-nota">${DIVULGACAO_NOTA}</div>
+    ${divulgacaoTabelaHtml(alturaLinhaMm)}
+  </div>`;
+}
+function medirDivulgacao(d) {
+  const { alturaLinha, livre } = medirPaginaAnexo(d, divulgacaoPaginaHtml(0), "tr.divulgacao-linha");
+  if (!alturaLinha) return 0;
+  return Math.max(4, Math.min(DIVULGACAO_LINHA_MM, livre / DIVULGACAO_LINHAS / MM_PX));
+}
+function blocoDivulgacao() {
+  const d = DOCS[state.doc] || DOCS.pgr_nr01;
+  let alturaMm = 0;
+  try { alturaMm = medirDivulgacao(d); } catch (e) { /* sem DOM: mantém a altura do CSS */ }
+  return divulgacaoPaginaHtml(alturaMm);
+}
+
 function blocoReferenciaAnexoXI() {
   return Array.isArray(state.anexosArt) && state.anexosArt.length ? "\n\nANEXO XI – ART" : "";
 }
@@ -2178,7 +3958,11 @@ $("#fileImport").addEventListener("change", e => {
     try {
       const s = JSON.parse(reader.result);
       if (!Object.prototype.hasOwnProperty.call(s, "planoAcao")) state.planoAcao = null;
+      // projeto exportado antes do quadro de EPI: sem colunas (o PDF as traz)
+      if (!Array.isArray(s.epis)) s.epis = [];
       state = Object.assign(state, s);
+      garantirEpis();
+      garantirRespDocs();
       aplicarDescricaoAmbientePadrao();
       fillForms();
       if (state.doc) selectDoc(state.doc);
@@ -2195,9 +3979,9 @@ $("#btnLimpar").addEventListener("click", () => {
   localStorage.removeItem(STORE_KEY);
   state = {
     doc: null, empresa: {razaoSocial:"",nomeFantasia:"",cnpj:"",inscEstadual:"",endereco:"",numero:"",complemento:"",bairro:"",cidade:"",uf:"",cep:"",responsavel:"",telefone:"",email:"",numMasc:0,numFem:0,horario:"",cnaeCodigo:"",cnaeTexto:"",grauRisco:"",unidade:""},
-    docInfo: {dataElaboracao:"",cidadeAssinatura:"",respTec:"",respNome:"",respTitulo:"",respRegistro:"",respContato:"",respExtra:""},
+    docInfo: {dataElaboracao:"",cidadeAssinatura:"",respTec:"",respNome:"",respTitulo:"",respRegistro:"",respContato:"",respExtra:"",respDocs:[]},
     elaboradora: {razaoSocial:"",cnpj:"",endereco:"",cidade:"",responsavel:"",telefone:"",email:""},
-    cargos: [], planoAcao: null, acoes: [], anexos: [], anexosArt: [],
+    cargos: [], epis: [], planoAcao: null, acoes: [], anexos: [], anexosArt: [],
   };
   $$(".doc-card").forEach(c => c.classList.remove("selected"));
   $("#modeloInfo").hidden = true;
@@ -2210,7 +3994,9 @@ $("#btnLimpar").addEventListener("click", () => {
 /* ---------------- Init ---------------- */
 function init() {
   load();
+  garantirEpis(); // antes de qualquer save(): define as colunas de EPI do projeto
   bindForms();
+  bindQuadroEpi();
   fillForms();
   $("#vigenciaMeses").value = state.doc ? DOCS[state.doc].vigenciaMeses : 24;
   if (state.doc) {
