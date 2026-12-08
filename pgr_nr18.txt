@@ -1067,8 +1067,9 @@ De acordo com o Inventário de Risco, as metas e as prioridades da empresa, ser�
 
 Plano de Ação do PGR.
 </div>
+{{BLOCK:cargos}}
 <div class="page">
-{{BLOCK:cargos}}21. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES COLETIVAS
+21. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES COLETIVAS
 
 Plataforma  de  trabalho  revestimento,  com
 altura  de  0,60  a  0,80  metros,  devidamente
@@ -6070,8 +6071,10 @@ De acordo com o planejamento anual, as metas e as prioridades da empresa, o cron
 
 está definido a seguir:
 </div>
+<div class="page plano-acao-page">
+{{BLOCK:cronograma}}</div>
 <div class="page">
-{{BLOCK:cronograma}}45. BIBLIOGRAFIA
+45. BIBLIOGRAFIA
 
 PROGRAMA DE GERENCIAMENTO DE RISCOS
 

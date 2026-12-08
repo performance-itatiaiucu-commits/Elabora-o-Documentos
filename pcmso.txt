@@ -1212,8 +1212,11 @@ possível, ou encaminhará o empregado à Previdência Social para as medidas ne
 doença ocupacional, o serviço de Medicina do Trabalho fará a comunicação às autoridades
 competentes, sem prejuízo das demais medidas a serem tomadas no âmbito interno, preservados os
 aspectos éticos e legais.
-
-{{BLOCK:cronograma}}<b>29. CONSIDERAÇÕES FINAIS</b>
+</div>
+<div class="page plano-acao-page">
+{{BLOCK:cronograma}}</div>
+<div class="page">
+<b>29. CONSIDERAÇÕES FINAIS</b>
 
 NOTA: O NÃO CUMPRIMENTO DOS ITENS RELACIONADOS NESTE PROGRAMA COMPROMETE DE
 MANEIRA CONTUNDENTE O RESULTADO FINAL. PORTANTO, CONFORME PREVISTO EM CONTRATO, SERÁ

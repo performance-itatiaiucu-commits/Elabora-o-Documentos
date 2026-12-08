@@ -2389,8 +2389,11 @@ condições de riscos de acidentes.
 De acordo com o planejamento anual, as metas e as prioridades da empresa, o cronograma de execução
 
 está definido a seguir:
-
-{{BLOCK:cronograma}}52. ASPECTOS LEGAIS
+</div>
+<div class="page plano-acao-page">
+{{BLOCK:cronograma}}</div>
+<div class="page">
+52. ASPECTOS LEGAIS
 
 A NR-31 estabelece a obrigatoriedade da elaboração e implementação, por parte de todos os empregadores e
 instituições que adotam trabalhadores como empregados, do PGRTR visando a preservação da saúde e da
@@ -2577,6 +2580,7 @@ E
 ESPECIFICO PARA DETERMINADAS ATIVIDADES
 
 </div>
+<div class="page">
 
 ANEXO II – AVALIAÇÕES AMBIENTAIS, SETORES/LOCAIS DE TRABALHO E ATIVIDADES.
 
@@ -4559,6 +4563,7 @@ Policia Militar
 190
 
 </div>
+<div class="page">
 
 ANEXO XII – TABELA DE DEFINIÇÕES DOS AGENTES AMBIENTAIS
 
@@ -4997,6 +5002,7 @@ Obs.: As ações citadas acima devem ser consideradas como referência proporcio
 identificado pelo método, havendo oportunidade também para inclusão de ações não citadas anteriormente.
 
 </div>
+<div class="page">
 
 INSERIR GRAFICO DOS FATORES PSICOSSOCIAIS
 

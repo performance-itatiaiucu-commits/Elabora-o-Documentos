@@ -3046,6 +3046,284 @@ function buildFooter(st, d) {
   </div>`;
 }
 
+/* ---------------- P2: páginas cujo conteúdo não cabe na folha ---------------
+   Alguns templates geram conteúdo mais alto que a folha A4 (tabelas achatadas,
+   texto longo, tabelas de riscos amplas). Sem este passe, o excedente é cortado
+   na impressão. Cada .page que excede é dividida em várias .page — texto cortado
+   em limite de linha, tabelas cortadas por linhas com o cabeçalho repetido —
+   antes da injeção de cabeçalho/rodapé, que então numera todas as folhas. */
+const PAGINA_PULAR = /(^|\s)(cover|plano-acao-page|matriz-risco-page|matriz-classificacao-page|lista-presenca-page|epi-quadro-page|ficha-epi-page|anexo-imagem-page|anexo-psicossocial-page|anexo-v-page|formulario-page|divulgacao-page)(\s|$)/;
+
+/* Altura fixa de cabeçalho+rodapé (logos forcados como em medirPaginaAnexo). */
+function medirFixoPagina(d, st) {
+  const probe = document.createElement("div");
+  probe.className = "doc-print show";
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute; left:-10000px; top:0; visibility:hidden; pointer-events:none;";
+  probe.innerHTML = `<div class="page" style="height:auto; min-height:0">${buildHeader(1, 1, d, st)}${buildFooter(st, d)}</div>`;
+  const pagina = probe.firstElementChild;
+  pagina.querySelectorAll(".phead-logo").forEach(img => {
+    if (img.complete && img.naturalWidth) return;
+    img.style.height = img.classList.contains("phead-logo-client") ? "64px" : "52px";
+  });
+  document.body.appendChild(probe);
+  const head = pagina.querySelector(".phead");
+  const foot = pagina.querySelector(".pfoot");
+  const altHead = head.getBoundingClientRect().height
+    + (parseFloat(getComputedStyle(head).marginTop) || 0)
+    + (parseFloat(getComputedStyle(head).marginBottom) || 0);
+  const altFoot = foot.getBoundingClientRect().height
+    + (parseFloat(getComputedStyle(foot).marginTop) || 0);
+  probe.remove();
+  return { altHead, altFoot };
+}
+
+/* Insets verticais da folha: borda + padding + a faixa tricolor do ::before
+   (margin-top negativo igual ao padding puxa ela para o topo da página). */
+function insetsPagina(page) {
+  const cs = getComputedStyle(page);
+  const antes = getComputedStyle(page, "::before");
+  let topo = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0);
+  if (antes.content && antes.content !== "none" && antes.content !== "normal") {
+    topo += (parseFloat(antes.marginTop) || 0)
+      + (parseFloat(antes.height) || 0)
+      + (parseFloat(antes.marginBottom) || 0);
+  }
+  return { topo, base: parseFloat(cs.paddingBottom) || 0 };
+}
+
+/* Altura externa de um nó filho (margens incluídas). Nós de texto são medidos
+   pela união dos retângulos das linhas; whitespace-only em flex não renderiza
+   (0), em contexto de bloco cada \n preservado vira uma linha. */
+function alturaDoNo(no, pai) {
+  if (no.nodeType === Node.TEXT_NODE) {
+    if (!no.data) return 0;
+    const r = document.createRange();
+    r.selectNodeContents(no);
+    const rects = r.getClientRects();
+    if (rects.length) {
+      let top = Infinity, bottom = -Infinity;
+      for (const rc of rects) {
+        if (rc.top < top) top = rc.top;
+        if (rc.bottom > bottom) bottom = rc.bottom;
+      }
+      return bottom - top;
+    }
+    if (pai) {
+      const disp = getComputedStyle(pai).display;
+      if (disp !== "flex" && disp !== "inline-flex" && disp !== "grid" && disp !== "inline-grid") {
+        const quebras = (no.data.match(/\n/g) || []).length;
+        const lh = parseFloat(getComputedStyle(pai).lineHeight);
+        if (quebras && lh) return quebras * lh;
+      }
+    }
+    return 0;
+  }
+  if (no.nodeType !== Node.ELEMENT_NODE) return 0;
+  const r = no.getBoundingClientRect();
+  const cs = getComputedStyle(no);
+  return r.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+}
+
+/* Melhor ponto de corte de um nó de texto cuja parte caiba em maxAlt px:
+   busca binária sobre as quebras de \n (corte limpo); se nenhuma linha
+   completa couber, busca binária por caracteres (linha gigante única). */
+function acharCorteTexto(no, maxAlt) {
+  const dados = no.data;
+  if (!dados || maxAlt <= 0) return 0;
+  const r = document.createRange();
+  const altAte = (off) => {
+    if (off <= 0) return 0;
+    r.setStart(no, 0);
+    r.setEnd(no, off);
+    const rects = r.getClientRects();
+    if (!rects.length) return 0;
+    let top = Infinity, bottom = -Infinity;
+    for (const rc of rects) {
+      if (rc.top < top) top = rc.top;
+      if (rc.bottom > bottom) bottom = rc.bottom;
+    }
+    return bottom - top;
+  };
+  const cortes = [0];
+  for (let i = 0; i < dados.length; i++) if (dados.charCodeAt(i) === 10) cortes.push(i + 1);
+  let lo = 0, hi = cortes.length - 1, melhor = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (altAte(cortes[mid]) <= maxAlt) { melhor = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  if (melhor > 0) return cortes[melhor];
+  lo = 1; hi = dados.length; let melhorCar = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (altAte(mid) <= maxAlt) { melhorCar = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  if (melhorCar > 0) {
+    const esp = dados.lastIndexOf(" ", melhorCar - 1);
+    if (esp > melhorCar - 80 && esp > 0) return esp + 1;
+  }
+  return melhorCar;
+}
+
+/* Divide uma tabela que não cabe em uma folha: a original fica com o primeiro
+   grupo de linhas; clones (mesmos atributos, colgroup e thead) recebem os
+   demais — o cabeçalho se repete em cada folha. */
+function dividirTabela(t, disp) {
+  if (!t.tBodies || t.tBodies.length !== 1) return null;
+  const thead = t.tHead;
+  const altCab = thead ? alturaDoNo(thead, t) : 0;
+  if (altCab >= disp) return null;
+  const tbody = t.tBodies[0];
+  const linhas = Array.from(tbody.rows);
+  if (linhas.length < 2) return null;
+  if (tbody.querySelector("[rowspan]")) return null; // rowspan cruza o corte: não divide
+  const alturas = linhas.map(r => alturaDoNo(r, tbody));
+  const grupos = [[]];
+  let alt = altCab;
+  linhas.forEach((linha, i) => {
+    if (alt + alturas[i] > disp && grupos[grupos.length - 1].length) {
+      grupos.push([]);
+      alt = altCab;
+    }
+    grupos[grupos.length - 1].push(linha);
+    alt += alturas[i];
+  });
+  if (grupos.length <= 1) return null;
+  linhas.forEach(r => r.remove());
+  grupos[0].forEach(r => tbody.appendChild(r));
+  const saida = [t];
+  const cg = t.querySelector(":scope > colgroup");
+  const pai = t.parentNode;
+  let ref = t.nextSibling;
+  for (let g = 1; g < grupos.length; g++) {
+    const nova = t.cloneNode(false);
+    if (cg) nova.appendChild(cg.cloneNode(true));
+    if (thead) nova.appendChild(thead.cloneNode(true));
+    const nt = document.createElement("tbody");
+    grupos[g].forEach(r => nt.appendChild(r));
+    nova.appendChild(nt);
+    if (pai) { pai.insertBefore(nova, ref); ref = nova; } // anexa já: medição exige layout
+    saida.push(nova);
+  }
+  return saida;
+}
+
+/* Empacota nós em grupos que cabem em disp px. Nós maiores que a folha são
+   divididos (texto → corte; tabela → linhas; outros → recursão nos filhos). */
+function agruparParaPaginas(nos, disp) {
+  const grupos = [];
+  let atual = [];
+  let alt = 0;
+  const fila = Array.from(nos);
+  let passos = 0;
+  while (fila.length && passos++ < 8000) {
+    const no = fila[0];
+    const h = alturaDoNo(no, no.parentNode);
+    if (h <= disp - alt) {
+      atual.push(no); alt += h; fila.shift(); continue;
+    }
+    if (h <= disp) {
+      if (atual.length) { grupos.push(atual); atual = []; alt = 0; continue; }
+      atual.push(no); alt += h; fila.shift(); continue;
+    }
+    if (atual.length) { grupos.push(atual); atual = []; alt = 0; continue; }
+    // página vazia e o nó ainda não cabe: tenta dividir
+    if (no.nodeType === Node.TEXT_NODE) {
+      const corte = acharCorteTexto(no, disp);
+      if (corte > 0 && corte < no.data.length) {
+        const resto = no.splitText(corte);
+        atual.push(no);
+        grupos.push(atual); atual = []; alt = 0;
+        fila.shift(); fila.unshift(resto);
+        continue;
+      }
+      atual.push(no); alt += h; fila.shift(); continue;
+    }
+    if (no.nodeType === Node.ELEMENT_NODE) {
+      const dividido = no.tagName === "TABLE" ? dividirTabela(no, disp) : dividirFilhosDoElemento(no, disp);
+      if (dividido && dividido.length > 1) {
+        fila.shift();
+        for (let k = dividido.length - 1; k >= 0; k--) fila.unshift(dividido[k]);
+        continue;
+      }
+      atual.push(no); alt += h; fila.shift(); continue;
+    }
+    atual.push(no); alt += h; fila.shift();
+  }
+  if (fila.length) { if (atual.length) grupos.push(atual); grupos.push(fila); }
+  else if (atual.length) grupos.push(atual);
+  return grupos;
+}
+
+/* Divide um elemento genérico (ex.: .bloco com tabela gigante) pelos filhos:
+   o original fica com o primeiro grupo, clones da mesma classe com os demais. */
+function dividirFilhosDoElemento(el, disp) {
+  if (el.nodeType !== Node.ELEMENT_NODE) return null;
+  const cs = getComputedStyle(el);
+  const fixo = (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0)
+    + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0)
+    + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+  const interno = disp - fixo;
+  if (interno <= 20) return null;
+  const filhos = Array.from(el.childNodes);
+  if (!filhos.length) return null;
+  const grupos = agruparParaPaginas(filhos, interno);
+  if (!grupos || grupos.length <= 1) return null;
+  const g0 = new Set(grupos[0]);
+  Array.from(el.childNodes).forEach(n => { if (!g0.has(n)) n.remove(); });
+  grupos[0].forEach(n => el.appendChild(n));
+  const pecas = [el];
+  const pai = el.parentNode;
+  let ref = el.nextSibling;
+  for (let g = 1; g < grupos.length; g++) {
+    const clone = el.cloneNode(false);
+    grupos[g].forEach(n => clone.appendChild(n));
+    if (pai) { pai.insertBefore(clone, ref); ref = clone; } // anexa já: medição exige layout
+    pecas.push(clone);
+  }
+  return pecas;
+}
+
+/* Página original fica com o grupo 0; cada grupo seguinte vira uma nova .page
+   (mesma classe → mesma folha/orientação) logo após a anterior. */
+function reconstruirPagina(page, grupos) {
+  if (!grupos || grupos.length <= 1) return;
+  const g0 = new Set(grupos[0]);
+  Array.from(page.childNodes).forEach(n => { if (!g0.has(n)) n.remove(); });
+  grupos[0].forEach(n => page.appendChild(n));
+  let anterior = page;
+  for (let g = 1; g < grupos.length; g++) {
+    const nova = page.cloneNode(false);
+    grupos[g].forEach(n => nova.appendChild(n));
+    anterior.parentNode.insertBefore(nova, anterior.nextSibling);
+    anterior = nova;
+  }
+}
+
+/* Passe principal: divide todas as .page (topo do documento) cujo conteúdo
+   não cabe na folha. Roda com o documento já anexado (medição exige layout)
+   e antes da injeção de cabeçalho/rodapé. */
+function paginarPaginasAltas(container, d, st) {
+  const fixo = medirFixoPagina(d, st);
+  const paginas = Array.from(container.querySelectorAll(".page"))
+    .filter(p => p.closest(".page") === p); // só páginas de topo (não aninhadas)
+  for (const page of paginas) {
+    if (PAGINA_PULAR.test(page.className)) continue;
+    if (page.style.height && page.style.height !== "auto") continue;
+    const paisagem = /cargo-riscos-ampla|plano-acao-page|matriz-risco-page|lista-presenca-page/.test(page.className);
+    const folha = (paisagem ? 210 : 297) * MM_PX;
+    const { topo, base } = insetsPagina(page);
+    const disp = folha - topo - base - fixo.altHead - fixo.altFoot - 2;
+    if (disp < 100) continue;
+    let soma = 0;
+    for (const n of page.childNodes) soma += alturaDoNo(n, page);
+    if (soma <= disp) continue;
+    reconstruirPagina(page, agruparParaPaginas(page.childNodes, disp));
+  }
+}
+
 function gerarDocumento() {
   if (!state.doc) { toast("Selecione um modelo primeiro.", "err"); return; }
   const d = DOCS[state.doc];
@@ -3116,7 +3394,12 @@ function gerarDocumento() {
   const container = document.createElement("div");
   container.className = "doc-print show";
   container.innerHTML = html;
-  // injeta cabeçalho (tabela de 5 colunas) e rodapé em cada página (exceto a capa)
+  const oldDoc = document.querySelector(".doc-print.show");
+  if (oldDoc && oldDoc !== container) oldDoc.remove();
+  document.body.appendChild(container); // anexado antes de medir (P2 exige layout)
+  paginarPaginasAltas(container, d, state); // divide páginas cujo conteúdo não cabe
+  // injeta cabeçalho (tabela de 5 colunas) e rodapé em cada página (exceto a capa),
+  // já com a numeração final (inclui as folhas criadas pelo passe P2)
   const pages = container.querySelectorAll(".page");
   const total = pages.length;
   pages.forEach((page, idx) => {
@@ -3125,9 +3408,6 @@ function gerarDocumento() {
     page.insertAdjacentHTML("afterbegin", buildHeader(pageno, total, d, state));
     page.insertAdjacentHTML("beforeend", buildFooter(state, d));
   });
-  const oldDoc = document.querySelector(".doc-print.show");
-  if (oldDoc && oldDoc !== container) oldDoc.remove();
-  document.body.appendChild(container);
   $("#btnImprimir").disabled = false;
   // scroll para o documento
   if (typeof container.scrollIntoView === "function") {
@@ -3363,7 +3643,9 @@ function blocoPlanoAcao() {
 function blocoCronograma() {
   const meses = getMonths();
   const razao = state.empresa.razaoSocial || "Empresa Cliente";
-  let h = `<div class="bloco bloco-cronograma"><table class="doc-table tabela-cronograma"><thead><tr>
+  // mais de 24 meses (ex.: PGTR com 36): colunas de mês mais estreitas p/ o cabeçalho caber
+  const denso = meses.length > 24 ? " cronograma-denso" : "";
+  let h = `<div class="bloco bloco-cronograma"><table class="doc-table tabela-cronograma${denso}"><thead><tr>
     <th>Item</th><th>Ações propostas</th><th>Responsável</th>`;
   meses.forEach(m => h += `<th>${m.label}</th>`);
   h += `</tr></thead><tbody>`;

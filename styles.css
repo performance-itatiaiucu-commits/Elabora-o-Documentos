@@ -574,6 +574,16 @@ button.epi-cell.epi-E, .epi-chip.epi-E { background: #FEF3C7; border-color: #FCD
   break-inside: avoid;
   page-break-inside: avoid;
 }
+/* Cronograma com muitos meses (>24, ex.: PGTR com 36): estreita as três
+   colunas fixas para dar mais espaço aos meses e encolhe o cabeçalho para o
+   rótulo "JAN 2026" caber na coluna de ~5mm da folha paisagem. */
+.doc-print .plano-acao-page table.tabela-cronograma.cronograma-denso th:first-child { width: 2.5%; }
+.doc-print .plano-acao-page table.tabela-cronograma.cronograma-denso th:nth-child(2) { width: 17%; }
+.doc-print .plano-acao-page table.tabela-cronograma.cronograma-denso th:nth-child(3) { width: 10%; }
+.doc-print .plano-acao-page table.tabela-cronograma.cronograma-denso thead th:nth-child(n+4) {
+  padding: 4px 1px;
+  font-size: 5.9pt;
+}
 /* Item 22 — reprodução das tabelas das páginas 45 e 46 do modelo.
    A matriz principal usa A4 paisagem; as classificações usam A4 retrato. */
 .doc-print .page.matriz-risco-page {
