@@ -72,8 +72,8 @@ e) implementar medidas de prevenção, de acordo com a classificação de risco 
 f) acompanhar o controle dos riscos ocupacionais.</div>A organização deve adotar mecanismos para:<div class="list-indent">a) consultar os trabalhadores quanto à percepção de riscos ocupacionais, podendo para este fim ser adotadas as manifestações da Comissão Interna de Prevenção de Acidentes - CIPA, quando houver; e
 
 b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de riscos e as medidas de prevenção do plano de ação do PGR.</div>A organização deve adotar as medidas necessárias para melhorar o desempenho em SST.
-</div>
-<div class="page"><div class="def-title def-title-gap"><b>5. TERMOS E DEFINIÇÕES</b></div><b>ASO:</b> Atestado de Saúde Ocupacional.
+
+<div class="def-title def-title-gap" style="margin-top:1.32em"><b>5. TERMOS E DEFINIÇÕES</b></div><b>ASO:</b> Atestado de Saúde Ocupacional.
 
 <b>AGENTE FÍSICO:</b> Qualquer forma de energia que, em função de sua natureza, intensidade e exposição, é capaz de causar lesão ou agravo à saúde do trabalhador. Exemplos: ruído, vibrações, pressões anormais, temperaturas extremas, radiações ionizantes, radiações não ionizantes. OBSERVAÇÃO: Critérios sobre iluminamento, conforto térmico e conforto acústico da NR-17 não constituem agente físico para fins da NR-09.
 
@@ -90,8 +90,8 @@ b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de ri
 <b>ADICIONAL DE INSALUBRIDADE:</b> Adicional que deve ser pago ao trabalhador que trabalha em condições de insalubridade. O exercício de trabalho em condições de insalubridade assegura ao trabalhador a percepção de adicional incidente sobre o salário mínimo da região, equivalente à: 40% para insalubridade de grau máximo; 20% para insalubridade de grau médio; 10% para insalubridade grau mínimo. Obs.: Deve-se sempre consultar o LTCAT para que hajam as definições nos termos da lei.
 
 <b>ADICIONAL DE PERICULOSIDADE:</b> Adicional que deve ser pago ao trabalhador que trabalha em condições de periculosidade. O exercício de trabalho em condições de periculosidade assegura ao trabalhador a percepção de 30% sobre o salário, sem acréscimos resultantes de gratificações, prêmios ou participação nos lucros da empresa. Obs.: Deve-se sempre consultar o Laudo de Periculosidade para que hajam as definições nos termos da lei.
-</div>
-<div class="page"><b>ART (CREA):</b> Anotação de Responsabilidade Técnica, segundo as normas vigentes no sistema CONFEA/CREA.
+
+<b>ART (CREA):</b> Anotação de Responsabilidade Técnica, segundo as normas vigentes no sistema CONFEA/CREA.
 
 <b>ART (ANÁLISE DE RISCO DA TAREFA):</b> Método para análise de risco de atividades com o foco na prevenção de acidentes.
 
@@ -116,8 +116,8 @@ b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de ri
 <b>ESTABELECIMENTO:</b> Local privado ou público, edificado ou não, móvel ou imóvel, próprio ou de terceiros, onde a empresa ou a organização exerce suas atividades em caráter temporário ou permanente.
 
 <b>FRENTE DE TRABALHO:</b> Área de trabalho móvel e temporária.
-</div>
-<div class="page"><b>EVENTO PERIGOSO:</b> Ocorrência ou acontecimento com o potencial de causar lesões ou agravos à saúde.
+
+<b>EVENTO PERIGOSO:</b> Ocorrência ou acontecimento com o potencial de causar lesões ou agravos à saúde.
 
 <b>FUNDACENTRO:</b> Fundação Jorge Duprat Figueiredo, de Segurança e Medicina do Trabalho.
 
@@ -143,8 +143,8 @@ b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de ri
 
 <b>PCMSO:</b> Programa de Controle Médico de Saúde Ocupacional (previsto da Norma Regulamentadora Nº 7, Portaria 3218/78, Lei 6514/77).
 
-</div>
-<div class="page"><b>RISCO:</b> Possibilidade real ou potencial capaz de causar lesão e ou morte, danos ou perdas patrimoniais, interrupção de processo de produção ou de afetar a comunidade ou o meio ambiente.
+
+<b>RISCO:</b> Possibilidade real ou potencial capaz de causar lesão e ou morte, danos ou perdas patrimoniais, interrupção de processo de produção ou de afetar a comunidade ou o meio ambiente.
 
 <b>PERIGO OU FATOR DE RISCO OCUPACIONAL/ PERIGO OU FONTE DE RISCO OCUPACIONAL:</b> Fonte com o potencial de causar lesões ou agravos à saúde. Elemento que isoladamente ou em combinação com outros tem o potencial intrínseco de dar origem a lesões ou agravos à saúde.
 
@@ -158,8 +158,8 @@ b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de ri
 
 <b>TRABALHADOR:</b> Pessoa física inserida em uma relação de trabalho, inclusive de natureza administrativa, como os empregados e outros sem vínculo de emprego.
 
-<b>6. LEVANTAMENTO PRELIMINAR DE PERIGOS</b>
-<div class="doc-p doc-p-gap">O Levantamento Preliminar de Perigos deve ser realizado considerando:</div>
+<b style="margin-top:1.32em">6. LEVANTAMENTO PRELIMINAR DE PERIGOS</b>
+<div class="doc-p">O Levantamento Preliminar de Perigos deve ser realizado considerando:</div>
 <div class="list-flush">a) Antes do início do funcionamento do estabelecimento ou novas instalações;
 b) Para as atividades existentes; e
 c) Nas mudanças e introdução de novos processos ou atividades de trabalho.</div>
@@ -167,15 +167,14 @@ c) Nas mudanças e introdução de novos processos ou atividades de trabalho.</d
 <b>7. IDENTIFICAÇÃO DE PERIGOS</b>
 Pode ser realizado junto ao “Levantamento Preliminar de Perigos” conforme item 1.5.4.2.1.2 da NR-1.
 
-<div class="doc-p doc-p-gap">Etapas da identificação de Perigos:</div>
+<div class="doc-p">Etapas da identificação de Perigos:</div>
 <div class="list-flush">a) Descrição dos perigos e possíveis lesões ou agravos à saúde;
 b) Identificação das fontes ou circunstâncias; e
 c) Indicação do grupo de trabalhadores sujeitos aos riscos.</div>
 
 
-</div>
 
-<div class="page"><b>8. AVALIAÇÃO DE RISCOS OCUPACIONAIS</b>
+<b>8. AVALIAÇÃO DE RISCOS OCUPACIONAIS</b>
 A organização deve avaliar os riscos ocupacionais relativos aos perigos identificados em seus estabelecimentos, de forma a manter informações para adoção de medidas de prevenção.
 
 <div class="doc-p doc-p-gap">A avaliação de riscos deve constituir um processo contínuo e ser revista a cada dois anos ou quando da ocorrência das seguintes situações:</div>
@@ -190,7 +189,7 @@ b) A classificação dos riscos ocupacionais assim determinar, conforme subitem 
 
 <b>PREVENÇÃO:</b> O conjunto das disposições ou medidas tomadas ou previstas em todas as fases da atividade da organização, visando evitar, eliminar, minimizar ou controlar os riscos ocupacionais.
 
-<div class="def-title def-title-gap"><b>9. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b></div><div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
+<div class="def-title def-title-gap" style="margin-top:1.32em"><b>9. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b></div><div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
 O gerenciamento de riscos ocupacionais abrange os riscos que decorrem dos agentes físicos, químicos, biológicos, riscos de acidentes e riscos relacionados aos fatores ergonômicos, incluindo os fatores de risco psicossociais relacionados ao trabalho.
 
 A organização considera as condições de trabalho, nos termos da NR-17, incluindo os fatores de risco psicossociais relacionados ao trabalho.
@@ -212,8 +211,8 @@ Será implementado o “Plano de Prevenção e Enfrentamento ao Assédio Moral e
 <div class="doc-p">A <b>{{NOME_EMPRESA}}</b> será responsável pela organização deste atendimento, devendo contratar, autorizar, implantar e cumprir as diretrizes do mesmo no qual será disponibilizado pelo <b>GRUPO PERFORMANCE OCUPACIONAL</b>.</div>
 <div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>A interação de elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho e promove o desenvolvimento de competências e habilidades profissionais, bem como altos níveis de satisfação e produtividade no trabalho. Mas quando interagem negativamente, os fatores psicossociais podem prejudicar o bem estar tanto do trabalhador, como de toda a organização, elevando muitas vezes o número de acidentes, afastamento e faltas ao trabalho.
 
-</div>
-<div class="page">Em síntese, os fatores psicossociais podem ser tantos fatores de proteção como fatores de risco para a saúde e segurança no trabalho.
+
+Em síntese, os fatores psicossociais podem ser tantos fatores de proteção como fatores de risco para a saúde e segurança no trabalho.
 
 Existe a possibilidade de haver a disposição / propensão a reagir em um certo padrão, por exemplo ao resolver um problema ou se adaptar a um ambiente.
 
@@ -222,8 +221,8 @@ Esta propensão é, por sua vez condicionada por genéticas e experiências pess
 A concepção de risco se vincula, neste caso, ao adoecimento em si.<div class="sub-title">IMPORTÂNCIA E O FORTALECIMENTO DA CULTURA ORGANIZACIONAL:</div>A gestão dos riscos psicossociais é um elemento-chave para promover a saúde mental e o bem-estar no ambiente de trabalho. Esses riscos, que incluem estresse, ansiedade, sobrecarga e outros problemas emocionais, afetam negativamente a produtividade, a qualidade e a vida dos trabalhadores e o desempenho da empresa.
 
 A empresa deverá promover um ambiente de trabalho positivo, incentivando a colaboração, o respeito mútuo e o reconhecimento das conquistas dos colaboradores.<div class="sub-title">O QUE SÃO RISCOS PSICOSSOCIAIS NO TRABALHO:</div>Os riscos psicossociais são aqueles fatores no ambiente de trabalho que podem prejudicar a saúde mental e física dos trabalhadores. Estes riscos estão associados à forma como o trabalho é organizado, as relações no trabalho, e as condições ambientais e organizacionais que podem gerar efeitos negativos a nível psicológico, físico e social (OSHA, 2023).
-</div>
-<div class="page">Os fatores psicossociais são aqueles aspectos do ambiente de trabalho que influenciam o bem-estar psicológico, emocional e social dos colaboradores. Eles incluem tanto as características do próprio trabalho quanto as relações interpessoais e organizacionais. Podem ser divididos principalmente em três categorias:
+
+Os fatores psicossociais são aqueles aspectos do ambiente de trabalho que influenciam o bem-estar psicológico, emocional e social dos colaboradores. Eles incluem tanto as características do próprio trabalho quanto as relações interpessoais e organizacionais. Podem ser divididos principalmente em três categorias:
 
 Ambientais: São aqueles relacionados ao ambiente de trabalho no geral. É o caso de situações de trabalho com ruído acima do comum, ferramentas inadequadas, máquinas que não funcionam, trabalho em altura ou em espaços confinados, falta de Equipamentos de Proteção Individual (EPI), entre outros.
 
@@ -233,8 +232,8 @@ Gestão: São aqueles que envolvem todas as relações no trabalho. Por exemplo:
 <thead><tr><th>PERIGO (FATOR DE RISCO)</th></tr></thead>
 <tbody><tr><td>Assédio de qualquer natureza no trabalho</td></tr><tr><td>Má gestão de mudanças organizacionais</td></tr><tr><td>Baixa clareza de papel / função</td></tr><tr><td>Baixas recompensas e reconhecimento</td></tr><tr><td>Falta de suporte / apoio no trabalho</td></tr><tr><td>Baixo controle no trabalho / falta de autonomia</td></tr><tr><td>Baixa justiça organizacional</td></tr><tr><td>Eventos violentos ou traumáticos</td></tr><tr><td>Baixa demanda no trabalho (subcarga)</td></tr><tr><td>Excesso de demandas no trabalho (sobrecarga)</td></tr><tr><td>Más relacionamentos no local de trabalho</td></tr><tr><td>Trabalho em condições de difícil comunicação</td></tr><tr><td>Trabalho remoto e isolado</td></tr></tbody></table>
 <div class="doc-fonte">Fonte: Guia de informações sobre os fatores psicossociais relacionados ao trabalho (Publicação do Ministério do Trabalho, de Abril de 2025).</div>
-</div>
-<div class="page"><div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>É obrigação do empregador identificar e monitorar todos os riscos presentes no trabalho, inclusive para os fatores psicossociais.
+
+<div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>É obrigação do empregador identificar e monitorar todos os riscos presentes no trabalho, inclusive para os fatores psicossociais.
 
 É necessário implementar as medidas de controle, inclusive para os fatores psicossociais.
 
@@ -257,8 +256,8 @@ Conceitos sobre Pesquisa de Clima Organizacional e Pesquisa de Identificação d
 A Pesquisa de Clima Organizacional avalia aspectos gerais do ambiente de trabalho e satisfação dos colaboradores com diversos fatores organizacionais.
 
 A Pesquisa de Identificação dos Riscos Psicossociais foca em identificar fatores específicos de risco que afetam a saúde mental e emocional dos colaboradores, sendo esta formalizada através do “Formulário Anônimo de Entrevista sobre Fatores Psicossociais em anexo” na gestão de riscos ocupacionais (GRO) da empresa.
-</div>
-<div class="page"><div class="sub-title">ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS NA GESTÃO DOS RISCOS OCUPACIONAIS, PRINCIPALMENTE DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div><div class="doc-p doc-p-gap">Podem ser utilizados também como estratégias para o diagnóstico dos trabalhadores o seguinte:</div>
+
+<div class="sub-title">ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS NA GESTÃO DOS RISCOS OCUPACIONAIS, PRINCIPALMENTE DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div><div class="doc-p doc-p-gap">Podem ser utilizados também como estratégias para o diagnóstico dos trabalhadores o seguinte:</div>
 <div class="bullet-list"><div>• Grupos de discussão, através de reuniões com pequenos grupos de colaboradores para discutir abertamente os fatores de risco percebidos;</div><div>• Workshops interativos, com sessões de treinamento onde os trabalhadores aprendem sobre riscos psicossociais, recebem capacitação para gestão do estresse e melhoria de sua resiliência, e também o compartilhamento de suas experiências.</div><div>• Pesquisas anônimas, através de questionários anônimos que permitem aos colaboradores expressar preocupações sem medo de retaliação.</div></div>
 Aplicação de instrumentos de avaliação psicossocial:
 
@@ -271,8 +270,8 @@ Realizar a análise dos resultados levantados por meio das etapas anteriores e d
 Cardoso (2015) enfatiza que, se o objetivo é investigar de que maneira o trabalho afeta a saúde dos trabalhadores, é essencial que se lhes conceda a oportunidade de expressar suas percepções acerca das suas vivências laborais. Escutar os trabalhadores atentamente possibilita que relatem como estão enfrentando as demandas impostas, bem como as respostas que conseguem ou não dar às tarefas e às dificuldades cotidianas, além de considerar como as organizações, por exemplo, proporcionam ou não condições para a realização das tarefas exigidas.
 
 Entender o trabalho real auxilia no conhecimento da diversidade de ações dos trabalhadores para manter a produção esperada, como a regulação de incidentes, a escolha de informações relevantes, a antecipação e controle das ações, e o uso de raciocínios apropriados. Ainda, permite compreender como a atividade, apesar de não aparente, influencia gestos, esforços, posturas, deslocamentos e comunicações. (Guérin et al., 2001).
-</div>
-<div class="page"><div class="sub-title">COMO MINIMIZAR OS RISCOS PSICOSSOCIAIS:</div><div class="doc-p doc-p-gap">A partir da identificação, é possível de forma subsequente já traçar ações voltadas para a mitigação dos riscos.</div><div class="doc-p doc-p-gap">Desenvolvimento e Plano de Ação</div><div class="doc-p doc-p-gap">O desenvolvimento do plano de ação deve ser específico, mensurável, alcançável, relevante e com prazo definido.</div><div class="doc-p doc-p-gap">Cada plano de ação deve incluir:</div><div class="bullet-list"><div>• Identificação e descrição dos fatores de riscos;</div><div>• Objetivo da ação, o que se pretende alcançar com a intervenção;</div><div>• Responsáveis, quem será responsável pela implementação da ação;</div><div>• Recursos necessários, orçamento, tempo e outros recursos;</div><div>• Cronograma, prazos para a execução das etapas do plano.</div></div><div class="sub-title">COMUNICAÇÃO</div><div class="doc-p doc-p-gap">A comunicação eficaz é fundamental para o sucesso das ações corretivas, recomenda-se:</div><div class="bullet-list"><div>• Transparência: Compartilhar claramente os riscos identificados e as ações planejadas com todos os colaboradores. Estimular um ambiente onde os trabalhadores se sintam valorizados e apoiados é crucial. Políticas de bem-estar e espaços de diálogo que funcionam podem fazer a diferença.</div><div>• Feedback (Retorno) contínuo: Criar canais para que os colaboradores possam fornecer feedback sobre as ações implementadas e sugerir melhorias.</div><div>• Campanhas de conscientização: Realizar treinamentos e campanhas para aumentar a conscientização sobre os riscos psicossociais e a importância de um ambiente de trabalho saudável. Oferecer treinamentos para gestores e colaboradores sobre gestão de estresse, inteligência emocional e resolução de conflitos pode ser algo muito interessante e que trará ganhos muito além do ambiente organizacional.</div></div><div class="sub-title">METODOLOGIA DE CONTROLE DOS RISCOS:</div>Além de promover mudanças organizacionais necessárias, é essencial implementar programas de apoio psicológico e investir em treinamento e capacitação para que os trabalhadores desenvolvem habilidades para lidar com o estresse e outras pressões, contribuindo para um ambiente mais inclusivo. Além disso, no contexto de ações de controle, é importante adotar práticas eficientes, como o aprimoramento do formato de armazenamento e gestão das informações levantadas.<div class="sub-title">DOCUMENTAÇÃO E RELATÓRIOS:</div><div class="doc-p doc-p-gap">A documentação para identificação das análises realizadas é fundamental para a gestão contínua. Recomenda-se:</div><div class="bullet-list"><div>• Registro detalhado, criar fichas de risco que documentem a natureza do risco, sua avaliação e as medidas corretivas planejadas;</div><div>• Relatórios periódicos, preparar relatórios que resumem os achados e as ações recomendadas, e compartilhe-os com a alta gestão e outras partes interessadas.</div></div><div class="sub-title">MONITORAMENTO E REVISÃO DOS RISCOS PSICOSSOCIAIS:</div>A gestão de riscos psicossociais é um processo contínuo, é vital que as medidas de controle sejam monitoradas e ajustadas conforme necessário, isso pode ser feito através de:
+
+<div class="sub-title">COMO MINIMIZAR OS RISCOS PSICOSSOCIAIS:</div><div class="doc-p doc-p-gap">A partir da identificação, é possível de forma subsequente já traçar ações voltadas para a mitigação dos riscos.</div><div class="doc-p doc-p-gap">Desenvolvimento e Plano de Ação</div><div class="doc-p doc-p-gap">O desenvolvimento do plano de ação deve ser específico, mensurável, alcançável, relevante e com prazo definido.</div><div class="doc-p doc-p-gap">Cada plano de ação deve incluir:</div><div class="bullet-list"><div>• Identificação e descrição dos fatores de riscos;</div><div>• Objetivo da ação, o que se pretende alcançar com a intervenção;</div><div>• Responsáveis, quem será responsável pela implementação da ação;</div><div>• Recursos necessários, orçamento, tempo e outros recursos;</div><div>• Cronograma, prazos para a execução das etapas do plano.</div></div><div class="sub-title">COMUNICAÇÃO</div><div class="doc-p doc-p-gap">A comunicação eficaz é fundamental para o sucesso das ações corretivas, recomenda-se:</div><div class="bullet-list"><div>• Transparência: Compartilhar claramente os riscos identificados e as ações planejadas com todos os colaboradores. Estimular um ambiente onde os trabalhadores se sintam valorizados e apoiados é crucial. Políticas de bem-estar e espaços de diálogo que funcionam podem fazer a diferença.</div><div>• Feedback (Retorno) contínuo: Criar canais para que os colaboradores possam fornecer feedback sobre as ações implementadas e sugerir melhorias.</div><div>• Campanhas de conscientização: Realizar treinamentos e campanhas para aumentar a conscientização sobre os riscos psicossociais e a importância de um ambiente de trabalho saudável. Oferecer treinamentos para gestores e colaboradores sobre gestão de estresse, inteligência emocional e resolução de conflitos pode ser algo muito interessante e que trará ganhos muito além do ambiente organizacional.</div></div><div class="sub-title">METODOLOGIA DE CONTROLE DOS RISCOS:</div>Além de promover mudanças organizacionais necessárias, é essencial implementar programas de apoio psicológico e investir em treinamento e capacitação para que os trabalhadores desenvolvem habilidades para lidar com o estresse e outras pressões, contribuindo para um ambiente mais inclusivo. Além disso, no contexto de ações de controle, é importante adotar práticas eficientes, como o aprimoramento do formato de armazenamento e gestão das informações levantadas.<div class="sub-title">DOCUMENTAÇÃO E RELATÓRIOS:</div><div class="doc-p doc-p-gap">A documentação para identificação das análises realizadas é fundamental para a gestão contínua. Recomenda-se:</div><div class="bullet-list"><div>• Registro detalhado, criar fichas de risco que documentem a natureza do risco, sua avaliação e as medidas corretivas planejadas;</div><div>• Relatórios periódicos, preparar relatórios que resumem os achados e as ações recomendadas, e compartilhe-os com a alta gestão e outras partes interessadas.</div></div><div class="sub-title">MONITORAMENTO E REVISÃO DOS RISCOS PSICOSSOCIAIS:</div>A gestão de riscos psicossociais é um processo contínuo, é vital que as medidas de controle sejam monitoradas e ajustadas conforme necessário, isso pode ser feito através de:
 
 Revisões periódicas, reavaliar os riscos e as estratégias de controle regularmente;
 
@@ -283,17 +282,18 @@ Ajustes conforme necessário, estar disposto a modificar políticas e práticas 
 Avaliações contínuas, realizar de forma periódica a avaliação de risco psicossocial, através de instrumentos validados e normatizados para a mensuração de fatores psicossociais;
 
 Análise de dados, implementar a análise de dados, através dos indicadores de saúde e segurança com o resultado das avaliações individuais e de grupos.
-</div>
-<div class="page"><b>10. HIERARQUIA DE MEDIDAS DE PROTEÇÃO</b>
+
+<b style="margin-top:1.32em">10. HIERARQUIA DE MEDIDAS DE PROTEÇÃO</b>
 
 Hierarquia de controle risco é a ordem que deverá ser seguida para definir o controle de um determinado risco.
 
 <div class="doc-p">A <b>{{NOME_EMPRESA}}</b> realizou estudos para identificação da viabilidade técnica de implementação das medidas de proteção de acordo com a hierarquia das medidas de proteção e definiu as medidas de proteção possíveis dentro de sua realidade, seguem abaixo definições da hierarquia das medidas de proteção:</div>
 
-<div class="doc-p doc-p-gap"><b>1) ELIMINAÇÃO: eliminar o risco</b></div>
+<div class="doc-p doc-p-gap" style="margin-top:1.32em"><b>1) ELIMINAÇÃO: eliminar o risco</b></div>
 <div class="bullet-list"><div>Eliminar um produto químico que pode ser substituído por um menos agressivo;</div><div>Substituir uma máquina ruidosa por uma que gere menos ruído;</div></div>
 <div class="doc-p doc-p-gap">Exemplo prático: Deve-se avaliar de os equipamentos, produtos químicos ou processos são realmente necessários para o processo de trabalho, pois sempre que possível devemos substituir a fonte geradora do agente nocivo.</div>
-<div class="doc-p doc-p-gap"><b>2) REDUÇÃO: reduzir o risco a níveis aceitáveis.</b></div>
+</div>
+<div class="page"><div class="doc-p doc-p-gap"><b>2) REDUÇÃO: reduzir o risco a níveis aceitáveis.</b></div>
 <div class="bullet-list"><div>Reduzir a exposição do trabalhador ao risco, através de rodízios;</div><div>Reduzir o número de máquinas em um determinado setor para diminuir o ruído;</div><div>Reduzir a quantidade de produto químico utilizado.</div></div>
 <div class="doc-p doc-p-gap">Exemplo prático: Em um processo utilizavam um produto corrosivo para limpar o verniz e tintas que ficavam impregnados nos cilindros das máquinas, porém, foi feito um teste e descobrimos que o produto misturado com água na proporção de 50% de água e 50% do produto fazia o mesmo efeito de limpeza e se tornava menos corrosivo, então foi padronizado essa diluição reduzindo o risco.</div>
 <div class="doc-p doc-p-gap"><b>3) ENGENHARIA: controlar os riscos através de projetos de engenharia.</b></div>
@@ -312,13 +312,13 @@ Hierarquia de controle risco é a ordem que deverá ser seguida para definir o c
 b) plano de ação.</div>
 Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
 
-<b>12. REVISÃO DA AVALIAÇÃO DE RISCOS (ITEM 1.5.4.4.6)</b>
+<b style="margin-top:1.32em">12. REVISÃO DA AVALIAÇÃO DE RISCOS (ITEM 1.5.4.4.6)</b>
 
 <div class="doc-p doc-p-gap">No PGR, a avaliação de riscos deve constituir um processo contínuo e ser revista a cada dois anos ou quando da ocorrência das seguintes situações:</div>
 <div class="bullet-list"><div>• Após implementação das medidas de prevenção, para avaliação de riscos residuais;</div><div>• Após inovações e modificações nas tecnologias, ambientes, processos, condições, procedimentos e Organização do trabalho que impliquem em novos riscos ou modifiquem os riscos existentes;</div><div>• Quando identificadas inadequações, insuficiências ou ineficácias das medidas de prevenção;</div><div>• Na ocorrência de acidentes ou doenças relacionadas ao trabalho;</div><div>• Quando houver mudança nos requisitos legais aplicáveis.</div></div>
 No caso de organizações que possuírem certificações em sistema de gestão de SST, o prazo poderá ser de até 3 (três) anos.
-</div>
-<div class="page"><b>13. METODOLOGIA DO INVENTÁRIO DE RISCOS OCUPACIONAIS</b>
+
+<b style="margin-top:1.32em">13. METODOLOGIA DO INVENTÁRIO DE RISCOS OCUPACIONAIS</b>
 
 <div class="doc-p doc-p-gap">Os dados da identificação dos perigos e das avaliações dos riscos ocupacionais devem ser consolidados em um inventário de riscos ocupacionais. O Inventário de Riscos Ocupacionais deve contemplar, no mínimo, as seguintes informações:</div>
 <div class="list-flush">a) Caracterização dos processos e ambientes de trabalho;
@@ -344,8 +344,8 @@ e) Quando houver mudança nos requisitos legais aplicáveis.</div>
 A implementação das medidas de prevenção e respectivos ajustes devem ser registrados.
 
 As medidas de prevenção devem ser corrigidas quando os dados obtidos no acompanhamento indicarem ineficácia em seu desempenho.
-</div>
-<div class="page"><b>15. INFORMAÇÕES SOBRE A PRESTAÇÃO DE SERVIÇOS EM ESTABELECIMENTOS EXTERNOS OU À SERVIÇOS DE CONTRATANTES</b>
+
+<b style="margin-top:1.32em">15. INFORMAÇÕES SOBRE A PRESTAÇÃO DE SERVIÇOS EM ESTABELECIMENTOS EXTERNOS OU À SERVIÇOS DE CONTRATANTES</b>
 
 Para fins de prevenção de acidentes e doenças ocupacionais e em atendimento ao PGR (Programa de Gerenciamento de Riscos) e Norma Regulamentadora Nº 1, devem ser observadas as condutas abaixo quando houver prestação de serviços em estabelecimentos externos ou à serviço de empresas contratantes:
 
@@ -355,7 +355,7 @@ As organizações contratadas devem fornecer ao contratante o inventário de ris
 
 O PGR da empresa contratante poderá incluir as medidas de prevenção para as empresas contratadas para prestação de serviços que atuem em suas dependências, visando a proteção de todos os trabalhadores expostos aos riscos ocupacionais.
 
-<b>16. PCA – PROGRAMA DE CONSERVAÇÃO AUDITIVA</b>
+<b style="margin-top:1.32em">16. PCA – PROGRAMA DE CONSERVAÇÃO AUDITIVA</b>
 
 A elaboração do Programa de Conservação Auditiva será necessária quando houver funcionários na
 
@@ -375,7 +375,7 @@ Os requisitos propostos para elaboração, execução e administração do PCA, 
 
 requisitos propostos pela OSHA (Occupational Safety and health Administration).
 
-<b>17. PPR – PROGRAMA DE PROTEÇÃO RESPIRATÓRIA</b>
+<b style="margin-top:1.32em">17. PPR – PROGRAMA DE PROTEÇÃO RESPIRATÓRIA</b>
 
 A elaboração do Programa de Proteção Respiratória será necessária quando houver funcionários na empresa expostos a Aerodispersóides acima do nível de ação conforme Instrução Normativa nº 1 do Ministério do Trabalho e Emprego, publicada em 11/04/1994.
 
@@ -389,10 +389,11 @@ Os empregados deverão receber os Equipamentos de Proteção Respiratória gratu
 
 no seu uso correto, bem como manutenção e conservação.
 
-<b>18. ERGONÔMIA</b>
+<b style="margin-top:1.32em">18. ERGONÔMIA</b>
 
 <div class="doc-p">A <b>{{RAZAO_SOCIAL}}</b> deve considerar as condições de trabalho nos termos da NR-17.</div>
 </div>
+
 {{BLOCK:cargos}}
 <div class="page"><b>20. PLANO DE AÇÃO</b>
 
