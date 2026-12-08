@@ -636,7 +636,7 @@ Este Programa de Gerenciamento de Riscos – PGR foi elaborado e aprovado por:
 </div>
 <div class="assinatura-caixa">
 <div class="assinatura-linha"></div>
-<div class="assinatura-nome">Responsável pela empresa ou Preposto</div>
+<div class="assinatura-nome">{{RESPONSAVEL_EMPRESA}}</div>
 <div class="assinatura-detalhe">{{RAZAO_SOCIAL}}</div>
 <div class="assinatura-funcao">Responsável por estabelecer, implementar e assegurar o cumprimento do PGR</div>
 </div>

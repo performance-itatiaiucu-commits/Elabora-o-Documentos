@@ -444,7 +444,7 @@ tolerância.
 <div class="page">
 12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR
 
-a)  Nome do coordenador pela implantação do PGR: Nome do Responsável pela empresa.
+a)  Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.
 
 b)  Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do
 
@@ -5546,7 +5546,7 @@ Para tanto, segue abaixo a relação atual dos telefones de emergência das unid
 
 CONTATO DA EMPRESA PARA EMERGÊNCIA:
 EMPREGADO/FUNÇÃO
-Nome do Responsável ou Preposto
+Nome do Responsável ou Preposto: {{RESPONSAVEL_EMPRESA}}
 
 TELEFONES DE EMERGÊNCIA
 (XX) XXXX-XXXX
@@ -6114,7 +6114,7 @@ Elaboração:
 
 Aprovado:
 
-Responsável pela empresa ou Preposto
+{{RESPONSAVEL_EMPRESA}}
 
 Responsável por estabelecer, implementar e assegurar o cumprimento do PGR
 

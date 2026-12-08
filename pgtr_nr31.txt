@@ -322,7 +322,7 @@ Regulamentadora n.º 31 (NR-31), publicada na portaria n.º 86 de 03 de março d
 
 <b>7. POLÍTICA DE SEGURANÇA, SAÚDE E MEIO AMBIENTE</b>
 
-A empresa EDILSON GERALDO OTONI DE MELO reconhece a Segurança, Saúde e Meio
+A empresa {{NOME_EMPRESA}} reconhece a Segurança, Saúde e Meio
 ambiente como parte integrante de seu desempenho de negócios, para tanto, aplica a prática sistemática da
 elevação do nível de desempenho, através do atendimento dos requisitos legais com contínuo
 aperfeiçoamento e economicidade.
@@ -842,7 +842,7 @@ tolerância.
 
 <b>17. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGRTR</b>
 
-a) Nome do responsável pela implantação do PGRTR: Edilson Geraldo Otoni De Melo.
+a) Nome do responsável pela implantação do PGRTR: {{RESPONSAVEL_EMPRESA}}.
 
 b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do
 
@@ -2424,14 +2424,16 @@ Elaboração:
 
 {{RESP_REGISTRO}}
 
+{{RESPONSAVEL_EMPRESA}}
+
 Responsável por estabelecer, implementar e assegurar o cumprimento do PGRTR
 
 <div class="doc-p"><b>{{NOME_EMPRESA}}</b></div>
 
 <b>54. TERMO DE COMPROMISSO</b>
 
-Os signatários do PGRTR foram contratados pela empresa EDILSON GERALDO OTONI DE
-MELO para desenvolvimento dos trabalhos conforme determinam a Portaria 3.214/78 do Ministério do
+Os signatários do PGRTR foram contratados pela empresa {{NOME_EMPRESA}}
+para desenvolvimento dos trabalhos conforme determinam a Portaria 3.214/78 do Ministério do
 Trabalho e suas Normas Regulamentadores.
 
 A análise ambiental aqui exposta refere-se única e exclusivamente as condições encontradas nas datas
@@ -2443,7 +2445,7 @@ necessariamente a boa vontade e solidariedade entre os envolvidos, observando ta
 cada parte (empregador e empregado), para o sucesso da implantação de medidas preventivas é importante
 que todos acreditem nelas.
 
-A empresa EDILSON GERALDO OTONI DE MELO compromete-se a corrigir as possíveis
+A empresa {{NOME_EMPRESA}} compromete-se a corrigir as possíveis
 irregularidades que possam existir, responsabilizando-se quanto à adequação das medidas necessárias e
 suficientes para a eliminação, minimização ou o controle dos riscos ambientais existentes.
 
@@ -4511,7 +4513,7 @@ ANEXO X – IDENTIFICAÇÃO DOS PROFISSIONAIS ELABORADORES DO PGRTR.
 
 ANEXO XI – PREPARAÇÃO PARA EMERGÊNCIAS
 
-Todo trabalhador da EDILSON GERALDO OTONI DE MELO será treinado na preparação para
+Todo trabalhador da {{NOME_EMPRESA}} será treinado na preparação para
 emergências, principalmente no tocante as atribuições dos transeuntes. Será observado no mínimo os
 seguintes procedimentos, conforme o Plano de Emergência.
 

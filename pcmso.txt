@@ -1235,7 +1235,7 @@ Médico Responsável pelo PCMSO:
 
 Contato: {{RESP_CONTACT}}
 
-Nome do Responsável pela empresa ou Preposto
+Nome do Responsável pela empresa ou Preposto: {{RESPONSAVEL_EMPRESA}}
 
 Responsável por estabelecer, implementar e assegurar o cumprimento do PCMSO
 
