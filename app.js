@@ -3210,6 +3210,48 @@ function dividirTabela(t, disp) {
   return saida;
 }
 
+/* Título de item/seção (ex.: "10. HIERARQUIA...", "1) ELIMINAÇÃO..."). */
+function ehTitulo(no) {
+  if (!no || no.nodeType !== Node.ELEMENT_NODE) return false;
+  if (no.classList.contains("def-title") || no.classList.contains("sub-title")) return true;
+  const b = no.tagName === "B" ? no : no.querySelector(":scope > b");
+  if (!b) return false;
+  const t = (b.textContent || "").trim();
+  return /^\d{1,2}\.\s/.test(t) || /^\d+\)\s/.test(t);
+}
+
+/* Atualiza o índice analítico (.idx-table) com a paginação real do documento
+   gerado: cada linha passa a apontar para a primeira página onde o título do
+   item aparece. Linhas sem correspondência encontrada mantêm o valor do modelo. */
+function atualizarIndice(container) {
+  const tabela = container.querySelector(".idx-table");
+  if (!tabela) return;
+  const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
+  const porNumero = new Map();
+  const paginas = Array.from(container.querySelectorAll(".page"))
+    .filter((p) => p.closest(".page") === p);
+  paginas.forEach((page, idx) => {
+    const pageno = idx + 1;
+    const texto = page.innerText || "";
+    if (idx >= 2 && /PLANILHA DE APRESENTAÇÃO DA EMPRESA ELABORADORA/.test(texto) && !porNumero.has("2")) porNumero.set("2", pageno);
+    if (idx >= 2 && /PLANILHA DE APRESENTAÇÃO DA EMPRESA/.test(texto) && !porNumero.has("1")) porNumero.set("1", pageno);
+    if (/CARGO 1\b/.test(texto) && !porNumero.has("19")) porNumero.set("19", pageno);
+    if (/Nenhum cargo registrado/.test(texto) && !porNumero.has("19")) porNumero.set("19", pageno);
+    page.querySelectorAll("b").forEach((b) => {
+      const m = norm(b.textContent).match(/^(\d{1,2})\.\s/);
+      if (m && !porNumero.has(m[1])) porNumero.set(m[1], pageno);
+    });
+  });
+  tabela.querySelectorAll("tbody tr").forEach((tr) => {
+    const celNum = tr.querySelector(".idx-n");
+    const celPag = tr.querySelector(".idx-p");
+    if (!celNum || !celPag) return;
+    const num = (celNum.textContent || "").replace(".", "").trim();
+    const pag = porNumero.get(num);
+    if (pag) celPag.textContent = String(pag);
+  });
+}
+
 /* Empacota nós em grupos que cabem em disp px. Nós maiores que a folha são
    divididos (texto → corte; tabela → linhas; outros → recursão nos filhos). */
 function agruparParaPaginas(nos, disp) {
@@ -3221,8 +3263,39 @@ function agruparParaPaginas(nos, disp) {
   while (fila.length && passos++ < 8000) {
     const no = fila[0];
     const h = alturaDoNo(no, no.parentNode);
+    // título órfão: se o título + o próximo nó não cabem no resto da folha,
+    // o título desce para a próxima página (não fica sozinho no fim).
+    if (atual.length && ehTitulo(no)) {
+      const prox = fila[1];
+      const hProx = prox ? alturaDoNo(prox, prox.parentNode) : 0;
+      if (alt + h + hProx > disp) { grupos.push(atual); atual = []; alt = 0; continue; }
+    }
     if (h <= disp - alt) {
       atual.push(no); alt += h; fila.shift(); continue;
+    }
+    // nó de texto que cabe numa folha vazia, mas não no resto desta: corta-o
+    // para aproveitar o espaço que sobra (em vez de descer o texto inteiro
+    // e deixar a folha meio vazia). O resto continua na próxima folha.
+    if (no.nodeType === Node.TEXT_NODE && atual.length) {
+      const corte = acharCorteTexto(no, disp - alt);
+      if (corte > 0 && corte < no.data.length) {
+        const resto = no.splitText(corte);
+        atual.push(no);
+        grupos.push(atual); atual = []; alt = 0;
+        fila.shift(); fila.unshift(resto);
+        continue;
+      }
+    }
+    // elemento (tabela, lista, bloco) que cabe numa folha vazia, mas não no
+    // resto desta: divide-o para aproveitar o espaço que sobra, em vez de
+    // descer o elemento inteiro e deixar a folha meio vazia.
+    if (no.nodeType === Node.ELEMENT_NODE && atual.length) {
+      const dividido = no.tagName === "TABLE" ? dividirTabela(no, disp - alt) : dividirFilhosDoElemento(no, disp - alt);
+      if (dividido && dividido.length > 1) {
+        fila.shift();
+        for (let k = dividido.length - 1; k >= 0; k--) fila.unshift(dividido[k]);
+        continue;
+      }
     }
     if (h <= disp) {
       if (atual.length) { grupos.push(atual); atual = []; alt = 0; continue; }
@@ -3315,7 +3388,13 @@ function paginarPaginasAltas(container, d, st) {
     const paisagem = /cargo-riscos-ampla|plano-acao-page|matriz-risco-page|lista-presenca-page/.test(page.className);
     const folha = (paisagem ? 210 : 297) * MM_PX;
     const { topo, base } = insetsPagina(page);
-    const disp = folha - topo - base - fixo.altHead - fixo.altFoot - 2;
+    // Folga de segurança na paginação: o PGR NR-01 tem os itens 3-18 num fluxo
+    // contínuo que o paginador precisa dividir, e a medição de nós de texto
+    // subestima em ~1-2 linhas as quebras "\n\n" do modelo — sem ela a folha
+    // estoura a A4 e o rodapé cai numa folha extra na impressão. Nos demais
+    // modelos, que já nascem com quebras por página, mantém-se a folga original.
+    const seguranca = d.template === "pgr_nr01" ? 48 : 2;
+    const disp = folha - topo - base - fixo.altHead - fixo.altFoot - seguranca;
     if (disp < 100) continue;
     let soma = 0;
     for (const n of page.childNodes) soma += alturaDoNo(n, page);
@@ -3408,6 +3487,7 @@ function gerarDocumento() {
     page.insertAdjacentHTML("afterbegin", buildHeader(pageno, total, d, state));
     page.insertAdjacentHTML("beforeend", buildFooter(state, d));
   });
+  atualizarIndice(container); // índice analítico com a paginação final
   $("#btnImprimir").disabled = false;
   // scroll para o documento
   if (typeof container.scrollIntoView === "function") {
