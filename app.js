@@ -479,7 +479,14 @@ function renderResponsavelTecnico() {
 }
 
 function bindForms() {
-  EMPRESA_FIELDS.forEach(f => bindInput("#" + f, v => state.empresa[f] = v));
+  EMPRESA_FIELDS.forEach(f => bindInput("#" + f, v => {
+    state.empresa[f] = v;
+    if (f === "responsavel") {
+      sincronizarResponsaveisEmpresa();
+      renderPlanoAcao();
+      if (state.doc) renderCronograma();
+    }
+  }));
   DOCINFO_FIELDS.forEach(f => bindInput("#" + f, v => state.docInfo[f] = v, v => {
     if (f === "dataElaboracao") { $("#cronoDataElab").value = v; if (state.doc) renderCronograma(); }
   }));
@@ -804,6 +811,36 @@ function classCell(cls) {
   if (!cls) return "";
   const key = cls.trim().toUpperCase();
   return "class-" + key;
+}
+const CORES_NIVEL_RISCO = {
+  trivial: { classe: "mr-aiha-trivial", fundo: "#34C6F5", texto: "#17212b" },
+  toleravel: { classe: "mr-aiha-toleravel", fundo: "#92D14F", texto: "#17212b" },
+  moderado: { classe: "mr-aiha-moderado", fundo: "#FFE280", texto: "#17212b" },
+  substancial: { classe: "mr-aiha-substancial", fundo: "#FFC000", texto: "#17212b" },
+  intoleravel: { classe: "mr-aiha-intoleravel", fundo: "#D13F3F", texto: "#fff" },
+};
+function estiloNivelRisco(valor) {
+  const chave = String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  if (!chave) return null;
+  // Níveis do modelo NR-01 e da matriz clássica NR-18 / NR-31.
+  if (/\b(INTOLERAVEL|MUITO ALTO|CRITICO|CRITICA)\b/.test(chave)) return CORES_NIVEL_RISCO.intoleravel;
+  if (/\b(SUBSTANCIAL|ALTO|GRAVE)\b/.test(chave)) return CORES_NIVEL_RISCO.substancial;
+  if (/\b(MODERADO|MEDIO)\b/.test(chave)) return CORES_NIVEL_RISCO.moderado;
+  if (/\b(TRIVIAL|MUITO BAIXO|LEVE)\b/.test(chave)) return CORES_NIVEL_RISCO.trivial;
+  if (/\b(TOLERAVEL|BAIXO)\b/.test(chave)) return CORES_NIVEL_RISCO.toleravel;
+  // Também aceita a pontuação numérica da matriz clássica: 4–8, 10–24,
+  // 26–64, 80–128 e 160 ou mais.
+  const pontuacao = String(valor ?? "").trim().match(/^\d+(?:[.,]\d+)?$/);
+  if (pontuacao) {
+    const valorNumerico = Number(pontuacao[0].replace(",", "."));
+    if (valorNumerico >= 160) return CORES_NIVEL_RISCO.intoleravel;
+    if (valorNumerico >= 80) return CORES_NIVEL_RISCO.substancial;
+    if (valorNumerico >= 26) return CORES_NIVEL_RISCO.moderado;
+    if (valorNumerico >= 10) return CORES_NIVEL_RISCO.toleravel;
+    if (valorNumerico >= 4) return CORES_NIVEL_RISCO.trivial;
+  }
+  return null;
 }
 function classOptions(valor) {
   const opts = RISK_CLASS_ORDER.concat("");
@@ -2615,12 +2652,27 @@ function bindQuadroEpi() {
 }
 
 /* ---------------- Tab 4: plano de ação ---------------- */
+function sincronizarResponsaveisEmpresa() {
+  const responsavel = String(state.empresa.responsavel || "");
+  if (Array.isArray(state.planoAcao)) {
+    state.planoAcao.forEach(linha => {
+      if (linha && typeof linha === "object") linha.responsavel = responsavel;
+    });
+  }
+  if (Array.isArray(state.acoes)) {
+    state.acoes.forEach(acao => {
+      if (acao && typeof acao === "object") acao.responsavel = responsavel;
+    });
+  }
+  return responsavel;
+}
+
 function novaLinhaPlanoAcao(dados = {}) {
   return {
     id: uid(),
     acao: dados.acao || "",
     meta: dados.meta || "",
-    responsavel: dados.responsavel || state.empresa.razaoSocial || "Empresa Cliente",
+    responsavel: String(state.empresa.responsavel || ""),
     prazo: dados.prazo || "",
   };
 }
@@ -2642,6 +2694,7 @@ function garantirPlanoAcaoEditavel() {
   if (!Array.isArray(state.planoAcao)) state.planoAcao = linhasPlanoAcaoPadrao();
 }
 function renderPlanoAcao() {
+  sincronizarResponsaveisEmpresa();
   const tb = $("#planoAcaoList");
   if (!tb) return;
   const linhas = Array.isArray(state.planoAcao) ? state.planoAcao : [];
@@ -2650,7 +2703,7 @@ function renderPlanoAcao() {
   tb.innerHTML = linhas.map(linha => `<tr>
     <td><input data-pa="${linha.id}" data-paf="acao" value="${esc(linha.acao)}"></td>
     <td><input data-pa="${linha.id}" data-paf="meta" value="${esc(linha.meta)}"></td>
-    <td><input data-pa="${linha.id}" data-paf="responsavel" value="${esc(linha.responsavel)}"></td>
+    <td><input data-pa="${linha.id}" data-paf="responsavel" value="${esc(linha.responsavel)}" readonly title="Sincronizado com o responsável preenchido no item 2"></td>
     <td><input data-pa="${linha.id}" data-paf="prazo" value="${esc(linha.prazo)}" placeholder="DD/MM/AAAA ou período"></td>
     <td><button class="row-del" data-del-plano="${linha.id}" title="Remover linha">×</button></td>
   </tr>`).join("");
@@ -2694,7 +2747,7 @@ $("#btnAdicionarAcao").addEventListener("click", () => {
 
 function makeAcao(item, nome) {
   const all = getMonths();
-  return { id: uid(), item, nome, responsavel: state.empresa.razaoSocial || "Empresa Cliente", modo: "fixo", meses: all.map(m => m.key), classificacao: "", estilo: "caixa" };
+  return { id: uid(), item, nome, responsavel: String(state.empresa.responsavel || ""), modo: "fixo", meses: all.map(m => m.key), classificacao: "", estilo: "caixa" };
 }
 
 function getMonths() {
@@ -2727,6 +2780,7 @@ function fmt(d) {
 }
 
 function renderCronograma() {
+  sincronizarResponsaveisEmpresa();
   const meses = getMonths();
   const vig = getVigencia();
   $("#vigenciaInfo").textContent = "Vigência: " + vig.inicio + " À " + vig.final + " — " + meses.length + " meses";
@@ -2743,7 +2797,7 @@ function renderCronograma() {
       <div class="acao-top">
         <div class="fg"><label>Item</label><input type="number" data-acao="${a.id}" data-af="item" value="${a.item}" style="max-width:80px"></div>
         <div class="fg"><label>Ação proposta</label><input data-acao="${a.id}" data-af="nome" value="${esc(a.nome)}"></div>
-        <div class="fg" style="max-width:200px"><label>Responsável</label><input data-acao="${a.id}" data-af="responsavel" value="${esc(a.responsavel)}"></div>
+        <div class="fg" style="max-width:200px"><label>Responsável</label><input data-acao="${a.id}" data-af="responsavel" value="${esc(a.responsavel)}" readonly title="Sincronizado com o responsável preenchido no item 2"></div>
       </div>
       <div class="acao-top">
         <div class="mode-switch">
@@ -3412,6 +3466,7 @@ function gerarDocumento() {
 
   // valores dos placeholders
   const rtec = respTecDados(); // responsável técnico selecionado (preset ou manual)
+  const responsavelEmpresa = String(state.empresa.responsavel || "").trim();
   const vals = {
     NOME_EMPRESA: state.empresa.razaoSocial || "",
     UNIDADE: state.empresa.unidade || "",
@@ -3421,6 +3476,7 @@ function gerarDocumento() {
     DATA_ASSINATURA: fmtDate(state.docInfo.dataElaboracao),
     CIDADE: state.docInfo.cidadeAssinatura || state.empresa.cidade || "",
     UF: state.empresa.uf || "",
+    RESPONSAVEL_EMPRESA: responsavelEmpresa,
     ELABORADOR: rtec.nome || "",
     RESP_NOME: rtec.nome || "",
     RESP_TITULO: rtec.titulo || "",
@@ -3621,6 +3677,13 @@ function blocoCargos(d) {
           if (coluna.campo === "classificacao") {
             const cls = classificacaoDe(r);
             h += `<td style="background:${classBg(cls)}; color:${cls ? "#fff" : "var(--txt)"}; font-weight:700; text-align:center">${esc(cls || "—")}</td>`;
+          } else if (coluna.campo === "nivelClassificacaoRisco") {
+            const estilo = estiloNivelRisco(valor);
+            if (estilo) {
+              h += `<td class="nivel-risco-cell ${estilo.classe}" style="background-color:${estilo.fundo}; color:${estilo.texto}; font-weight:700; text-align:center; -webkit-print-color-adjust:exact; print-color-adjust:exact">${esc(valor)}</td>`;
+            } else {
+              h += `<td>${esc(valor)}</td>`;
+            }
           } else {
             h += `<td>${esc(valor)}</td>`;
           }
@@ -3706,6 +3769,7 @@ function prazoPlanoAcao(a, meses) {
   return primeiro === ultimo ? primeiro : primeiro + " A " + ultimo;
 }
 function blocoPlanoAcao() {
+  sincronizarResponsaveisEmpresa();
   const linhas = Array.isArray(state.planoAcao) ? state.planoAcao : linhasPlanoAcaoPadrao();
   let h = `<div class="bloco bloco-plano-acao"><table class="doc-table plano-acao-table"><colgroup>
     <col style="width:34%"><col style="width:30%"><col style="width:20%"><col style="width:16%">
@@ -3721,6 +3785,7 @@ function blocoPlanoAcao() {
 }
 
 function blocoCronograma() {
+  sincronizarResponsaveisEmpresa();
   const meses = getMonths();
   const razao = state.empresa.razaoSocial || "Empresa Cliente";
   // mais de 24 meses (ex.: PGTR com 36): colunas de mês mais estreitas p/ o cabeçalho caber

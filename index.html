@@ -104,7 +104,7 @@
           <div class="fg"><label>Cidade</label><input id="cidade" type="text"></div>
           <div class="fg"><label>Estado / UF</label><input id="uf" type="text" maxlength="2"></div>
           <div class="fg"><label>CEP</label><input id="cep" type="text"></div>
-          <div class="fg"><label>Responsável</label><input id="responsavel" type="text"></div>
+          <div class="fg"><label>Responsável da empresa cliente</label><input id="responsavel" type="text"><small class="muted">Este nome será usado nos campos de responsável do documento gerado.</small></div>
           <div class="fg"><label>Telefone</label><input id="telefone" type="text"></div>
           <div class="fg"><label>E-mail</label><input id="email" type="text"></div>
           <div class="fg"><label>Colaboradores — Masculino</label><input id="numMasc" type="number" min="0"></div>
@@ -197,7 +197,7 @@
   <!-- ============ TAB 4: PLANO DE AÇÃO ============ -->
   <section class="panel" id="panel-plano">
     <h2>Plano de Ação</h2>
-    <p class="muted">Preencha a tabela que será apresentada no item 20 — Plano de Ação do PGR (NR-01). As linhas são independentes do cronograma mensal, apresentado no item 21 — Planejamento de Ações.</p>
+    <p class="muted">Preencha a tabela que será apresentada no item 20 — Plano de Ação do PGR (NR-01). As linhas são independentes do cronograma mensal, apresentado no item 21 — Planejamento de Ações. O campo Responsável acompanha o nome informado na etapa 2 · Empresa &amp; dados.</p>
     <div class="cargos-toolbar">
       <button id="btnAdicionarPlanoAcao" class="btn">+ Adicionar linha</button>
       <span class="muted" id="planoAcaoCount"></span>
@@ -216,6 +216,7 @@
     <h2>Cronograma de ações</h2>
     <p class="muted">Os meses e anos são identificados automaticamente a partir da data de elaboração até o final da vigência do documento. Para cada ação, você pode deixar a marcação do previsto <strong>fixa</strong> (todos os meses) ou <strong>personalizar</strong> os meses marcados.</p>
     <p class="muted">No PGR (NR-01), este cronograma mensal é apresentado no item 21 — Planejamento de Ações. A tabela do item 20 é preenchida na etapa 4 — Plano de Ação.</p>
+    <p class="muted">O campo Responsável acompanha automaticamente o nome informado na etapa 2 · Empresa &amp; dados.</p>
     <div class="lookup-row">
       <div class="lookup-field small">
         <label>Vigência (meses)</label>
@@ -335,7 +336,7 @@
 <div id="toast" class="toast" hidden></div>
 
 <script src="js/pdf.min.js"></script>
-<script src="templates.js?v=104"></script>
-<script src="app.js?v=111"></script>
+<script src="templates.js?v=105"></script>
+<script src="app.js?v=112"></script>
 </body>
 </html>
