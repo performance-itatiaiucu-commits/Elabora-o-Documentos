@@ -115,13 +115,13 @@ b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de ri
 
 <b>ESTABELECIMENTO:</b> Local privado ou público, edificado ou não, móvel ou imóvel, próprio ou de terceiros, onde a empresa ou a organização exerce suas atividades em caráter temporário ou permanente.
 
-<b>EVENTO PERIGOSO:</b> Ocorrência ou acontecimento com o potencial de causar lesões ou agravos à saúde.
+<b>FRENTE DE TRABALHO:</b> Área de trabalho móvel e temporária.
+</div>
+<div class="page"><b>EVENTO PERIGOSO:</b> Ocorrência ou acontecimento com o potencial de causar lesões ou agravos à saúde.
 
 <b>FUNDACENTRO:</b> Fundação Jorge Duprat Figueiredo, de Segurança e Medicina do Trabalho.
 
-<b>FRENTE DE TRABALHO:</b> Área de trabalho móvel e temporária.
-</div>
-<div class="page"><b>LTCAT:</b> Laudo Técnico das Condições Ambientais do Trabalho (previsto da Lei 8213/91).
+<b>LTCAT:</b> Laudo Técnico das Condições Ambientais do Trabalho (previsto da Lei 8213/91).
 
 <b>LOCAL DE TRABALHO:</b> Área onde são executados os trabalhos.
 
@@ -143,13 +143,12 @@ b) comunicar aos trabalhadores sobre os riscos consolidados no inventário de ri
 
 <b>PCMSO:</b> Programa de Controle Médico de Saúde Ocupacional (previsto da Norma Regulamentadora Nº 7, Portaria 3218/78, Lei 6514/77).
 
+</div>
+<div class="page"><b>RISCO:</b> Possibilidade real ou potencial capaz de causar lesão e ou morte, danos ou perdas patrimoniais, interrupção de processo de produção ou de afetar a comunidade ou o meio ambiente.
+
 <b>PERIGO OU FATOR DE RISCO OCUPACIONAL/ PERIGO OU FONTE DE RISCO OCUPACIONAL:</b> Fonte com o potencial de causar lesões ou agravos à saúde. Elemento que isoladamente ou em combinação com outros tem o potencial intrínseco de dar origem a lesões ou agravos à saúde.
 
-<b>PREVENÇÃO:</b> O conjunto das disposições ou medidas tomadas ou previstas em todas as fases da atividade da organização, visando evitar, eliminar, minimizar ou controlar os riscos ocupacionais.
-
-<b>RISCO:</b> Possibilidade real ou potencial capaz de causar lesão e ou morte, danos ou perdas patrimoniais, interrupção de processo de produção ou de afetar a comunidade ou o meio ambiente.
-</div>
-<div class="page"><b>RESPONSÁVEL TÉCNICO PELA CAPACITAÇÃO:</b> Profissional legalmente habilitado ou trabalhador qualificado, conforme disposto em NR específica, responsável pela elaboração das capacitações e treinamentos.
+<b>RESPONSÁVEL TÉCNICO PELA CAPACITAÇÃO:</b> Profissional legalmente habilitado ou trabalhador qualificado, conforme disposto em NR específica, responsável pela elaboração das capacitações e treinamentos.
 
 <b>RISCO OCUPACIONAL:</b> Combinação da probabilidade de ocorrer lesão ou agravo à saúde causados por um evento perigoso, exposição a agente nocivo ou exigência da atividade de trabalho e da severidade dessa lesão ou agravo à saúde.
 
@@ -173,7 +172,10 @@ Pode ser realizado junto ao “Levantamento Preliminar de Perigos” conforme it
 b) Identificação das fontes ou circunstâncias; e
 c) Indicação do grupo de trabalhadores sujeitos aos riscos.</div>
 
-<b>8. AVALIAÇÃO DE RISCOS OCUPACIONAIS</b>
+
+</div>
+
+<div class="page"><b>8. AVALIAÇÃO DE RISCOS OCUPACIONAIS</b>
 A organização deve avaliar os riscos ocupacionais relativos aos perigos identificados em seus estabelecimentos, de forma a manter informações para adoção de medidas de prevenção.
 
 <div class="doc-p doc-p-gap">A avaliação de riscos deve constituir um processo contínuo e ser revista a cada dois anos ou quando da ocorrência das seguintes situações:</div>
@@ -185,9 +187,10 @@ e) Quando houver mudança nos requisitos legais aplicáveis.</div><div class="do
 <div class="list-flush">a) Exigências previstas em Normas Regulamentadoras e nos dispositivos legais determinarem;
 b) A classificação dos riscos ocupacionais assim determinar, conforme subitem que diz: Após a avaliação, os riscos ocupacionais devem ser classificados, observado para fins de identificar a necessidade de adoção de medidas de prevenção e elaboração do plano de ação.</div><div class="doc-p doc-p-gap">Para cada risco deve ser indicado o nível de risco ocupacional, determinado pela combinação da severidade das possíveis lesões ou agravos à saúde com a probabilidade ou chance de sua ocorrência.</div>
 <div class="list-flush">c) Houver evidências de associação, por meio do controle médico da saúde, entre as lesões e os agravos à saúde dos trabalhadores com os riscos e as situações de trabalho identificados.</div>
-</div>
 
-<div class="page"><div class="def-title def-title-gap"><b>9. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b></div><div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
+<b>PREVENÇÃO:</b> O conjunto das disposições ou medidas tomadas ou previstas em todas as fases da atividade da organização, visando evitar, eliminar, minimizar ou controlar os riscos ocupacionais.
+
+<div class="def-title def-title-gap"><b>9. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b></div><div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
 O gerenciamento de riscos ocupacionais abrange os riscos que decorrem dos agentes físicos, químicos, biológicos, riscos de acidentes e riscos relacionados aos fatores ergonômicos, incluindo os fatores de risco psicossociais relacionados ao trabalho.
 
 A organização considera as condições de trabalho, nos termos da NR-17, incluindo os fatores de risco psicossociais relacionados ao trabalho.
@@ -207,10 +210,10 @@ Importante: Os fatores psicossociais “relacionados ao trabalho”, conforme co
 Será implementado o “Plano de Prevenção e Enfrentamento ao Assédio Moral e Sexual” para que haja de modo imediato o atendimento preventivo e Plano de Ação para buscar como meta que o assédio não aconteça.
 
 <div class="doc-p">A <b>{{NOME_EMPRESA}}</b> será responsável pela organização deste atendimento, devendo contratar, autorizar, implantar e cumprir as diretrizes do mesmo no qual será disponibilizado pelo <b>GRUPO PERFORMANCE OCUPACIONAL</b>.</div>
-</div>
-<div class="page"><div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>A interação de elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho e promove o desenvolvimento de competências e habilidades profissionais, bem como altos níveis de satisfação e produtividade no trabalho. Mas quando interagem negativamente, os fatores psicossociais podem prejudicar o bem estar tanto do trabalhador, como de toda a organização, elevando muitas vezes o número de acidentes, afastamento e faltas ao trabalho.
+<div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>A interação de elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho e promove o desenvolvimento de competências e habilidades profissionais, bem como altos níveis de satisfação e produtividade no trabalho. Mas quando interagem negativamente, os fatores psicossociais podem prejudicar o bem estar tanto do trabalhador, como de toda a organização, elevando muitas vezes o número de acidentes, afastamento e faltas ao trabalho.
 
-Em síntese, os fatores psicossociais podem ser tantos fatores de proteção como fatores de risco para a saúde e segurança no trabalho.
+</div>
+<div class="page">Em síntese, os fatores psicossociais podem ser tantos fatores de proteção como fatores de risco para a saúde e segurança no trabalho.
 
 Existe a possibilidade de haver a disposição / propensão a reagir em um certo padrão, por exemplo ao resolver um problema ou se adaptar a um ambiente.
 
