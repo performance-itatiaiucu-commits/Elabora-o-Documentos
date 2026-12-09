@@ -3531,7 +3531,7 @@ function gerarDocumento() {
   html = html.replace(/\{\{[^}]+\}\}/g, "");
 
   const container = document.createElement("div");
-  container.className = "doc-print show";
+  container.className = "doc-print show" + (d.template === "pgr_nr18" ? " doc-pgr18" : "");
   container.innerHTML = html;
   const oldDoc = document.querySelector(".doc-print.show");
   if (oldDoc && oldDoc !== container) oldDoc.remove();

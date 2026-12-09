@@ -1,0 +1,88 @@
+"""Regressions simples para os artefatos estáticos do projeto."""
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ProjectIntegrityTests(unittest.TestCase):
+    def test_templates_are_current(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "build_templates.py"), "--check"],
+            cwd=ROOT.parent,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        self.assertIn("sincronizado", result.stdout)
+
+    def test_pgr18_has_explicit_title_and_list_levels(self):
+        template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
+        self.assertIn('class="pgr18-section-title"', template)
+        self.assertIn("pgr18-list-parent", template)
+        self.assertIn("pgr18-list-child", template)
+        self.assertIn('class="pgr18-section-title pgr18-item4-title"', template)
+        self.assertIn('<b class="pgr18-section-title pgr18-item5-title">5. DESCRIÇÃO DE ATIVIDADES</b>A descrição das atividades', template)
+        self.assertIn('class="pgr18-section-title pgr18-item6-title"', template)
+        self.assertIn('<b class="pgr18-section-title pgr18-item7-title">7. INTRODUÇÃO</b><div class="doc-p">Com base na Norma Regulamentadora', template)
+        self.assertIn('<b class="pgr18-section-title">9. OBJETIVO</b>\nTem o objetivo de estabelecer diretrizes', template)
+        self.assertIn('</div>\n</div>\n<div class="page">\n<div class="def-title def-title-gap"', template)
+        self.assertRegex(
+            template,
+            r'(?s)EQUIPARAM-SE.*?5\. Doença do trabalho.*?</div>\n\n<b>Adicional de Insalubridade:</b>',
+        )
+        self.assertRegex(
+            template,
+            r'(?s)<b>Adicional de Insalubridade:</b>.*?</div>\n<div class="page">\n<b>Adicional de Periculosidade:</b>',
+        )
+        self.assertRegex(
+            template,
+            r'(?s)<b>Empregado:</b>.*?<b>Empregador:</b>.*?como empregados\.\n</div>\n<div class="page">\n<b>Estabelecimento:</b>',
+        )
+        self.assertRegex(
+            template,
+            r'(?s)Pneumoconiose:</b>.*?\n\n<b>PPP:</b>.*?</div>\n<div class="page">\n<b>PGR:</b>.*?<b>PCMSO:</b>',
+        )
+        self.assertIn('<div class="pgr18-list-group">', template)
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".pgr18-item3-title + .doc-p", styles)
+        self.assertRegex(styles, r"pgr18-item3-title \+ \.doc-p\s*\{\s*margin-top:\s*1\.32em")
+        self.assertRegex(styles, r"pgr18-item4-title\s*\{\s*margin:\s*1\.32em 0")
+        self.assertRegex(styles, r"pgr18-item5-title\s*\{\s*margin:\s*1\.32em 0")
+        self.assertRegex(styles, r"pgr18-item6-title\s*\{\s*margin:\s*1\.32em 0")
+        self.assertRegex(styles, r"pgr18-item7-title\s*\{\s*margin:\s*1\.32em 0")
+        self.assertRegex(
+            template,
+            r'obras\.<b class="pgr18-section-title pgr18-item6-title">6\. CONSIDERAÇÕES PRELIMINARES</b>Este PGR, sendo',
+        )
+        self.assertRegex(
+            template,
+            r'<b class="pgr18-section-title pgr18-item3-title">3\. OBJETIVO</b>\n\n<div class="doc-p">O Programa de Gerenciamento de Riscos',
+        )
+        self.assertIn('</b>, através de ações', template)
+        self.assertIn(
+            'do trabalho.<br>Atender às exigências contidas na NR-1, bem como os procedimentos da Contratante.</div>',
+            template,
+        )
+
+    def test_index_local_references_exist(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        references = re.findall(r'''(?:src|href)=["']([^"']+)["']''', html)
+        missing = []
+        for reference in references:
+            parsed = urlsplit(reference)
+            if parsed.scheme or parsed.netloc or not parsed.path:
+                continue
+            target = ROOT / parsed.path
+            if not target.is_file():
+                missing.append(reference)
+        self.assertEqual(missing, [], f"Referências locais inexistentes: {missing}")
+
+
+if __name__ == "__main__":
+    unittest.main()
