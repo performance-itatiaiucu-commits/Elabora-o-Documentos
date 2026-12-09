@@ -452,6 +452,51 @@ button.epi-cell.epi-E, .epi-chip.epi-E { background: #FEF3C7; border-color: #FCD
   font-size: 10.3pt; line-height: 1.32;
 }
 .doc-print .page { text-align: justify; }
+/* PGR NR-18: listas com níveis visuais e recuo suspenso para quebras naturais. */
+.doc-pgr18 .page .pgr18-section-title {
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+.doc-pgr18 .page .pgr18-item3-title + .doc-p {
+  margin-top: 1.32em;
+}
+.doc-pgr18 .page .pgr18-item4-title {
+  margin: 1.32em 0;
+}
+.doc-pgr18 .page .pgr18-item5-title {
+  margin: 1.32em 0;
+}
+.doc-pgr18 .page .pgr18-item6-title {
+  margin: 1.32em 0;
+}
+.doc-pgr18 .page .pgr18-item7-title {
+  margin: 1.32em 0;
+}
+.doc-pgr18 .page .pgr18-list-group {
+  width: 100%;
+  margin-top: 1.32em;
+  white-space: normal;
+}
+.doc-pgr18 .page .pgr18-list-group > b {
+  display: block;
+  text-align: left;
+}
+.doc-pgr18 .page .pgr18-list-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 .25em;
+  white-space: normal;
+  text-align: left;
+}
+.doc-pgr18 .page .pgr18-list-parent {
+  padding-left: 5mm;
+  text-indent: -5mm;
+}
+.doc-pgr18 .page .pgr18-list-child {
+  padding-left: 11mm;
+  text-indent: -5mm;
+}
 .doc-print table, .doc-print .phead, .doc-print .pfoot, .doc-print .idx-table,
 .doc-print .cover-hist, .doc-print h2, .doc-print h3 { text-align: left; }
 .doc-print .phead-tbl .c-title, .doc-print .phead-tbl .c-pag { text-align: center; }
