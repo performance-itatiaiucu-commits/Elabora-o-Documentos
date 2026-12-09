@@ -3381,7 +3381,11 @@ function agruparParaPaginas(nos, disp) {
   }
   if (fila.length) { if (atual.length) grupos.push(atual); grupos.push(fila); }
   else if (atual.length) grupos.push(atual);
-  return grupos;
+  // Remove grupos compostos apenas por nós de texto em branco (evita páginas vazias
+  // causadas por quebras de linha residuais quando white-space: pre-wrap).
+  const isWhitespaceOnly = (nos) => nos.length > 0 && nos.every(n => n.nodeType === Node.TEXT_NODE && !n.data.trim());
+  const filtrados = grupos.filter(g => !isWhitespaceOnly(g));
+  return filtrados.length ? filtrados : grupos;
 }
 
 /* Divide um elemento genérico (ex.: .bloco com tabela gigante) pelos filhos:
