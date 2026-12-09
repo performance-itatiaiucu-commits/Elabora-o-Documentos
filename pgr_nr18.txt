@@ -69,214 +69,153 @@
 </tbody></table>
 
 </div>
-<div class="page">
-{{BLOCK:empresa}}{{BLOCK:elaboradora}}3.  OBJETIVO
+<div class="page">{{BLOCK:empresa}}
 </div>
-<div class="page">
+<div class="page">{{BLOCK:elaboradora}}
+</div>
+<div class="page"><b>3. OBJETIVO</b>
+
 O Programa de Gerenciamento de Riscos – PGR tem por objetivo preservar a saúde e integridade física dos
 trabalhadores, bem como o patrimônio da <b>{{NOME_EMPRESA}}</b>., através
 de ações que proporcionem melhorias nas condições dos ambientes, nos métodos e organização do trabalho.
 
-    Atender às exigências contidas na NR-1, bem como os procedimentos da Contratante.
+ Atender às exigências contidas na NR-1, bem como os procedimentos da Contratante.
 
-DIRETRIZES DO PGR:
+<b>DIRETRIZES DO PGR:</b>
 
-➢  Coordenar as ações e procedimentos estabelecidos pela empresa;
-➢  Neutralizar ou eliminas os possíveis riscos existentes;
-➢  Definir  procedimentos  e  padrões  de  SST,  para  consulta  e  treinamento,  com  o  objetivo  de  treinar  e
-capacitar  todos  os  empregados  quanto  às  suas  responsabilidades  na  prevenção  de  acidentes  ou  de
+➢ Coordenar as ações e procedimentos estabelecidos pela empresa;
+➢ Neutralizar ou eliminas os possíveis riscos existentes;
+➢ Definir procedimentos e padrões de SST, para consulta e treinamento, com o objetivo de treinar e
+capacitar todos os empregados quanto às suas responsabilidades na prevenção de acidentes ou de
 doenças ocupacionais.
 
-➢  Conscientizar todos os empregados dos riscos a que estão expostos e como evitá-los.
+➢ Conscientizar todos os empregados dos riscos a que estão expostos e como evitá-los.
 
-4.  POLÍTICA DE SEGURANÇA E SAÚDE OCUPACIONAL
+<b style="margin-top:1.32em">4. POLÍTICA DE SEGURANÇA E SAÚDE OCUPACIONAL</b>
 
 <div class="doc-p">A <b>{{NOME_EMPRESA}}</b>., tem como política de saúde e segurança,
 atender com qualidade e segurança, oferecendo solução ao cliente quanto ao cumprimento de prazos e normas
 estabelecidas, mantendo o ZERO ACIDENTE.</div>
 
-5.  DESCRIÇÃO DE ATIVIDADES
+<b style="margin-top:1.32em">5. DESCRIÇÃO DE ATIVIDADES</b>
 
 A descrição das atividades se resume em atividades de obra civil em geral na construção comercial salas
 e lojas de alvenaria, tendo como utilização de escadas, rampas, passarelas, movimentação e transportes de
 materiais, alvenaria, revestimento e concretagem, limpeza e organização do canteiro de obras.
 
-6.  CONSIDERAÇÕES PRELIMINARES
+<b style="margin-top:1.32em">6. CONSIDERAÇÕES PRELIMINARES</b>
 
 Este PGR, sendo um programa de gerenciamento integrado com o planejamento da obra, poderá sofrer
-alterações  à  medida  que  o  planejamento  da  obra  vier  a  ser  alterado.  Desta  mesma  forma,  à  medida  que
-ocorrerem  modificações  no planejamento  as  quais  alterem  processos  ou  métodos  construtivos,  também o
-PGR  será  alterado,  sempre  visando  melhores  condições  de  segurança,  higiene  e  ergonomia  para  os
+alterações à medida que o planejamento da obra vier a ser alterado. Desta mesma forma, à medida que
+ocorrerem modificações no planejamento as quais alterem processos ou métodos construtivos, também o
+PGR será alterado, sempre visando melhores condições de segurança, higiene e ergonomia para os
 funcionários da empresa.
 
 Todos os projetos e informações técnicas estão disponíveis, sob responsabilidade do engenheiro
 
 responsável técnico da obra.
-
-7.  INTRODUÇÃO
 </div>
-<div class="page">
+<div class="page"><b>7. INTRODUÇÃO</b>
+
 Com base na Norma Regulamentadora NR-18, Portaria SEPRT Nº 3.733, de 10 de fevereiro de 2020,
 que instituiu o PGR - Programa de Gerenciamento de Riscos, A <b>{{NOME_EMPRESA}}</b>
 entende que o cumprimento desta norma é parte conjunta das iniciativas da empresa visando a preservação da
 saúde e integridade física dos trabalhadores. Portanto, desenvolveu o PGR buscando a qualidade de vida e
 condições seguras de trabalho para todos os seus funcionários e meio ambiente.
 
-<div class="def-title def-title-gap">8.  TERMOS E DEFINIÇÕES</div>ASO: Atestado de Saúde Ocupacional.
+<div class="def-title def-title-gap" style="margin-top:1.32em"><b>8. TERMOS E DEFINIÇÕES</b></div><b>ASO:</b> Atestado de Saúde Ocupacional.
 
-Agente físico: Qualquer forma de energia que, em função de sua natureza, intensidade e exposição, é capaz
-de  causar  lesão  ou  agravo  à  saúde  do  trabalhador.  Exemplos:  ruído,  vibrações,  pressões  anormais,
-temperaturas extremas, radiações ionizantes, radiações não ionizantes.
-Observação: Critérios sobre iluminamento, conforto térmico e conforto  acústico da NR-17 não constituem
-agente físico para fins da NR-09.
+<b>Agente físico:</b> Qualquer forma de energia que, em função de sua natureza, intensidade e exposição, é capaz de causar lesão ou agravo à saúde do trabalhador. Exemplos: ruído, vibrações, pressões anormais, temperaturas extremas, radiações ionizantes, radiações não ionizantes. Observação: Critérios sobre iluminamento, conforto térmico e conforto acústico da NR-17 não constituem agente físico para fins da NR-09.
 
-Agente químico: Substância química, por si só ou em misturas, quer seja em seu estado natural, quer seja
-produzida,  utilizada  ou  gerada  no  processo  de  trabalho,  que  em  função  de  sua  natureza,  concentração  e
-exposição, é capaz de causar lesão ou agravo à saúde do trabalhador. Exemplos: fumos de cádmio, poeira
-mineral contendo sílica cristalina, vapores de tolueno, névoas de ácido sulfúrico.
+<b>Agente químico:</b> Substância química, por si só ou em misturas, quer seja em seu estado natural, quer seja produzida, utilizada ou gerada no processo de trabalho, que em função de sua natureza, concentração e exposição, é capaz de causar lesão ou agravo à saúde do trabalhador. Exemplos: fumos de cádmio, poeira mineral contendo sílica cristalina, vapores de tolueno, névoas de ácido sulfúrico.
 
-ACGIH: Conferência (Norte) Americana de Higienistas Industriais Governamentais (American Conference
-of Governmental Industrial Hygienists), uma organização voluntária de profissionais em higiene industrial de
-instituições governamentais ou educacionais dos EUA. A ACGIH desenvolve e publica anualmente limites
-recomendados de exposição ocupacional chamados Valores Limites de Exposição: Threshold Limit Values
-(TLV  's)  para  centenas  de  substâncias  químicas,  agentes  físicos,  e  inclui  Índices  de  Exposição  a  agentes
-Biológicos: Biological Exposure Indices (BEI).
+<b>ACGIH:</b> Conferência (Norte) Americana de Higienistas Industriais Governamentais (American Conference of Governmental Industrial Hygienists), uma organização voluntária de profissionais em higiene industrial de instituições governamentais ou educacionais dos EUA. A ACGIH desenvolve e publica anualmente limites recomendados de exposição ocupacional chamados Valores Limites de Exposição: Threshold Limit Values (TLV 's) para centenas de substâncias químicas, agentes físicos, e inclui Índices de Exposição a agentes
 
-Acidente de trabalho: Aquele que acontece no exercício do trabalho a serviço da empresa, provocando lesão
-corporal  ou  perturbação  funcional  podendo  causar  morte,  perda  ou  redução  permanente  ou  temporária,  da
-capacidade para o trabalho.
-Equiparam-se aos acidentes de trabalho:
-1.  O  acidente  que  acontece  quando  você  está  prestando  serviços  por  ordem  da  empresa  fora  do  local  de
-trabalho;
-2. O acidente que acontece quando você estiver em viagem a serviço da empresa;
-3. O acidente que ocorre no trajeto entre a casa e o trabalho ou do trabalho para casa;
-4. Doença profissional (as doenças provocadas pelo tipo de trabalho);
-5. Doença do trabalho (as doenças causadas pelas condições do trabalho);
+<b>Biológicos:</b> Biological Exposure Indices (BEI).
 
-Adicional  de  Insalubridade:  Adicional  que  deve  ser  pago  ao  trabalhador  que  trabalha  em  condições  de
-insalubridade.
+<b>Acidente de trabalho:</b> Aquele que acontece no exercício do trabalho a serviço da empresa, provocando lesão corporal ou perturbação funcional podendo causar morte, perda ou redução permanente ou temporária, da capacidade para o trabalho.
+
+<div class="def-sub">EQUIPARAM-SE AOS ACIDENTES DE TRABALHO:</div>
+<div class="plist-sub"><div class="plist-item">1. O acidente que acontece quando você está prestando serviços por ordem da empresa fora do local de trabalho;</div><div class="plist-item">2. O acidente que acontece quando você estiver em viagem a serviço da empresa;</div><div class="plist-item">3. O acidente que ocorre no trajeto entre a casa e o trabalho ou do trabalho para casa;</div><div class="plist-item">4. Doença profissional (as doenças provocadas pelo tipo de trabalho);</div><div class="plist-item">5. Doença do trabalho (as doenças causadas pelas condições do trabalho);</div></div>
+
 </div>
 <div class="page">
-O  exercício  de  trabalho  em  condições  de  insalubridade  assegura  ao  trabalhador  a  percepção  de  adicional
-incidente sobre o salário mínimo da região, equivalente à: 40% para insalubridade de grau máximo; 20% para
-insalubridade de grau médio; 10% para insalubridade grau mínimo.
-Obs.: Deve-se sempre consultar o LTCAT para que hajam as definições nos termos da lei.
+<b>Adicional de Insalubridade:</b> Adicional que deve ser pago ao trabalhador que trabalha em condições de insalubridade. O exercício de trabalho em condições de insalubridade assegura ao trabalhador a percepção de adicional incidente sobre o salário mínimo da região, equivalente à: 40% para insalubridade de grau máximo; 20% para insalubridade de grau médio; 10% para insalubridade grau mínimo. Obs.: Deve-se sempre consultar o LTCAT para que hajam as definições nos termos da lei.
 
-Adicional  de  Periculosidade:  Adicional  que  deve  ser  pago  ao  trabalhador  que  trabalha  em  condições  de
-periculosidade. O exercício de trabalho em condições de periculosidade assegura ao trabalhador a percepção
-de 30% sobre o salário, sem acréscimos resultantes de gratificações, prêmios ou participação nos lucros da
-empresa.
-Obs.: Deve-se sempre consultar o Laudo de Periculosidade para que hajam as definições nos termos da lei.
-ART  (CREA):  Anotação  de  Responsabilidade  Técnica,  segundo  as  normas  vigentes  no  sistema
-CONFEA/CREA.
+<b>Adicional de Periculosidade:</b> Adicional que deve ser pago ao trabalhador que trabalha em condições de periculosidade. O exercício de trabalho em condições de periculosidade assegura ao trabalhador a percepção de 30% sobre o salário, sem acréscimos resultantes de gratificações, prêmios ou participação nos lucros da empresa. Obs.: Deve-se sempre consultar o Laudo de Periculosidade para que hajam as definições nos termos da lei.
 
-ART (Análise de Risco da Tarefa): Método para análise de risco de atividades com o foco na prevenção de
-acidentes.
+<b>ART (CREA):</b> Anotação de Responsabilidade Técnica, segundo as normas vigentes no sistema CONFEA/CREA.
 
-Agente biológico: Microrganismos, parasitas ou materiais originados de organismos que, em função de sua
-natureza e do tipo de exposição, são capazes de acarretar lesão ou agravo à saúde do trabalhador. Exemplos:
-bactéria Bacillus  anthracis,  vírus linfotrópico da  célula T humana, príon  agente de doença de Creutzfeldt-
-Jakob, fungo Coccidioides immitis.
+<b>ART (Análise de Risco da Tarefa):</b> Método para análise de risco de atividades com o foco na prevenção de acidentes.
 
-Canteiro de obra: área de trabalho fixa e temporária, onde se desenvolvem operações de apoio e execução à
-construção, demolição ou reforma de uma obra.
+<b>Agente biológico:</b> Microrganismos, parasitas ou materiais originados de organismos que, em função de sua natureza e do tipo de exposição, são capazes de acarretar lesão ou agravo à saúde do trabalhador. Exemplos: bactéria Bacillus anthracis, vírus linfotrópico da célula T humana, príon agente de doença de Creutzfeldt- Jakob, fungo Coccidioides immitis.
 
-CAT: Comunicação de Acidente do Trabalho.
+<b>Canteiro de obra:</b> área de trabalho fixa e temporária, onde se desenvolvem operações de apoio e execução à construção, demolição ou reforma de uma obra.
 
-DORT: Distúrbio Osteomuscular Relacionado ao Trabalho.
+<b>CAT:</b> Comunicação de Acidente do Trabalho.
 
-EPI: Equipamento de Proteção Individual (Qualquer dispositivo ou vestimenta usado pelo trabalhador para
-se proteger contra riscos ambientais. Exemplos: respiradores, máscaras, luvas, botas, óculos de proteção, etc.).
+<b>DORT:</b> Distúrbio Osteomuscular Relacionado ao Trabalho.
 
-EPC: Equipamento de Proteção Coletiva (É todo dispositivo, sistema, ou meio, fixo ou móvel de abrangência
-coletiva, destinado a preservar a integridade física e a saúde dos trabalhadores, usuários e terceiros).
+<b>EPI:</b> Equipamento de Proteção Individual (Qualquer dispositivo ou vestimenta usado pelo trabalhador para se proteger contra riscos ambientais. Exemplos: respiradores, máscaras, luvas, botas, óculos de proteção, etc.).
 
-Ergonomia:  Ergonomia  é  o  conjunto  de  conhecimentos  científicos  relativos  ao  homem  e  necessários  à
-concepção de instrumentos, máquinas e dispositivos que possam ser utilizados com o máximo de conforto e
-eficácia. A ergonomia tem por objetivo adaptar o trabalho ao homem, bem como melhorar as condições de
-trabalho e as relações homem-máquina. A Ergonomia pode ser construtiva, corretiva e cognitiva.
+<b>EPC:</b> Equipamento de Proteção Coletiva (É todo dispositivo, sistema, ou meio, fixo ou móvel de abrangência coletiva, destinado a preservar a integridade física e a saúde dos trabalhadores, usuários e terceiros).
 
-Empregado: a pessoa física que presta serviços de natureza não eventual a empregador, sob a dependência
-deste e mediante salário.
+<b>Ergonomia:</b> Ergonomia é o conjunto de conhecimentos científicos relativos ao homem e necessários à concepção de instrumentos, máquinas e dispositivos que possam ser utilizados com o máximo de conforto e eficácia. A ergonomia tem por objetivo adaptar o trabalho ao homem, bem como melhorar as condições de trabalho e as relações homem-máquina. A Ergonomia pode ser construtiva, corretiva e cognitiva.
 
-Empregador: a empresa individual ou coletiva que, assumindo os riscos da atividade econômica, admite,
-assalaria  e  dirige  a  prestação  pessoal  de  serviços.  Equiparam-se  ao  empregador  as  organizações,  os
+<b>Empregado:</b> a pessoa física que presta serviços de natureza não eventual a empregador, sob a dependência deste e mediante salário.
+
 </div>
 <div class="page">
-profissionais liberais, as instituições de beneficência, as associações recreativas ou outras instituições sem fins
-lucrativos, que admitam trabalhadores como empregados.
+<b>Empregador:</b> a empresa individual ou coletiva que, assumindo os riscos da atividade econômica, admite, assalaria e dirige a prestação pessoal de serviços. Equiparam-se ao empregador as organizações, os profissionais liberais, as instituições de beneficência, as associações recreativas ou outras instituições sem fins lucrativos, que admitam trabalhadores como empregados.
 
-Estabelecimento: local privado ou público, edificado ou não, móvel ou imóvel, próprio ou de terceiros, onde
-a empresa ou a organização exerce suas atividades em caráter temporário ou permanente.
+<b>Estabelecimento:</b> local privado ou público, edificado ou não, móvel ou imóvel, próprio ou de terceiros, onde a empresa ou a organização exerce suas atividades em caráter temporário ou permanente.
 
-Evento perigoso: Ocorrência ou acontecimento com o potencial de causar lesões ou agravos à saúde.
+<b>Evento perigoso:</b> Ocorrência ou acontecimento com o potencial de causar lesões ou agravos à saúde.
 
-FUNDACENTRO: Fundação Jorge Duprat Figueiredo, de Segurança e Medicina do Trabalho.
+<b>FUNDACENTRO:</b> Fundação Jorge Duprat Figueiredo, de Segurança e Medicina do Trabalho.
 
-Frente de trabalho: área de trabalho móvel e temporária.
+<b>Frente de trabalho:</b> área de trabalho móvel e temporária.
 
-LTCAT: Laudo Técnico das Condições Ambientais do Trabalho (previsto da Lei 8213/91).
+<b>LTCAT:</b> Laudo Técnico das Condições Ambientais do Trabalho (previsto da Lei 8213/91).
 
-Local de trabalho: área onde são executados os trabalhos.
+<b>Local de trabalho:</b> área onde são executados os trabalhos.
 
-NR: Norma Regulamentadora.
+<b>NR:</b> Norma Regulamentadora.
 
-OIT: Organização Internacional do Trabalho.
+<b>OIT:</b> Organização Internacional do Trabalho.
 
-Obra: todo e qualquer serviço de engenharia de construção, montagem, instalação, manutenção ou reforma.
-Ordem de serviço de segurança e saúde no trabalho: instruções por escrito quanto às precauções para evitar
-acidentes do trabalho ou doenças ocupacionais. A ordem de serviço pode estar contemplada em procedimentos
-de trabalho e outras instruções de SST.
+<b>Obra:</b> todo e qualquer serviço de engenharia de construção, montagem, instalação, manutenção ou reforma.
 
-Organização: pessoa ou grupo de pessoas com suas próprias funções com responsabilidades, autoridades e
-relações  para  alcançar  seus  objetivos.  Inclui,  mas  não  é  limitado  a  empregador,  a  tomador  de  serviços,  a
-empresa,  a  empreendedor  individual,  produtor  rural,  companhia,  corporação,  firma,  autoridade,  parceria,
-organização de caridade ou instituição, ou parte ou combinação desses, seja incorporada ou não, pública ou
-privada.
+<div class="def-title"><b>ORDEM DE SERVIÇO DE SEGURANÇA E SAÚDE NO TRABALHO:</b></div>instruções por escrito quanto às precauções para evitar acidentes do trabalho ou doenças ocupacionais. A ordem de serviço pode estar contemplada em procedimentos de trabalho e outras instruções de SST.
 
-Pneumoconiose:  Doença  do  pulmão,  causada  pela  contaminação  por  algum  tipo  de  mineral  ou  poeira.  A
-pneumoconiose recebe diversas designações de acordo com o tipo de poeira causadora da doença. A asbestose,
-a silicose são os exemplos de pneumoconiose.
+<b>Organização:</b> pessoa ou grupo de pessoas com suas próprias funções com responsabilidades, autoridades e relações para alcançar seus objetivos. Inclui, mas não é limitado a empregador, a tomador de serviços, a empresa, a empreendedor individual, produtor rural, companhia, corporação, firma, autoridade, parceria, organização de caridade ou instituição, ou parte ou combinação desses, seja incorporada ou não, pública ou privada.
 
-PPP: O Perfil Profissiográfico Previdenciário é um documento individual do funcionário que relata todo o
-seu histórico laboral na empresa, destinado a fornecer ao INSS informações relativas à efetiva exposição, por
-parte do funcionário, à agentes nocivos a saúde. Ele utiliza informações provenientes do LTCAT e do PCMSO,
-além de informações administrativas do RH da empresa. Foi criado para fornecer dados para a aposentadoria
-especial, mas será solicitado em todas as homologações de funcionários a partir de 1. de Julho.
+<b>Pneumoconiose:</b> Doença do pulmão, causada pela contaminação por algum tipo de mineral ou poeira. A pneumoconiose recebe diversas designações de acordo com o tipo de poeira causadora da doença. A asbestose, a silicose são os exemplos de pneumoconiose.
 
-PGR: Programa de Gerenciamento de Riscos (previsto da Norma Regulamentadora Nº 1, Portaria 3218/78,
-Lei 6514/77).
+<b>PPP:</b> O Perfil Profissiográfico Previdenciário é um documento individual do funcionário que relata todo o seu histórico laboral na empresa, destinado a fornecer ao INSS informações relativas à efetiva exposição, por parte do funcionário, à agentes nocivos a saúde. Ele utiliza informações provenientes do LTCAT e do PCMSO, além de informações administrativas do RH da empresa. Foi criado para fornecer dados para a aposentadoria especial, mas será solicitado em todas as homologações de funcionários a partir de 1. de Julho.
+
+<b>PGR:</b> Programa de Gerenciamento de Riscos (previsto da Norma Regulamentadora Nº 1, Portaria 3218/78, Lei 6514/77).
 </div>
 <div class="page">
-PCMSO: Programa de Controle Médico de Saúde Ocupacional (previsto da Norma Regulamentadora Nº 7,
-Portaria 3218/78, Lei 6514/77).
+<b>PCMSO:</b> Programa de Controle Médico de Saúde Ocupacional (previsto da Norma Regulamentadora Nº 7, Portaria 3218/78, Lei 6514/77).
 
-Perigo  ou fator de risco ocupacional/ Perigo  ou fonte de risco ocupacional: Fonte com  o potencial  de
-causar lesões ou agravos à saúde. Elemento que isoladamente ou em combinação com outros tem o potencial
-intrínseco de dar origem a lesões ou agravos à saúde.
+<b>Perigo ou fator de risco ocupacional/ Perigo ou fonte de risco ocupacional:</b> Fonte com o potencial de causar lesões ou agravos à saúde. Elemento que isoladamente ou em combinação com outros tem o potencial intrínseco de dar origem a lesões ou agravos à saúde.
 
-Prevenção: o conjunto das disposições ou medidas tomadas ou previstas em todas as fases da atividade da
-organização, visando evitar, eliminar, minimizar ou controlar os riscos ocupacionais.
+<b>Prevenção:</b> o conjunto das disposições ou medidas tomadas ou previstas em todas as fases da atividade da organização, visando evitar, eliminar, minimizar ou controlar os riscos ocupacionais.
 
-Risco:  Possibilidade  real  ou  potencial  capaz  de  causar  lesão  e  ou  morte,  danos  ou  perdas  patrimoniais,
-interrupção de processo de produção ou de afetar a comunidade ou o meio ambiente.
+<b>Risco:</b> Possibilidade real ou potencial capaz de causar lesão e ou morte, danos ou perdas patrimoniais, interrupção de processo de produção ou de afetar a comunidade ou o meio ambiente.
 
-Responsável  técnico  pela  capacitação:  profissional  legalmente  habilitado  ou  trabalhador  qualificado,
-conforme disposto em NR específica, responsável pela elaboração das capacitações e treinamentos.
+<b>Responsável técnico pela capacitação:</b> profissional legalmente habilitado ou trabalhador qualificado, conforme disposto em NR específica, responsável pela elaboração das capacitações e treinamentos.
 
-Risco ocupacional: Combinação da probabilidade de ocorrer lesão ou agravo à saúde causados por um evento
-perigoso, exposição  a  agente nocivo  ou exigência da atividade de trabalho  e da severidade dessa  lesão ou
-agravo à saúde.
+<b>Risco ocupacional:</b> Combinação da probabilidade de ocorrer lesão ou agravo à saúde causados por um evento perigoso, exposição a agente nocivo ou exigência da atividade de trabalho e da severidade dessa lesão ou agravo à saúde.
 
-Setor de serviço: a menor unidade administrativa ou operacional compreendida no mesmo estabelecimento.
+<b>Setor de serviço:</b> a menor unidade administrativa ou operacional compreendida no mesmo estabelecimento.
 
-Segurança do Trabalho: Conjuntos de medidas que são adotadas visando minimizar os acidentes de trabalho,
-doenças ocupacionais, bem como proteger a integridade e a capacidade de trabalho do trabalhador.
+<b>Segurança do Trabalho:</b> Conjuntos de medidas que são adotadas visando minimizar os acidentes de trabalho, doenças ocupacionais, bem como proteger a integridade e a capacidade de trabalho do trabalhador.
 
-Trabalhador: pessoa física inserida em uma relação de trabalho, inclusive de natureza administrativa, como
-os empregados e outros sem vínculo de emprego.
+<b>Trabalhador:</b> pessoa física inserida em uma relação de trabalho, inclusive de natureza administrativa, como os empregados e outros sem vínculo de emprego.
 
-9.  OBJETIVO
+<b style="margin-top:1.32em">9. OBJETIVO</b>
 
 Tem o objetivo de estabelecer diretrizes de ordem administrativa, de planejamento e de organização,
 que visam à implementação de medidas de controle e sistemas preventivos de segurança nos processos, nas
@@ -287,11 +226,10 @@ através da antecipação, reconhecimento, avaliação e controle da ocorrência
 a existir no ambiente de trabalho tendo em consideração a proteção do meio ambiente e dos recursos naturais.
 
 Esta norma se aplica às atividades da indústria da construção constantes da seção “F” do Código Nacional de
-Atividades  Econômicas  -  CNAE  e  às  atividades  e  serviços  de  demolição,  reparo,  pintura,  limpeza  e
+Atividades Econômicas - CNAE e às atividades e serviços de demolição, reparo, pintura, limpeza e
 manutenção de edifícios em geral e de manutenção de obras de urbanização.
 </div>
-<div class="page">
-10. ATRIBUIÇÕES E RESPONSABILIDADE
+<div class="page"><b>10. ATRIBUIÇÕES E RESPONSABILIDADE</b>
 
 A organização da obra deve:
 
@@ -302,78 +240,78 @@ b) fazer a Comunicação Prévia de Obras em sistema informatizado da Subsecreta
 - SIT, antes do início das atividades, de acordo com a legislação vigente.
 
 Engenheiro de Obra:
-•  Cumprir e fazer cumprir as normas regulamentadora da Portaria SEPRT Nº 3.733, de 10 de fevereiro
+• Cumprir e fazer cumprir as normas regulamentadora da Portaria SEPRT Nº 3.733, de 10 de fevereiro
 
 de 2020, bem como, os procedimentos internos da Empresa.
 
-•  Exigir de seus subordinados o uso obrigatório dos equipamentos de proteção individual.
+• Exigir de seus subordinados o uso obrigatório dos equipamentos de proteção individual.
 •
 
 Instruir sua equipe de trabalho sobre as normas e regulamentos de segurança para cada serviço a ser
 executado.
 
-•  Cumprir e fazer cumprir, rigorosamente, procedimentos de segurança estabelecidos pela Empresa.
-•  Providenciar correção das situações de riscos verificadas na sua área de atuação.
-•  Comunicar a ocorrência de acidentes ou incidentes, ocorridos no canteiro de obra.
-•  Planejar  a  execução  das  tarefas,  de  modo  a  prevenir  falhas  que  possam  causar  perdas  humanas,
+• Cumprir e fazer cumprir, rigorosamente, procedimentos de segurança estabelecidos pela Empresa.
+• Providenciar correção das situações de riscos verificadas na sua área de atuação.
+• Comunicar a ocorrência de acidentes ou incidentes, ocorridos no canteiro de obra.
+• Planejar a execução das tarefas, de modo a prevenir falhas que possam causar perdas humanas,
 
 materiais / e ou financeiras.
 
-•  Divulgar este documento a todos os funcionários envolvidos direta ou indiretamente com as diversas
+• Divulgar este documento a todos os funcionários envolvidos direta ou indiretamente com as diversas
 atividades do canteiro de obra, bem como zelar e obrigar o cumprimento das normas estabelecidas.
-•  Providenciar tudo o que for necessário para o cumprimento das normas estabelecidas neste manual.
-•  Solicitar treinamento ao Departamento de Segurança da Empresa para todos os funcionários.
+• Providenciar tudo o que for necessário para o cumprimento das normas estabelecidas neste manual.
+• Solicitar treinamento ao Departamento de Segurança da Empresa para todos os funcionários.
 
 Mestres e Encarregados:
-•  Exigir de seus subordinados o uso obrigatório dos equipamentos de proteção individual.
+• Exigir de seus subordinados o uso obrigatório dos equipamentos de proteção individual.
 •
 
 Instruir sua equipe de trabalho sobre as Normas e procedimentos de Segurança para cada serviço a ser
 executado.
 
-•  Cumprir e fazer cumprir, rigorosamente, procedimentos de segurança estabelecidos pela Empresa.
+• Cumprir e fazer cumprir, rigorosamente, procedimentos de segurança estabelecidos pela Empresa.
 •
 
-Inspecionar  as  instalações,  equipamentos  e  ferramentas  de  serviço,  providenciando  correção  das
+Inspecionar as instalações, equipamentos e ferramentas de serviço, providenciando correção das
 situações irregulares.
 
-•  Comunicar a ocorrência de acidentes e incidentes, sucedidos na sua área, ao Serviço de Segurança do
+• Comunicar a ocorrência de acidentes e incidentes, sucedidos na sua área, ao Serviço de Segurança do
 
 Trabalho. Investigar suas causas e propor medidas corretivas e preventivas.
-•  Garantir o perfeito funcionamento dos dispositivos de proteção coletivos.
+• Garantir o perfeito funcionamento dos dispositivos de proteção coletivos.
 </div>
 <div class="page">
-•  Usar obrigatoriamente os equipamentos de proteção individual, de maneira correta, e zelar pela sua
+• Usar obrigatoriamente os equipamentos de proteção individual, de maneira correta, e zelar pela sua
 
 conservação.
 
-•  Executar  as  diversas  tarefas,  de  maneira  correta  e  segura,  de  acordo  com  as  recomendações  da
+• Executar as diversas tarefas, de maneira correta e segura, de acordo com as recomendações da
 
 Empresa.
 
-•  Zelar pela guarda e conservação adequada dos equipamentos e ferramentas de trabalho.
-•  Eliminar situações de risco ou, na impossibilidade, comunicar ao seu chefe imediato.
-•  Alertar seus colegas de trabalho quanto ao uso dos equipamentos de segurança e à prática de segurança
+• Zelar pela guarda e conservação adequada dos equipamentos e ferramentas de trabalho.
+• Eliminar situações de risco ou, na impossibilidade, comunicar ao seu chefe imediato.
+• Alertar seus colegas de trabalho quanto ao uso dos equipamentos de segurança e à prática de segurança
 
 do trabalho.
 
-•  Cumprir as orientações dadas durante os treinamentos.
+• Cumprir as orientações dadas durante os treinamentos.
 
 Departamento de Segurança do Trabalho da Empresa:
 
-•  Acompanhar e controlar os programas de prevenção de acidentes do trabalho, bem como, avaliar os
+• Acompanhar e controlar os programas de prevenção de acidentes do trabalho, bem como, avaliar os
 
 resultados.
 
-•  Promover a realização de atividades de conscientização, educação e orientação dos recursos humanos
+• Promover a realização de atividades de conscientização, educação e orientação dos recursos humanos
 
 da empresa, com relação à prevenção de acidentes.
 
-•  Manter cadastro de acidentes do trabalho.
-•  Analisar os acidentes, investigando suas causas e propondo medidas corretivas.
-•  Especificar equipamentos de proteção individual.
-•  Analisar os riscos de acidentes e propor medidas preventivas e / ou corretivas.
-•  Treinar os trabalhadores quanto aos riscos existentes no canteiro de obra, através da ordem de serviço.
+• Manter cadastro de acidentes do trabalho.
+• Analisar os acidentes, investigando suas causas e propondo medidas corretivas.
+• Especificar equipamentos de proteção individual.
+• Analisar os riscos de acidentes e propor medidas preventivas e / ou corretivas.
+• Treinar os trabalhadores quanto aos riscos existentes no canteiro de obra, através da ordem de serviço.
 
 As tarefas a serem executadas mediante a adoção de soluções alternativas devem estar expressamente previstas
 em procedimentos de segurança do trabalho, nos quais devem constar:
@@ -390,14 +328,13 @@ EPI, conforme as etapas das tarefas a serem realizadas;
 e) a descrição das medidas de prevenção a serem observadas durante a execução dos serviços, dentre outras
 medidas a serem previstas e prescritas por profissional legalmente habilitado em segurança do trabalho.
 </div>
-<div class="page">
-11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)
+<div class="page"><b>11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
 
 O PGR deve ser elaborado por profissional legalmente habilitado em segurança do trabalho e implementado
 sob responsabilidade da organização.
 
 Em canteiros de obras com até 7 m (sete metros) de altura e com, no máximo, 10 (dez) trabalhadores, o PGR
-pode  ser  elaborado  por  profissional  qualificado  em  segurança  do  trabalho  e  implementado  sob
+pode ser elaborado por profissional qualificado em segurança do trabalho e implementado sob
 responsabilidade da organização.
 
 O PGR, além de contemplar as exigências previstas na NR-01, deve conter os seguintes documentos:
@@ -409,44 +346,43 @@ item 18.5 desta NR, elaborado por profissional legalmente habilitado;
 
  c) projetos dos sistemas de proteção coletiva elaborados por profissional legalmente habilitado
 
-d)  projetos  dos  Sistemas  de  Proteção  Individual  Contra  Quedas  (SPIQ),  quando  aplicável,  elaborados  por
+d) projetos dos Sistemas de Proteção Individual Contra Quedas (SPIQ), quando aplicável, elaborados por
 profissional legalmente habilitado;
 
-e)  relação  dos  Equipamentos  de  Proteção  Individual  (EPI)  e  suas  respectivas  especificações  técnicas,  de
+e) relação dos Equipamentos de Proteção Individual (EPI) e suas respectivas especificações técnicas, de
 acordo com os riscos ocupacionais existentes.
 
 O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.
 </div>
 <div class="page">
-➢  Eliminação dos acidentes do trabalho e doenças ocupacionais bem como a melhoria das condições do
+➢ Eliminação dos acidentes do trabalho e doenças ocupacionais bem como a melhoria das condições do
 
 ambiente de trabalho;
 
-➢  Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;
-➢  Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.
+➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;
+➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.
 
 PRIORIDADES
 
 As ações e medidas de controles a serem implementadas terão as seguintes prioridades:
 
-➢  Quando a situação na fase de antecipação ou reconhecimento estiver gerando risco grave e iminente
+➢ Quando a situação na fase de antecipação ou reconhecimento estiver gerando risco grave e iminente
 
 para a segurança e saúde dos trabalhadores.
 
-➢  Quando  a  situação  na  fase  de  avaliação  apresentar  índices  superiores  aos  limites  de  tolerância
+➢ Quando a situação na fase de avaliação apresentar índices superiores aos limites de tolerância
 
 estabelecidos pela NR-15 da Portaria 3214/78, ou da ACGIH na ausência destes;
 
-➢  Quando  a  situação  na  fase  de  avaliação  apresentar  índices  entre  o  nível  de  ação  e  os  limites  de
+➢ Quando a situação na fase de avaliação apresentar índices entre o nível de ação e os limites de
 
 tolerância.
 </div>
-<div class="page">
-12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR
+<div class="page"><b>12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
 
-a)  Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.
+a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.
 
-b)  Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do
+b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do
 
 PGR (termo de compromisso);
 
@@ -463,7 +399,7 @@ g) Elaboração de cronograma de implantação;
 
 h) Reuniões periódicas com as equipes para avaliação do PGR;
 
-i)  Divulgação periódica do PGR, junto aos funcionários.
+i) Divulgação periódica do PGR, junto aos funcionários.
 
 O PGR deve conter, no mínimo, os seguintes documentos:
 
@@ -473,165 +409,82 @@ b) plano de ação.
 
 Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado
 o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR
-devem  estar  sempre  disponíveis  aos  trabalhadores  interessados  ou  seus  representantes  e  à  Inspeção  do
+devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do
 Trabalho.
 </div>
-<div class="page">
-13. RISCOS AMBIENTAIS
+<div class="page"><b>13. RISCOS AMBIENTAIS</b>
 
-Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles existentes nos ambientes de
-trabalho,  originados  por  agentes  físicos,  químicos  ou  biológicos,  capazes  de  causar  danos  à  saúde  do
-trabalhador,  em  função  da  natureza,  concentração  ou  intensidade  do  agente  e  do  tempo  de  exposição  do
-trabalhador.
+Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles existentes nos ambientes de trabalho, originados por agentes físicos, químicos ou biológicos, capazes de causar danos à saúde do trabalhador, em função da natureza, concentração ou intensidade do agente e do tempo de exposição do trabalhador.
 
-Agentes Físicos
-
-São  as  diversas  formas  de  energia  a  que  possam
-
-Temperaturas extremas
-
-estar expostos os trabalhadores.
-
-Radiações ionizantes e
-
-Ruído
-
-Vibração
-
-Pressões anormais
-
-Agentes
-
-Químicos
-
-São  as  substâncias  compostos  ou  produtos  que
-
-possam penetrar no organismo pela via respiratória
-
-ou ser absorvidos através da pele ou por ingestão.
-
-Agentes
-
-Biológicos
-
-São microorganismos causadores de doenças, com
-
-os quais pode o trabalhador entrar em contato, no
-
-exercício de diversas atividades profissionais.
-
-não ionizantes
-
-Ultra-som e infra-som
-
-Umidade
-
-Poeira
-
-Fumos
-
-Névoas
-
-Neblinas
-
-Gases
-
-Vapores
-
-Bactérias
-
-Fungos
-
-Bacilos
-
-Parasitas
-
-Protozoários
-
-Vírus, entre outros.
+<table class="doc-table" style="margin-top:6px">
+<thead><tr><th style="width:18%"></th><th style="width:44%"></th><th style="width:38%"></th></tr></thead>
+<tbody>
+<tr>
+<td><b>Agentes Físicos</b></td>
+<td>São as diversas formas de energia a que possam estar expostos os trabalhadores.</td>
+<td>Ruído<br>Vibração<br>Pressões anormais<br>Temperaturas extremas<br>Radiações ionizantes e não ionizantes<br>Ultra-som e infra-som<br>Umidade</td>
+</tr>
+<tr>
+<td><b>Agentes Químicos</b></td>
+<td>São as substâncias compostos ou produtos que possam penetrar no organismo pela via respiratória ou ser absorvidos através da pele ou por ingestão.</td>
+<td>Poeira<br>Fumos<br>Névoas<br>Neblinas<br>Gases<br>Vapores</td>
+</tr>
+<tr>
+<td><b>Agentes Biológicos</b></td>
+<td>São microorganismos causadores de doenças, com os quais pode o trabalhador entrar em contato, no exercício de diversas atividades profissionais.</td>
+<td>Bactérias<br>Fungos<br>Bacilos<br>Parasitas<br>Protozoários<br>Vírus, entre outros.</td>
+</tr>
+</tbody></table>
 </div>
-<div class="page">
-14. CATEGORIA DOS RISCOS
+<div class="page"><b>14. CATEGORIA DOS RISCOS</b>
 
-I – GRAVE
+<table class="doc-table" style="margin-top:6px">
+<tbody>
+<tr>
+<td style="width:18%"><b>I – GRAVE</b></td>
+<td>Exposição ocupacional a substâncias carcinogênicas;<br>Presença de agentes cujos valores de concentração ou intensidade encontram-se acima do valor máximo ou do valor teto;<br>Teor de oxigênio inferior a 18%, em volume, para asfixiantes simples;<br>Registros médicos indicando ocorrência generalizada de patologias em razão do agente.</td>
+</tr>
+<tr>
+<td><b>II – CRÍTICO</b></td>
+<td>Referências técnicas indicando que o agente pode causar sérios danos à saúde;<br>Presença de agentes cujos valores de concentração ou intensidade encontram-se entre o nível de ação e o limite de tolerância ou valor teto;<br>Substâncias que possam ser absorvidas também pela pele.</td>
+</tr>
+<tr>
+<td><b>III – MODERADO</b></td>
+<td>Referências técnicas indicando que o agente apresenta risco moderado à saúde;<br>Presença de agentes cujos valores de concentração ou intensidade encontram-se abaixo do nível de ação;</td>
+</tr>
+<tr>
+<td><b>IV – LEVE</b></td>
+<td>Presença de agentes que não possuem limites de tolerância ou valor teto.</td>
+</tr>
+</tbody></table>
 
-II – CRÍTICO
+<b style="margin-top:1.32em">15. PRIORIDADES</b>
 
-•  Exposição ocupacional a substâncias carcinogênicas;
-•  Presença  de  agentes  cujos  valores  de  concentração  ou  intensidade
+<table class="doc-table" style="margin-top:6px">
+<tbody>
+<tr><td style="width:8%"><b>I</b></td><td>Situações classificadas na categoria de risco grave;</td></tr>
+<tr><td><b>II</b></td><td>Situações classificadas na categoria de risco crítico;</td></tr>
+<tr><td><b>III</b></td><td>Situações classificadas na categoria de risco moderado;</td></tr>
+<tr><td><b>IV</b></td><td>Situações classificadas na categoria de risco leve.</td></tr>
+</tbody></table>
+</div></div>
+<div class="page"><b>6. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
 
-encontram-se acima do valor máximo ou do valor teto;
+<div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
 
-•  Teor de oxigênio inferior a 18%, em volume, para asfixiantes simples;
-•  Registros médicos indicando ocorrência generalizada de patologias em
-
-razão do agente.
-
-•  Referências técnicas indicando que o agente pode causar sérios danos
-
-à saúde;
-
-•  Presença  de  agentes  cujos  valores  de  concentração  ou  intensidade
-encontram-se entre o nível  de  ação e o limite de  tolerância ou valor
-teto;
-
-•  Substâncias que possam ser absorvidas também pela pele.
-
-•  Referências técnicas indicando que o agente apresenta risco moderado
-
-à saúde;
-
-III – MODERADO
-
-•  Presença  de  agentes  cujos  valores  de  concentração  ou  intensidade
-
-encontram-se abaixo do nível de ação;
-
-•  Presença  de  agentes  que  não  possuem  limites  de  tolerância  ou  valor
-
-IV – LEVE
-
-teto.
-
-15. PRIORIDADES
-
-I
-
-II
-
-Situações classificadas na categoria de risco grave;
-
-Situações classificadas na categoria de risco crítico;
-
-III
-
-Situações classificadas na categoria de risco moderado;
-
-IV
-
-Situações classificadas na categoria de risco leve.
-</div>
-<div class="page">
-6.
-
-GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO
-
-A  empresa  RAZÃO  SOCIAL  EMPRESA  CLIENTE  possui  o  compromisso  com  o  gerenciamento  dos
-fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.
-
-O  gerenciamento  de  riscos  ocupacionais  abrange  os  riscos  que  decorrem  dos  agentes  físicos,  químicos,
+O gerenciamento de riscos ocupacionais abrange os riscos que decorrem dos agentes físicos, químicos,
 biológicos, riscos de acidentes e riscos relacionados aos fatores ergonômicos, incluindo os fatores de risco
 psicossociais relacionados ao trabalho.
 
-A  organização  considera  as  condições  de  trabalho,  nos  termos  da  NR-17,  incluindo  os  fatores  de  risco
+A organização considera as condições de trabalho, nos termos da NR-17, incluindo os fatores de risco
 psicossociais relacionados ao trabalho.
 
-Sobre  a  probabilidade  de  ocorrência  das  lesões  ou  agravos  à  saúde  decorrentes  de  fatores  ergonômicos,
-incluindo  os  fatores  de  riscos  psicossociais  relacionados  ao  trabalho,  a  avaliação  de  risco  considera  as
+Sobre a probabilidade de ocorrência das lesões ou agravos à saúde decorrentes de fatores ergonômicos,
+incluindo os fatores de riscos psicossociais relacionados ao trabalho, a avaliação de risco considera as
 exigências da atividade de trabalho e a eficácia das medidas de prevenção implementadas.
 
 Os agravos a saúde relacionados aos fatores psicossociais devem considerar os fatores de riscos e o ambiente
-ocupacional,  existem  situações  e/ou  atividades  que  são  “estressantes”  para  algumas  pessoas  e  “não
+ocupacional, existem situações e/ou atividades que são “estressantes” para algumas pessoas e “não
 estressantes” para outras, que fazem parte das atribuições e do desenvolvimento das atividades da empresa de
 forma regulamentada e positivada em lei, veja abaixo:
 
@@ -643,29 +496,27 @@ O colaborador que foi desligado da empresa, neste mesmo exemplo, retorna para ca
 de visualizar que o término de seu contrato de trabalho como uma oportunidade para sua carreira e para novas
 rotas.
 
-Importante:  Os  fatores  psicossociais  “relacionados  ao
-trabalho”,  conforme  consta  na  Norma
-Regulamentadora  Nº1  em  seu  item  1.5.3.1,  especifica  que  existem  outros  aspectos  relacionados  ao  tema
+Importante: Os fatores psicossociais “relacionados ao
+trabalho”, conforme consta na Norma
+Regulamentadora Nº1 em seu item 1.5.3.1, especifica que existem outros aspectos relacionados ao tema
 “psicossocial” que estão fora do campo do trabalho, que não estão relacionados ao trabalho desenvolvido e,
 portanto, não estão incluídos no Gerenciamento de Riscos Ocupacionais (GRO).
 
 É importante identificar que na avaliação dos fatores de risco psicossociais relacionados ao trabalho, trata-se
 de considerar quais os fatores da atividade de trabalho são estressores, que podem levar à ocorrência de lesões
-ou agravos  à saúde do trabalhador. Não se trata de verificar sintomas individuais ou sensação do que está
+ou agravos à saúde do trabalhador. Não se trata de verificar sintomas individuais ou sensação do que está
 ocorrendo no trabalhador, ou de medir algum sinal biológico, por exemplo, mas de verificar as condições de
 trabalho a que ele está submetido.
 
 Será implementado o “Plano de Prevenção e Enfrentamento ao Assédio Moral e Sexual” para que haja de
 modo imediato o atendimento preventivo e Plano de Ação para buscar como meta que o assédio não aconteça.
 
-A  <b>{{NOME_EMPRESA}}</b> será responsável pela organização deste atendimento, devendo
-contratar, autorizar, implantar e cumprir as diretrizes do mesmo no qual será disponibilizado pelo GRUPO
-PERFORMANCE OCUPACIONAL.
+<div class="doc-p">A <b>{{NOME_EMPRESA}}</b> será responsável pela organização deste atendimento, devendo contratar, autorizar, implantar e cumprir as diretrizes do mesmo no qual será disponibilizado pelo <b>GRUPO PERFORMANCE OCUPACIONAL</b>.</div>
 </div>
 <div class="page">
-FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS
+<div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>
 
-A interação de  elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho  e
+A interação de elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho e
 promove o desenvolvimento de competências e habilidades profissionais, bem como altos níveis de satisfação
 e produtividade no trabalho. Mas quando interagem negativamente, os fatores psicossociais podem prejudicar
 o bem estar tanto do trabalhador, como de toda a organização, elevando muitas vezes o número de acidentes,
@@ -679,24 +530,24 @@ um problema ou se adaptar a um ambiente.
 
 Esta propensão é, por sua vez condicionada por genéticas e experiências pessoais ou ambientes anteriores.
 
-CONCEITOS DA ORGANIZAÇÃO INTERNACIONAL DO TRABALHO (OIT, 1984)
+<div class="sub-title">CONCEITOS DA ORGANIZAÇÃO INTERNACIONAL DO TRABALHO (OIT, 1984)</div>
 
-O dano  a integridade física ou mental  de um  trabalhador (OIT, 1984), seja na forma de um  transtorno ou
+O dano a integridade física ou mental de um trabalhador (OIT, 1984), seja na forma de um transtorno ou
 doença, seja por lesão ou acidente de trabalho.
 
 A concepção de risco se vincula, neste caso, ao adoecimento em si.
 
-IMPORTÂNCIA E O FORTALECIMENTO DA CULTURA ORGANIZACIONAL:
+<div class="sub-title">IMPORTÂNCIA E O FORTALECIMENTO DA CULTURA ORGANIZACIONAL:</div>
 
-A  gestão  dos  riscos  psicossociais  é  um  elemento-chave  para  promover  a  saúde  mental  e  o  bem-estar  no
-ambiente  de  trabalho.  Esses  riscos,  que  incluem  estresse,  ansiedade,  sobrecarga  e  outros  problemas
+A gestão dos riscos psicossociais é um elemento-chave para promover a saúde mental e o bem-estar no
+ambiente de trabalho. Esses riscos, que incluem estresse, ansiedade, sobrecarga e outros problemas
 emocionais, afetam negativamente a produtividade, a qualidade e a vida dos trabalhadores e o desempenho da
 empresa.
 
 A empresa deverá promover um ambiente de trabalho positivo, incentivando a colaboração, o respeito mútuo
 e o reconhecimento das conquistas dos colaboradores.
 
-O QUE SÃO RISCOS PSICOSSOCIAIS NO TRABALHO:
+<div class="sub-title">O QUE SÃO RISCOS PSICOSSOCIAIS NO TRABALHO:</div>
 
 Os riscos psicossociais são aqueles fatores no ambiente de trabalho que podem prejudicar a saúde mental e
 física dos trabalhadores. Estes riscos estão associados à forma como o trabalho é organizado, as relações no
@@ -704,7 +555,7 @@ trabalho, e as condições ambientais e organizacionais que podem gerar efeitos 
 físico e social (OSHA, 2023).
 </div>
 <div class="page">
-Os  fatores  psicossociais  são  aqueles  aspectos  do  ambiente  de  trabalho  que  influenciam  o  bem-estar
+Os fatores psicossociais são aqueles aspectos do ambiente de trabalho que influenciam o bem-estar
 psicológico, emocional e social dos colaboradores. Eles incluem tanto as características do próprio trabalho
 quanto as relações interpessoais e organizacionais. Podem ser divididos principalmente em três categorias:
 
@@ -720,44 +571,13 @@ Gestão: São aqueles que envolvem todas as relações no trabalho. Por exemplo:
 com os colegas e gestores, comunicação, reconhecimento, segurança psicológica, equilíbrio entre vida pessoal
 e profissional, situações de assédio (inclusive do público externo).
 
-LISTAGEM EXEMPLIFICATIVA DE FATORES DE RISCO PSICOSSOCIAIS RELACIONADOS
-AO TRABALHO QUE PODEM ACARRETAR AGRAVOS À SAÚDE DO TRABALHADOR:
-
-Os fatores de risco psicossociais podem ser classificados em várias categorias:
-
-PERIGO (FATOR DE RISCO)
-
-Assédio de qualquer natureza no trabalho
-
-Má gestão de mudanças organizacionais
-
-Baixa clareza de papel / função
-
-Baixas recompensas e reconhecimento
-
-Falta de suporte / apoio no trabalho
-
-Baixo controle no trabalho / falta de autonomia
-
-Baixa justiça organizacional
-
-Eventos violentos ou traumáticos
-
-Baixa demanda no trabalho (subcarga)
-
-Excesso de demandas no trabalho (sobrecarga)
-
-Más relacionamentos no local de trabalho
-
-Trabalho em condições de difícil comunicação
-
-Trabalho remoto e isolado
-
-Fonte: Guia de informações sobre os fatores psicossociais relacionados ao trabalho (Publicação do Ministério
-do Trabalho, de Abril de 2025).
+<div class="sub-title">LISTAGEM EXEMPLIFICATIVA DE FATORES DE RISCO PSICOSSOCIAIS RELACIONADOS AO TRABALHO QUE PODEM ACARRETAR AGRAVOS À SAÚDE DO TRABALHADOR:</div><div class="doc-p doc-p-gap">Os fatores de risco psicossociais podem ser classificados em várias categorias:</div><table class="doc-table pf-table">
+<thead><tr><th>PERIGO (FATOR DE RISCO)</th></tr></thead>
+<tbody><tr><td>Assédio de qualquer natureza no trabalho</td></tr><tr><td>Má gestão de mudanças organizacionais</td></tr><tr><td>Baixa clareza de papel / função</td></tr><tr><td>Baixas recompensas e reconhecimento</td></tr><tr><td>Falta de suporte / apoio no trabalho</td></tr><tr><td>Baixo controle no trabalho / falta de autonomia</td></tr><tr><td>Baixa justiça organizacional</td></tr><tr><td>Eventos violentos ou traumáticos</td></tr><tr><td>Baixa demanda no trabalho (subcarga)</td></tr><tr><td>Excesso de demandas no trabalho (sobrecarga)</td></tr><tr><td>Más relacionamentos no local de trabalho</td></tr><tr><td>Trabalho em condições de difícil comunicação</td></tr><tr><td>Trabalho remoto e isolado</td></tr></tbody></table>
+<div class="doc-fonte">Fonte: Guia de informações sobre os fatores psicossociais relacionados ao trabalho (Publicação do Ministério do Trabalho, de Abril de 2025).</div>
 </div>
 <div class="page">
-RESPONSABILIDADES DA EMPRESA:
+<div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>
 
 É obrigação do empregador identificar e monitorar todos os riscos presentes no trabalho, inclusive para os
 fatores psicossociais.
@@ -767,10 +587,10 @@ fatores psicossociais.
 A empresa incentivará a participação ativa dos trabalhadores na identificação e gestão dos riscos, inclusive
 para os fatores psicossociais.
 
-Sendo  assim,  além  das  estratégias  para  minimizar  os  riscos  psicossociais,  é  preciso  focar  em  ações
+Sendo assim, além das estratégias para minimizar os riscos psicossociais, é preciso focar em ações
 direcionadas à identificação, controle e monitoramento dos mesmos.
 
-IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:
+<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div>
 
 Identificar os fatores de riscos psicossociais requer uma abordagem abrangente que inclua:
 
@@ -781,38 +601,37 @@ ambiente laboral.
 
 Entrevistas diagnósticas:
 
-Essa  etapa  tem  como  objetivo  conhecer  o  trabalho  real  executado  pelo  público  avaliado  a  fim  de  acessar
+Essa etapa tem como objetivo conhecer o trabalho real executado pelo público avaliado a fim de acessar
 aspectos que possibilitam aprofundar na execução da atividade, escutando o trabalhador sobre suas percepções
 e experiências no ambiente de trabalho.
 
-Será  aplicado  Formulário  Anônimo  de  Entrevista  sobre  Fatores  Psicossociais  considerando  o
+Será aplicado Formulário Anônimo de Entrevista sobre Fatores Psicossociais considerando o
 dimensionamento da empresa.
 
 Conceitos sobre Pesquisa de Clima Organizacional e Pesquisa de Identificação dos Riscos Psicossociais:
 
-A  Pesquisa  de  Clima  Organizacional  avalia  aspectos  gerais  do  ambiente  de  trabalho  e  satisfação  dos
+A Pesquisa de Clima Organizacional avalia aspectos gerais do ambiente de trabalho e satisfação dos
 colaboradores com diversos fatores organizacionais.
 
-A  Pesquisa  de  Identificação  dos  Riscos  Psicossociais  foca  em  identificar  fatores  específicos  de  risco  que
-afetam  a  saúde  mental  e  emocional  dos  colaboradores,  sendo  esta  formalizada  através  do  “Formulário
+A Pesquisa de Identificação dos Riscos Psicossociais foca em identificar fatores específicos de risco que
+afetam a saúde mental e emocional dos colaboradores, sendo esta formalizada através do “Formulário
 Anônimo de Entrevista sobre Fatores Psicossociais em anexo” na gestão de riscos ocupacionais (GRO) da
 empresa.
 </div>
 <div class="page">
-ESTRATÉGIAS  PARA  AMPLIAR  OS  RESULTADOS  NA  GESTÃO  DOS  RISCOS
-OCUPACIONAIS, PRINCIPALMENTE DOS FATORES PSICOSSOCIAIS NO TRABALHO:
+<div class="sub-title">ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS NA GESTÃO DOS RISCOS OCUPACIONAIS, PRINCIPALMENTE DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>
 
 Podem ser utilizados também como estratégias para o diagnóstico dos trabalhadores o seguinte:
 
-•  Grupos  de  discussão,  através  de  reuniões  com  pequenos  grupos  de  colaboradores  para  discutir
+• Grupos de discussão, através de reuniões com pequenos grupos de colaboradores para discutir
 
 abertamente os fatores de risco percebidos;
 
-•  Workshops  interativos,  com  sessões  de  treinamento  onde  os  trabalhadores  aprendem  sobre  riscos
+• Workshops interativos, com sessões de treinamento onde os trabalhadores aprendem sobre riscos
 psicossociais, recebem capacitação para gestão do estresse e melhoria de sua resiliência, e também o
 compartilhamento de suas experiências.
 
-•  Pesquisas  anônimas,  através  de  questionários  anônimos  que  permitem  aos  colaboradores  expressar
+• Pesquisas anônimas, através de questionários anônimos que permitem aos colaboradores expressar
 
 preocupações sem medo de retaliação.
 
@@ -823,18 +642,17 @@ percebidos pelo trabalhador no contexto de trabalho.
 
 Análise de dados e indicadores de saúde:
 
-Realizar  a  análise  dos  resultados  levantados  por  meio  das  etapas  anteriores  e  dos  indicadores  de  saúde
+Realizar a análise dos resultados levantados por meio das etapas anteriores e dos indicadores de saúde
 ocupacional, como taxas de absenteísmo e relatório de incidentes a fim de mapear os riscos e estabelecer ações
 baseada em dados.
 
-QUAL A IMPORTÂNCIA DO ENVOLVIMENTO DOS TRABALHADORES NA IDENTIFICAÇÃO
-DOS RISCOS?
+<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO DOS TRABALHADORES NA IDENTIFICAÇÃO DOS RISCOS?</div>
 
-Envolver  os  trabalhadores  no  processo  de  identificação  dos  riscos  é  crucial  para  garantir  a  precisão  e  a
-relevância  das  informações  coletadas.  Isso  porque  ao  contrário  dos  riscos  físicos,  que  são  mais  visíveis  e
+Envolver os trabalhadores no processo de identificação dos riscos é crucial para garantir a precisão e a
+relevância das informações coletadas. Isso porque ao contrário dos riscos físicos, que são mais visíveis e
 mensuráveis, os riscos psicossociais são mais subjetivos e variam conforme as percepções dos trabalhadores.
 
-Cardoso  (2015)  enfatiza  que,  se  o  objetivo  é  investigar  de  que  maneira  o  trabalho  afeta  a  saúde  dos
+Cardoso (2015) enfatiza que, se o objetivo é investigar de que maneira o trabalho afeta a saúde dos
 trabalhadores, é essencial que se lhes conceda a oportunidade de expressar suas percepções acerca das suas
 vivências laborais. Escutar os trabalhadores atentamente possibilita que relatem como estão enfrentando as
 demandas impostas, bem como as respostas que conseguem ou não dar às tarefas e às dificuldades cotidianas,
@@ -842,71 +660,25 @@ além de considerar como as organizações, por exemplo, proporcionam ou não co
 tarefas exigidas.
 
 Entender o trabalho real auxilia no conhecimento da diversidade de ações dos trabalhadores para manter a
-produção  esperada,  como  a  regulação  de  incidentes,  a  escolha  de  informações  relevantes,  a  antecipação  e
+produção esperada, como a regulação de incidentes, a escolha de informações relevantes, a antecipação e
 controle das ações, e o uso de raciocínios apropriados. Ainda, permite compreender como a atividade, apesar
 de não aparente, influencia gestos, esforços, posturas, deslocamentos e comunicações. (Guérin et al., 2001).
 </div>
 <div class="page">
-COMO MINIMIZAR OS RISCOS PSICOSSOCIAIS:
+<div class="sub-title">COMO MINIMIZAR OS RISCOS PSICOSSOCIAIS:</div><div class="doc-p doc-p-gap">A partir da identificação, é possível de forma subsequente já traçar ações voltadas para a mitigação dos riscos.</div><div class="doc-p doc-p-gap">Desenvolvimento e Plano de Ação</div><div class="doc-p doc-p-gap">O desenvolvimento do plano de ação deve ser específico, mensurável, alcançável, relevante e com prazo definido.</div><div class="doc-p doc-p-gap">Cada plano de ação deve incluir:</div><div class="bullet-list"><div>• Identificação e descrição dos fatores de riscos;</div><div>• Objetivo da ação, o que se pretende alcançar com a intervenção;</div><div>• Responsáveis, quem será responsável pela implementação da ação;</div><div>• Recursos necessários, orçamento, tempo e outros recursos;</div><div>• Cronograma, prazos para a execução das etapas do plano.</div></div><div class="sub-title">COMUNICAÇÃO</div><div class="doc-p doc-p-gap">A comunicação eficaz é fundamental para o sucesso das ações corretivas, recomenda-se:</div><div class="bullet-list"><div>• Transparência: Compartilhar claramente os riscos identificados e as ações planejadas com todos os colaboradores. Estimular um ambiente onde os trabalhadores se sintam valorizados e apoiados é crucial. Políticas de bem-estar e espaços de diálogo que funcionam podem fazer a diferença.</div><div>• Feedback (Retorno) contínuo: Criar canais para que os colaboradores possam fornecer feedback sobre as ações implementadas e sugerir melhorias.</div><div>• Campanhas de conscientização: Realizar treinamentos e campanhas para aumentar a conscientização sobre os riscos psicossociais e a importância de um ambiente de trabalho saudável. Oferecer treinamentos para gestores e colaboradores sobre gestão de estresse, inteligência emocional e resolução de conflitos pode ser algo muito interessante e que trará ganhos muito além do ambiente organizacional.</div></div>
 
-A partir da identificação, é possível de forma subsequente já traçar ações voltadas para a mitigação dos riscos.
+<div class="sub-title">METODOLOGIA DE CONTROLE DOS RISCOS:</div>
 
-Desenvolvimento e Plano de Ação
-
-O  desenvolvimento  do  plano  de  ação  deve  ser  específico,  mensurável,  alcançável,  relevante  e  com  prazo
-definido.
-
-Cada plano de ação deve incluir:
-
-Identificação e descrição dos fatores de riscos;
-
-•
-•  Objetivo da ação, o que se pretende alcançar com a intervenção;
-•  Responsáveis, quem será responsável pela implementação da ação;
-•  Recursos necessários, orçamento, tempo e outros recursos;
-•  Cronograma, prazos para a execução das etapas do plano.
-
-COMUNICAÇÃO
-
-A comunicação eficaz é fundamental para o sucesso das ações corretivas, recomenda-se:
-
-•  Transparência: Compartilhar claramente os riscos identificados e as ações planejadas com todos os
-colaboradores.  Estimular  um  ambiente  onde  os  trabalhadores  se  sintam  valorizados  e  apoiados  é
-crucial. Políticas de bem-estar e espaços de diálogo que funcionam podem fazer a diferença.
-
-•  Feedback  (Retorno)  contínuo:  Criar  canais  para  que  os  colaboradores  possam  fornecer  feedback
-
-sobre as ações implementadas e sugerir melhorias.
-
-•  Campanhas de conscientização: Realizar treinamentos e campanhas para aumentar a conscientização
-sobre  os  riscos  psicossociais  e  a  importância  de  um  ambiente  de  trabalho  saudável.  Oferecer
-treinamentos para gestores e colaboradores sobre gestão de estresse, inteligência emocional e resolução
-de  conflitos  pode  ser  algo  muito  interessante  e  que  trará  ganhos  muito  além  do  ambiente
-organizacional.
-
-METODOLOGIA DE CONTROLE DOS RISCOS:
-
-Além  de  promover  mudanças  organizacionais  necessárias,  é  essencial  implementar  programas  de  apoio
+Além de promover mudanças organizacionais necessárias, é essencial implementar programas de apoio
 psicológico e investir em treinamento e capacitação para que os trabalhadores desenvolvem habilidades para
 lidar com o estresse e outras pressões, contribuindo para um ambiente mais inclusivo. Além disso, no contexto
-de  ações  de  controle,  é  importante  adotar  práticas  eficientes,  como  o  aprimoramento  do  formato  de
+de ações de controle, é importante adotar práticas eficientes, como o aprimoramento do formato de
 armazenamento e gestão das informações levantadas.
 </div>
 <div class="page">
-DOCUMENTAÇÃO E RELATÓRIOS
+<div class="sub-title">DOCUMENTAÇÃO E RELATÓRIOS</div><div class="doc-p doc-p-gap">A documentação para identificação das análises realizadas é fundamental para a gestão contínua. Recomenda-se:</div><div class="bullet-list"><div>• Registro detalhado, criar fichas de risco que documentem a natureza do risco, sua avaliação e as medidas corretivas planejadas;</div><div>• Relatórios periódicos, preparar relatórios que resumem os achados e as ações recomendadas, e compartilhe-os com a alta gestão e outras partes interessadas.</div></div>
 
-A documentação para identificação das análises realizadas é fundamental para a gestão contínua.
-Recomenda-se:
-
-•  Registro detalhado, criar fichas de risco que documentem a natureza do risco, sua avaliação e as
-
-medidas corretivas planejadas;
-
-•  Relatórios periódicos, preparar relatórios que resumem os achados e as ações recomendadas, e
-
-compartilhe-os com a alta gestão e outras partes interessadas.
-
-MONITORAMENTO E REVISÃO DOS RISCOS PSICOSSOCIAIS:
+<div class="sub-title">MONITORAMENTO E REVISÃO DOS RISCOS PSICOSSOCIAIS:</div>
 
 A gestão de riscos psicossociais é um processo contínuo, é vital que as medidas de controle sejam monitoradas
 e ajustadas conforme necessário, isso pode ser feito através de:
@@ -922,11 +694,10 @@ ou mudanças no ambiente de trabalho;
 Avaliações contínuas, realizar de forma periódica a avaliação de risco psicossocial, através de instrumentos
 validados e normatizados para a mensuração de fatores psicossociais;
 
-Análise  de  dados,  implementar  a  análise  de  dados,  através  dos  indicadores  de  saúde  e  segurança  com  o
+Análise de dados, implementar a análise de dados, através dos indicadores de saúde e segurança com o
 resultado das avaliações individuais e de grupos.
 </div>
-<div class="page">
-16. ESTRATÉGIA E METODOLOGIA DE AÇÃO
+<div class="page"><b>16. ESTRATÉGIA E METODOLOGIA DE AÇÃO</b>
 
 Antecipação de Riscos
 
@@ -952,13 +723,13 @@ h) Medidas de controle já existentes.
 Avaliação de Riscos
 
 A avaliação será feita com base na metodologia definida na NR-9 da Portaria 3.214/78, do Ministério
-do  Trabalho,  e  em  normas  técnicas  existentes.  Envolve  a  avaliação  qualitativa  e  quantitativa  dos  riscos
+do Trabalho, e em normas técnicas existentes. Envolve a avaliação qualitativa e quantitativa dos riscos
 ambientais, através da avaliação das prioridades e das medições de curto ou longo prazo nos ambientes de
 trabalho, comparando os resultados encontrados com os limites de tolerância, entre outras considerações.
 
 Controle de Riscos
 
-Deve  ser  dimensionado  levando-se  em  consideração  os  recursos  técnicos  e  financeiros  da  empresa,  sendo
+Deve ser dimensionado levando-se em consideração os recursos técnicos e financeiros da empresa, sendo
 preferencialmente recomendados os controles de engenharia, ou seja, na fonte dos riscos, caso não seja viável
 este controle, passa-se ao meio de propagação dos riscos e, por último, controle no trabalhador, através dos
 EPI’s.
@@ -982,7 +753,7 @@ Avaliação
 
 Controle
 
-Monitoramento  quantitativo  e  qualitativo  dos  agentes
+Monitoramento quantitativo e qualitativo dos agentes
 ambientais constatados
 
 Procedimentos e ações que mantém os riscos e agentes
@@ -1009,7 +780,7 @@ A utilização de EPI (Equipamento de Proteção Individual) observará as dispo
 a) Seleção do EPI adequado ao risco, considerando-se a eficiência e o conforto do mesmo, segundo avaliação
 do trabalhador;
 b) Treinamento dos trabalhadores quanto à correta utilização e as limitações dos EPI’s;
-c)  Estabelecimento  de  normas  para  fornecimento,  uso,  guarda,  higienização,  conservação,  manutenção  e
+c) Estabelecimento de normas para fornecimento, uso, guarda, higienização, conservação, manutenção e
 reposição do EPI.
 
 Monitoramento dos Riscos
@@ -1018,14 +789,14 @@ a) Periodicamente será avaliada eficácia das medidas de controle com base nas 
 controle médico (PCMSO);
 b) Periodicamente será avaliado o desenvolvimento do PGR.
 
-17. AVALIAÇÕES
+<b style="margin-top:1.32em">17. AVALIAÇÕES</b>
 
 As avaliações serão realizadas com base na NR-15 da Portaria 3.214/78 do Ministério do Trabalho e
 Emprego, de forma qualitativa e deverão estar registradas em documento próprio ficando este documento à
 disposição de todos os trabalhadores; ou conforme normas técnicas da ABNT; e ainda conforme as portarias,
 decretos e Instruções Normativas do INSS.
 
-18. FORMA DE DIVULGAÇÃO
+<b style="margin-top:1.32em">18. FORMA DE DIVULGAÇÃO</b>
 
 a) Treinamento introdutório;
 
@@ -1035,12 +806,11 @@ c) Informativos através do Quadro de Avisos;
 
 d) Reuniões com funcionários.
 </div>
-<div class="page">
-19. REGISTRO, MANUTENÇÃO, DIVULGAÇÃO E PLANEJAMENTO DE DADOS DO PGR
+<div class="page"><b>19. REGISTRO, MANUTENÇÃO, DIVULGAÇÃO E PLANEJAMENTO DE DADOS DO PGR</b>
 
 REGISTRO
 
-Todos  os  dados  deste  documento  deverão  ser  mantidos  arquivados  durante,  no  mínimo,  vinte  anos,
+Todos os dados deste documento deverão ser mantidos arquivados durante, no mínimo, vinte anos,
 
 constituindo-se no banco de dados com o histórico administrativo e técnica do desenvolvimento do PGR.
 
@@ -1058,7 +828,7 @@ DIVULGAÇÃO DOS DADOS E RESULTADOS
 
 As ações propostas no PGR, a serem desenvolvidas na empresa, devem ser amplamente divulgadas de
 maneira a informar os trabalhadores sobre os riscos nos locais de trabalho e sobre os meios disponíveis para
-a  prevenção  e/ou  atenuação  dos  mesmos.  Todos  os  dados  estarão  à  disposição  dos  empregados,  seus
+a prevenção e/ou atenuação dos mesmos. Todos os dados estarão à disposição dos empregados, seus
 representantes legais e órgãos competentes, em arquivo da empresa.
 
 GERENCIAMENTO
@@ -1068,8 +838,7 @@ De acordo com o Inventário de Risco, as metas e as prioridades da empresa, ser�
 Plano de Ação do PGR.
 </div>
 {{BLOCK:cargos}}
-<div class="page">
-21. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES COLETIVAS
+<div class="page"><b>21. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES COLETIVAS</b>
 
 Plataforma  de  trabalho  revestimento,  com
 altura  de  0,60  a  0,80  metros,  devidamente
@@ -1249,8 +1018,7 @@ com coloração de acordo com a NBR 7195.
 
 LINHA DE VIDA DE ACORDO COM PROJETO EM ANEXO
 </div>
-<div class="page">
-22. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES INDIVIDUAIS
+<div class="page"><b>22. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES INDIVIDUAIS</b>
 
 A Lista de EPI abaixo deve ser adotada para Funcionários e Prestadores de serviço nas
 
@@ -1944,10 +1712,7 @@ A ser anexado.
 
 perfurantes.
 </div>
-<div class="page">
-23. CRONOGRAMA  DE  IMPLANTAÇÃO  DAS  MEDIDAS  PREVENTIVAS  DEFINIDAS  NO
-
-PGR
+<div class="page"><b>23. CRONOGRAMA DE IMPLANTAÇÃO DAS MEDIDAS PREVENTIVAS DEFINIDAS NO PGR</b>
 
 ATIVIDADES
 
@@ -2338,18 +2103,15 @@ BALISAS REFLETIVAS
 ESCADAS E RAMPAS DE
 ACESSO
 </div>
-<div class="page">
-24. LAYOUT INICIAL DO CANTEIRO DE OBRAS
+<div class="page"><b>24. LAYOUT INICIAL DO CANTEIRO DE OBRAS</b>
 
 A SER ANEXADO PELA EMPRESA.
 </div>
-<div class="page">
-25. PREVISÃO DE DIMENSIONAMENTO DAS ÁREAS DE VIVÊNCIA
+<div class="page"><b>25. PREVISÃO DE DIMENSIONAMENTO DAS ÁREAS DE VIVÊNCIA</b>
 
 A SER ANEXADO PELA EMPRESA.
 </div>
-<div class="page">
-26. CANTEIRO DE OBRAS
+<div class="page"><b>26. CANTEIRO DE OBRAS</b>
 
 Área de Vivência
 
@@ -2490,7 +2252,7 @@ obedecendo-se as prescrições quanto ao transporte e armazenamento de produtos 
 
 PGR(NR18)
 
-27. MEIO AMBIENTE
+<b style="margin-top:1.32em">27. MEIO AMBIENTE</b>
 
 Coleta Seletiva
 
@@ -2543,8 +2305,7 @@ A  obra  não  fará  geração  de  nenhum  resíduo  gasoso  que  necessite  d
 
 controle.
 </div>
-<div class="page">
-28. MÁQUINAS E EQUIPAMENTOS MANUAIS
+<div class="page"><b>28. MÁQUINAS E EQUIPAMENTOS MANUAIS</b>
 
 Importantes instrumentos para a realização das diferentes atividades no canteiro de obra, as máquinas
 e  equipamentos  exigem  constante  manutenção  preventiva.  Estas  máquinas  se  tornam  perigosas,  podendo
@@ -2590,8 +2351,7 @@ Se  a  ferramenta  requerer  uso  de  EPI  específico,  o  responsável  do  al
 
 ferramenta e o EPI obrigatoriamente de acordo com a orientação da equipe de Segurança do Trabalho.
 </div>
-<div class="page">
-29. MÁQUINAS E EQUIPAMENTOS PREVISTOS PARA O EMPREENDIMENTO
+<div class="page"><b>29. MÁQUINAS E EQUIPAMENTOS PREVISTOS PARA O EMPREENDIMENTO</b>
 
 Máquinas e Equipamentos
 ➢  Andaime Suspenso Manual
@@ -2736,8 +2496,7 @@ responsável pela Administração da obra.
 ✓  A torre será afastada da beirada da laje no máximo 20cm.
 ✓  O acesso à torre do elevador terá cancela, afastada a um metro da borda da laje.
 </div>
-<div class="page">
-30. MEDIDAS DE PROTEÇÃO PARA TRABALHOS EM ALTURA
+<div class="page"><b>30. MEDIDAS DE PROTEÇÃO PARA TRABALHOS EM ALTURA</b>
 
 Manual para trabalhos em altura
 
@@ -2982,7 +2741,7 @@ inspecionado pelo fabricante ou representante (PNB 32:004.01.03).
 
 Importante: para durabilidade da mola retrátil, jamais deixar o cabo retrair em alta velocidade.
 
-31. ESTRUTURAS EM CONCRETO
+<b style="margin-top:1.32em">31. ESTRUTURAS EM CONCRETO</b>
 
 Utilizaremos de concreto usinado fornecido por terceiros, mas na ocorrência de confecção de concreto
 
@@ -3009,8 +2768,7 @@ Betoneira
 ✓  Deverão ser limpos no final do expediente todos os componentes do equipamento;
 ✓  Deve-se colocar um calço do suporte na caçamba, quando o equipamento não estiver operando;
 </div>
-<div class="page">
-32. ESCADAS, RAMPAS E PASSARELAS
+<div class="page"><b>32. ESCADAS, RAMPAS E PASSARELAS</b>
 
 As escadas, rampas e passarelas provisórias utilizadas pelos trabalhadores no canteiro de obras, devem
 ser  projetadas  e  dimensionadas,  levando-se  em  consideração  as  proteções  necessárias,  guarda-corpo,  piso,
@@ -3132,8 +2890,7 @@ Todas as aberturas nas lajes ou pisos, não utilizadas para transporte vertical 
 serão dotadas de proteção sólida, na forma de fechamento provisório fixo (assoalho com encaixe), de maneira
 a evitar seu desligamento.
 </div>
-<div class="page">
-33. ORDEM E LIMPEZA
+<div class="page"><b>33. ORDEM E LIMPEZA</b>
 
 Durante todas as atividades dos funcionários os locais serão mantidos limpos e sem objetos para
 
@@ -3186,14 +2943,13 @@ OBS: Este conteúdo é parte integrante do Treinamento Introdutório e Treinamen
 
 Operacional e Gerencial.
 </div>
-<div class="page">
-34. TRANSPORTE DE PESSOAL
+<div class="page"><b>34. TRANSPORTE DE PESSOAL</b>
 
 O  transporte  dos  trabalhadores  será  através  de  ônibus  coletivo.  Seguindo  os  parâmetros  descritos  na
 
 Norma Regulamentadora NR-18 (Item 18.16.7).
 
-35. OPERAÇÕES MANUAIS
+<b style="margin-top:1.32em">35. OPERAÇÕES MANUAIS</b>
 
 As atividades manuais serão realizadas com procedimentos de segurança conforme descrição:
 
@@ -3405,8 +3161,7 @@ Exemplo das principais placas de sinalização
 
 Colocação de placas de sinalização de obras
 </div>
-<div class="page">
-37. PROTEÇÃO CONTRA INCÊNDIO
+<div class="page"><b>37. PROTEÇÃO CONTRA INCÊNDIO</b>
 
 É  obrigatória  a  adoção  de  medidas  que  atendam,  de  forma  eficaz,  às  necessidades  de  prevenção  e
 
@@ -3420,8 +3175,7 @@ Colocar nos locais de acesso onde haja risco de incêndio ou explosão placas de
 
 a área quando necessário.
 </div>
-<div class="page">
-38. EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL - EPI
+<div class="page"><b>38. EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL - EPI</b>
 
 Todos dispositivos de uso individual, destinados a proteger à saúde e a integridade física do funcionário
 (EPI)  que  forem  usados  na  obra,  atenderão  as  determinações  da  NR-06,  Portaria  3.214,  de  03/06/78  do
@@ -5495,8 +5249,7 @@ PERMANENTE
 E
 ESPECIFICO PARA DETERMINADAS ATIVIDADES
 </div>
-<div class="page">
-39. PROCEDIMENTOS DE EMERGÊNCIA
+<div class="page"><b>39. PROCEDIMENTOS DE EMERGÊNCIA</b>
 
 Objetivo
 
@@ -5632,8 +5385,7 @@ TRANSPORTE
 ACOMPANHAR O ACIDENTADO ATÉ O FINAL DO ATENDIMENTO
 (ACOMPANHANTE)
 </div>
-<div class="page">
-40. PROGRAMA DE TREINAMENTO
+<div class="page"><b>40. PROGRAMA DE TREINAMENTO</b>
 
 Capacitação e treinamento em Segurança e Saúde no Trabalho de acordo com a NR01 item 1.7.1
 
@@ -5686,15 +5438,11 @@ A capacitação deve ser consignada nos documentos funcionais do empregado.
 Os  treinamentos  previstos  em  NR  podem  ser  ministrados  em  conjunto  com  outros  treinamentos  da
 organização, observados os conteúdos e a carga horária previstos na respectiva norma regulamentadora.
 </div>
-<div class="page">
-41. RECONHECIMENTO, AVALIAÇÃO E CONTROLE DOS RISCOS
+<div class="page"><b>41. RECONHECIMENTO, AVALIAÇÃO E CONTROLE DOS RISCOS</b>
 
 Vide anexo I.
 </div>
-<div class="page">
-42. PROGRAMA  EDUCATIVO  CONTEMPLANDO  A  TEMÁTICA  DE  PREVENÇÃO  DE
-
-ACIDENTES E DOENÇAS OCUPACIOAIS, COM SUA CARGA HORÁRIA
+<div class="page"><b>42. PROGRAMA EDUCATIVO CONTEMPLANDO A TEMÁTICA DE PREVENÇÃO DE ACIDENTES E DOENÇAS OCUPACIOAIS, COM SUA CARGA HORÁRIA</b>
 
 AÇÕES
 
@@ -6019,10 +5767,7 @@ de queda). O conteúdo programático deve ter como base nos procedimentos de seg
 
 como a legislação em vigor.
 </div>
-<div class="page">
-43. PLANEJAMENTO  ANUAL  DO  PGR  (METAS,  PRIORIDADES  E  CRONOGRAMA  DE
-
-AÇÕES)
+<div class="page"><b>43. PLANEJAMENTO ANUAL DO PGR (METAS, PRIORIDADES E CRONOGRAMA DE AÇÕES)</b>
 
 METAS ESTABELECIDAS PARA ESTE PROGRAMA
 
@@ -6073,8 +5818,7 @@ está definido a seguir:
 </div>
 <div class="page plano-acao-page">
 {{BLOCK:cronograma}}</div>
-<div class="page">
-45. BIBLIOGRAFIA
+<div class="page"><b>45. BIBLIOGRAFIA</b>
 
 PROGRAMA DE GERENCIAMENTO DE RISCOS
 
@@ -6092,8 +5836,7 @@ NR 18, portaria 3214 do MTE
 Norma  Regulamentadora  N.º  01  -  Disposições  Gerais  e  Gerenciamento  de  Riscos  Ocupacionais,  Portaria
 SEPRT n.º 6.730, de 09 de março de 2020
 </div>
-<div class="page">
-46. RESPONSÁVEL TÉCNICO
+<div class="page"><b>46. RESPONSÁVEL TÉCNICO</b>
 
 O empregador é o responsável pela prestação das informações. O não-cumprimento das disposições legais e
 regulamentares  sobre  segurança  e  saúde  no  trabalho  acarretará  a  aplicação  das  penalidades  previstas  na
@@ -6123,30 +5866,30 @@ Responsável por estabelecer, implementar e assegurar o cumprimento do PGR
 Cidade, 12 de Janeiro de 2025.
 </div>
 <div class="page">
-ANEXO I – INVENTÁRIO DE RISCOS.
+<b>ANEXO I – INVENTÁRIO DE RISCOS.</b>
 
-ANEXO II – PLANO DE AÇÃO.
+<b>ANEXO II – PLANO DE AÇÃO.</b>
 
-ANEXO III - TÉCNICA DE AVALIAÇÃO DE RISCO
+<b>ANEXO III - TÉCNICA DE AVALIAÇÃO DE RISCO</b>
 
-ANEXO IV – MODELO DE COMUNICAÇÃO PRÉVIA.
+<b>ANEXO IV – MODELO DE COMUNICAÇÃO PRÉVIA.</b>
 
-ANEXO V – MODELO DE FICHA DE EPI
+<b>ANEXO V – MODELO DE FICHA DE EPI</b>
 
-ANEXO VI – LISTA DE PRESENÇA PARA DIVULGAÇÃO DO PGR E PCMSO.
+<b>ANEXO VI – LISTA DE PRESENÇA PARA DIVULGAÇÃO DO PGR E PCMSO.</b>
 
-ANEXO VII – LISTA DE PRESENÇA PARA CAPACITAÇÃO
+<b>ANEXO VII – LISTA DE PRESENÇA PARA CAPACITAÇÃO</b>
 
-ANEXO VIII – IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR.
+<b>ANEXO VIII – IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR.</b>
 
-ANEXO IX – REGISTROS E INFORMAÇÕES RELATIVAS AO LEVANTAMENTO E MAPEAMENTO
+<b>ANEXO IX – REGISTROS E INFORMAÇÕES RELATIVAS AO LEVANTAMENTO E MAPEAMENTO</b>
 DOS  FATORES  PSICOSSOCIAIS  RELACIONADOS  AO  TRABALHO  COM  PARTICIPAÇÃO  DOS
 EMPREGADOS.
 
-ANEXO X – ANOTAÇÃO DE RESPONSABILIDADE TÉCNICA.
+<b>ANEXO X – ANOTAÇÃO DE RESPONSABILIDADE TÉCNICA.</b>
 </div>
 <div class="page">
-ANEXO I - INVENTÁRIO DE RISCOS
+<b>ANEXO I - INVENTÁRIO DE RISCOS</b>
 </div>
 <div class="page">
 INVENTÁRIO DE RISCOS
@@ -8146,7 +7889,7 @@ Qualitativo
 80 - Alto
 </div>
 <div class="page">
-ANEXO II - PLANO DE AÇÃO
+<b>ANEXO II - PLANO DE AÇÃO</b>
 
 Ação
 
@@ -8246,9 +7989,8 @@ específico neste momento.
 (Empresa com índice ICQ 5.00 para todas as
 respostas)
 </div>
-<div class="page"></div>
 <div class="page">
-ANEXO III - TÉCNICA DE AVALIAÇÃO DE RISCO
+<b>ANEXO III - TÉCNICA DE AVALIAÇÃO DE RISCO</b>
 
 Objetivo: Identificar os perigos e analisar os riscos das áreas, das tarefas (processos) e dos equipamentos na
 
@@ -8560,16 +8302,10 @@ O trabalho não deve ser iniciado nem continuar até que o risco tenha sido redu
 possível reduzir o risco, nem com recursos ilimitados, o trabalho tem de permanecer proibido
 </div>
 <div class="page">
-ANEXO IV - MODELO DE COMUNICAÇÃO PREVIA
+<b>ANEXO IV - MODELO DE COMUNICAÇÃO PREVIA</b>
 </div>
-<div class="page"></div>
-<div class="page"></div>
-<div class="page"></div>
-<div class="page"></div>
-<div class="page"></div>
-<div class="page"></div>
 <div class="page">
-ANEXO V - MODELO DE FICHA DE EPI
+<b>ANEXO V - MODELO DE FICHA DE EPI</b>
 </div>
 <div class="page">
 PL da Silva Edificações ME (Azulpis)
@@ -8605,7 +8341,7 @@ DEVOLUÇÃO
 ASSINATURA
 </div>
 <div class="page">
-ANEXO VI - LISTA DE PRESENÇA PARA DIVULGAÇÃO DO PGR E PCMSO
+<b>ANEXO VI - LISTA DE PRESENÇA PARA DIVULGAÇÃO DO PGR E PCMSO</b>
 </div>
 <div class="page">
 LISTA DE PRESENÇA
@@ -8649,7 +8385,7 @@ Assinaturas Participantes
                                   Dia:
 </div>
 <div class="page">
-ANEXO VII – LISTA DE PRESENÇA PARA CAPACITAÇÃO
+<b>ANEXO VII – LISTA DE PRESENÇA PARA CAPACITAÇÃO</b>
 </div>
 <div class="page">
 LISTA DE PRESENÇA
@@ -8695,11 +8431,10 @@ Assinaturas Participantes
                                   Dia:
 </div>
 <div class="page">
-ANEXO VIII - IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR
+<b>ANEXO VIII - IDENTIFICAÇÃO DO PROFISSIONAL ELABORADOR DO PGR</b>
 </div>
-<div class="page"></div>
 <div class="page">
-ANEXO  IX  -  REGISTROS  E  INFORMAÇÕES  RELATIVAS  AO  LEVANTAMENTO  E
+<b>ANEXO  IX  -  REGISTROS  E  INFORMAÇÕES  RELATIVAS  AO  LEVANTAMENTO  E</b>
 MAPEAMENTO  DOS  FATORES  PSICOSSOCIAIS  RELACIONADOS  AO  TRABALHO  COM
 PARTICIPAÇÃO DOS EMPREGADOS.
 
@@ -8736,7 +8471,7 @@ Para os documentos que devem estar à disposição dos trabalhadores ou dos seus
 deverá prover meios de acesso destes às informações, de modo a atender os objetivos da norma específica.
 </div>
 <div class="page">
-ANEXO  X  –  REGISTROS  E  INFORMAÇÕES  RELATIVAS  AO  LEVANTAMENTO  E
+<b>ANEXO  X  –  REGISTROS  E  INFORMAÇÕES  RELATIVAS  AO  LEVANTAMENTO  E</b>
 MAPEAMENTO  DOS  FATORES  PSICOSSOCIAIS  RELACIONADOS  AO  TRABALHO  COM
 PARTICIPAÇÃO DOS EMPREGADOS.
 
@@ -8931,11 +8666,5 @@ identificado pelo método, havendo oportunidade também para inclusão de açõe
 </div>
 {{BLOCK:anexox}}{{BLOCK:anexoxi}}
 <div class="page">
- ANEXO X - ANOTAÇÃO DE RESPONSABILIDADE TÉCNICA (PGR)
-</div>
-<div class="page">
-
-</div>
-<div class="page">
-
+<b>ANEXO X - ANOTAÇÃO DE RESPONSABILIDADE TÉCNICA (PGR)</b>
 </div>
