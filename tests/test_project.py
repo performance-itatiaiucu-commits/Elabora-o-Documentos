@@ -31,7 +31,11 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('class="pgr18-section-title pgr18-item6-title"', template)
         self.assertIn('<b class="pgr18-section-title pgr18-item7-title">7. INTRODUÇÃO</b><div class="doc-p">Com base na Norma Regulamentadora', template)
         self.assertIn('10. ATRIBUIÇÕES E RESPONSABILIDADE</b>\nA organização da obra deve:', template)
-        self.assertIn('12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>\n\nMETAS\n\n<div class="pgr18-list-item', template)
+        self.assertRegex(
+            template,
+            r'(?s)12\. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>\n\n<b class="pgr18-sub-title">DIRETRIZES PARA IMPLANTAÇÃO DO PGR</b>'
+            r'.*?i\) Divulgação periódica.*?METAS\n\n<div class="pgr18-list-item',
+        )
         # Item 10: linhas de abertura coladas às listas (respiro de 1 linha só entre grupos)
         self.assertIn('A organização da obra deve:\n<div class="pgr18-list-item', template)
         self.assertIn('Departamento de Segurança do Trabalho da Empresa:\n<div class="pgr18-list-item', template)
