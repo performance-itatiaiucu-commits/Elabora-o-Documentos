@@ -238,7 +238,7 @@ As tarefas a serem executadas mediante a adoção de soluções alternativas dev
 <div class="pgr18-list-item pgr18-list-child">c) a identificação e a indicação dos EPI a serem utilizados;</div>
 <div class="pgr18-list-item pgr18-list-child">d) a descrição de uso e a indicação de procedimentos quanto aos Equipamentos de Proteção Coletiva (EPC) e EPI, conforme as etapas das tarefas a serem realizadas;</div>
 <div class="pgr18-list-item pgr18-list-child">e) a descrição das medidas de prevenção a serem observadas durante a execução dos serviços, dentre outras medidas a serem previstas e prescritas por profissional legalmente habilitado em segurança do trabalho.</div>
-
+</div>
 <div class="page"><b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
 
 O PGR deve ser elaborado por profissional legalmente habilitado em segurança do trabalho e implementado sob responsabilidade da organização.
@@ -305,6 +305,7 @@ O PGR deve conter, no mínimo, os seguintes documentos:
 <div class="pgr18-list-item pgr18-list-child">b) plano de ação.</div>
 
 Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
+
 </div>
 <div class="page"><b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>
 
@@ -361,7 +362,7 @@ Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles e
 <tr><td><b>III</b></td><td>Situações classificadas na categoria de risco moderado;</td></tr>
 <tr><td><b>IV</b></td><td>Situações classificadas na categoria de risco leve.</td></tr>
 </tbody></table>
-</div></div>
+</div>
 <div class="page"><b class="pgr18-section-title">6. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
 
 <div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>

@@ -21,6 +21,19 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
         self.assertIn("sincronizado", result.stdout)
 
+    def test_pgr18_pages_are_not_nested(self):
+        """Regressão: páginas dentro de páginas empilham folhas na impressão
+        (ex.: itens 13/14 e 15/16 renderizados na mesma folha)."""
+        template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
+        profundidade = 0
+        aninhadas = []
+        for numero, linha in enumerate(template.split("\n"), 1):
+            if 'class="page' in linha and profundidade != 0:
+                aninhadas.append(numero)
+            profundidade += linha.count("<div") - linha.count("</div>")
+        self.assertEqual(aninhadas, [], f"páginas aninhadas nas linhas {aninhadas}")
+        self.assertEqual(profundidade, 0, "divs <div>/</div> desbalanceadas")
+
     def test_pgr18_has_explicit_title_and_list_levels(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
         self.assertIn('class="pgr18-section-title"', template)
