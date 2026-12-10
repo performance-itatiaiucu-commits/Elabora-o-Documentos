@@ -257,6 +257,8 @@ O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro 
 <div class="page">
 <b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
 
+METAS
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Eliminação dos acidentes do trabalho e doenças ocupacionais bem como a melhoria das condições do ambiente de trabalho;</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div>
@@ -269,7 +271,7 @@ As ações e medidas de controles a serem implementadas terão as seguintes prio
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices superiores aos limites de tolerância estabelecidos pela NR-15 da Portaria 3214/78, ou da ACGIH na ausência destes;</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices entre o nível de ação e os limites de tolerância.</div>
 
-<b class="pgr18-sub-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
+<b class="pgr18-sub-title">DIRETRIZES PARA IMPLANTAÇÃO DO PGR</b>
 <div class="pgr18-list-item pgr18-list-child">a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.</div>
 <div class="pgr18-list-item pgr18-list-child">b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do PGR (termo de compromisso);</div>
 <div class="pgr18-list-item pgr18-list-child">c) Envolvimento de todos os trabalhadores;</div>
