@@ -217,15 +217,14 @@ Mestres e Encarregados:
 <div class="pgr18-list-item pgr18-list-parent">• Inspecionar as instalações, equipamentos e ferramentas de serviço, providenciando correção das situações irregulares.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Comunicar a ocorrência de acidentes e incidentes, sucedidos na sua área, ao Serviço de Segurança do Trabalho. Investigar suas causas e propor medidas corretivas e preventivas.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Garantir o perfeito funcionamento dos dispositivos de proteção coletivos.</div>
-</div>
-<div class="page">
 <div class="pgr18-list-item pgr18-list-parent">• Usar obrigatoriamente os equipamentos de proteção individual, de maneira correta, e zelar pela sua conservação.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Executar as diversas tarefas, de maneira correta e segura, de acordo com as recomendações da Empresa.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Zelar pela guarda e conservação adequada dos equipamentos e ferramentas de trabalho.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Eliminar situações de risco ou, na impossibilidade, comunicar ao seu chefe imediato.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Alertar seus colegas de trabalho quanto ao uso dos equipamentos de segurança e à prática de segurança do trabalho.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Cumprir as orientações dadas durante os treinamentos.</div>
-
+</div>
+<div class="page">
 Departamento de Segurança do Trabalho da Empresa:
 
 <div class="pgr18-list-item pgr18-list-parent">• Acompanhar e controlar os programas de prevenção de acidentes do trabalho, bem como, avaliar os resultados.</div>
