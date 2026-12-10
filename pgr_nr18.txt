@@ -243,7 +243,7 @@ As tarefas a serem executadas mediante a adoção de soluções alternativas dev
 <div class="pgr18-list-item pgr18-list-child">d) a descrição de uso e a indicação de procedimentos quanto aos Equipamentos de Proteção Coletiva (EPC) e EPI, conforme as etapas das tarefas a serem realizadas;</div>
 <div class="pgr18-list-item pgr18-list-child">e) a descrição das medidas de prevenção a serem observadas durante a execução dos serviços, dentre outras medidas a serem previstas e prescritas por profissional legalmente habilitado em segurança do trabalho.</div>
 
-<b class="pgr18-section-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
+<b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
 O PGR deve ser elaborado por profissional legalmente habilitado em segurança do trabalho e implementado sob responsabilidade da organização.
 
 Em canteiros de obras com até 7 m (sete metros) de altura e com, no máximo, 10 (dez) trabalhadores, o PGR pode ser elaborado por profissional qualificado em segurança do trabalho e implementado sob responsabilidade da organização.

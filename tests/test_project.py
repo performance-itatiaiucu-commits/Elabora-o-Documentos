@@ -33,9 +33,9 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('<b class="pgr18-section-title">9. OBJETIVO</b>\nTem o objetivo de estabelecer diretrizes', template)
         self.assertRegex(
             template,
-            r'(?s)segurança do trabalho\.</div>\n\n<b class="pgr18-section-title">11\. PROGRAMA DE GERENCIAMENTO DE RISCOS \(PGR\)</b>'
-            r'\nO PGR deve ser elaborado.*?canteiro de obras\.\n</div>\n<div class="page">'
-            r'\n<b class="pgr18-section-title">12\. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
+            r'(?s)segurança do trabalho\.</div>\n\n<b class="pgr18-section-title pgr18-item11-title">'
+            r'11\. PROGRAMA DE GERENCIAMENTO DE RISCOS \(PGR\)</b>\nO PGR deve ser elaborado.*?canteiro de obras\.\n</div>'
+            r'\n<div class="page">\n<b class="pgr18-section-title">12\. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
         )
         self.assertRegex(
             template,
@@ -67,6 +67,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertRegex(styles, r"pgr18-item5-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item6-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item7-title\s*\{\s*margin:\s*1\.32em 0")
+        self.assertRegex(styles, r"pgr18-item11-title\s*\{\s*margin:\s*1\.32em 0 0")
         self.assertRegex(
             template,
             r'obras\.<b class="pgr18-section-title pgr18-item6-title">6\. CONSIDERAÇÕES PRELIMINARES</b>Este PGR, sendo',
