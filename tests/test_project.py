@@ -59,7 +59,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             'O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.',
             '<div class="page">\nMETAS\n\n<div class="pgr18-list-item',
             'Eliminação dos acidentes do trabalho',
-            'As ações e medidas de controles a serem implementadas',
+            'PRIORIDADES\n\nAs ações e medidas de controles',
             '<b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
             'a) Nome do coordenador pela implantação do PGR',
             'i) Divulgação periódica do PGR, junto aos funcionários',
