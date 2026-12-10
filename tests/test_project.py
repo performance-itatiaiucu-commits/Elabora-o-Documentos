@@ -31,23 +31,34 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('class="pgr18-section-title pgr18-item6-title"', template)
         self.assertIn('<b class="pgr18-section-title pgr18-item7-title">7. INTRODUÇÃO</b><div class="doc-p">Com base na Norma Regulamentadora', template)
         self.assertIn('10. ATRIBUIÇÕES E RESPONSABILIDADE</b>\nA organização da obra deve:', template)
-        self.assertRegex(
-            template,
-            r'(?s)12\. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>\n\n<b class="pgr18-sub-title">DIRETRIZES PARA IMPLANTAÇÃO DO PGR</b>'
-            r'.*?i\) Divulgação periódica.*?METAS\n\n<div class="pgr18-list-item',
-        )
         # Item 10: linhas de abertura coladas às listas (respiro de 1 linha só entre grupos)
         self.assertIn('A organização da obra deve:\n<div class="pgr18-list-item', template)
         self.assertIn('Departamento de Segurança do Trabalho da Empresa:\n<div class="pgr18-list-item', template)
         self.assertIn('nos quais devem constar:\n<div class="pgr18-list-item', template)
         self.assertIn('<b class="pgr18-section-title">9. OBJETIVO</b>\nTem o objetivo de estabelecer diretrizes', template)
-        self.assertRegex(
-            template,
-            r'(?s)segurança do trabalho\.</div>\n\n<b class="pgr18-section-title pgr18-item11-title">'
-            r'11\. PROGRAMA DE GERENCIAMENTO DE RISCOS \(PGR\)</b>\nO PGR deve ser elaborado'
-            r'.*?<b class="pgr18-sub-title">DIRETRIZES PARA IMPLANTAÇÃO DO PGR</b>\n<div class="pgr18-list-item'
-            r'.*?i\) Divulgação periódica do PGR, junto aos funcionários\.</div>',
-        )
+        # Itens 11 e 12 seguem o PDF modelo: 11 (textos + lista a-e), página de
+        # METAS/PRIORIDADES, e 12 (lista a-i + documentos mínimos), nesta ordem.
+        marcos = [
+            '<b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>',
+            'O PGR deve ser elaborado por profissional legalmente habilitado',
+            'a) projeto da área de vivência do canteiro de obras',
+            'e) relação dos Equipamentos de Proteção Individual (EPI)',
+            'O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.',
+            '<div class="page">\nMETAS\n\n<div class="pgr18-list-item',
+            'Eliminação dos acidentes do trabalho',
+            'As ações e medidas de controles a serem implementadas',
+            '<b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
+            'a) Nome do coordenador pela implantação do PGR',
+            'i) Divulgação periódica do PGR, junto aos funcionários',
+            'O PGR deve conter, no mínimo, os seguintes documentos:',
+            'a) inventário de riscos; e',
+            'b) plano de ação.',
+            'Os documentos integrantes do PGR devem estar sempre disponíveis',
+        ]
+        posicoes = [template.find(m) for m in marcos]
+        self.assertNotIn(-1, posicoes, list(zip(marcos, posicoes)))
+        self.assertEqual(posicoes, sorted(posicoes), list(zip(marcos, posicoes)))
+
         self.assertRegex(
             template,
             r'(?s)dispositivos de proteção coletivos\.</div>\n<div class="pgr18-list-item pgr18-list-parent">• Usar obrigatoriamente'

@@ -239,7 +239,8 @@ As tarefas a serem executadas mediante a adoção de soluções alternativas dev
 <div class="pgr18-list-item pgr18-list-child">d) a descrição de uso e a indicação de procedimentos quanto aos Equipamentos de Proteção Coletiva (EPC) e EPI, conforme as etapas das tarefas a serem realizadas;</div>
 <div class="pgr18-list-item pgr18-list-child">e) a descrição das medidas de prevenção a serem observadas durante a execução dos serviços, dentre outras medidas a serem previstas e prescritas por profissional legalmente habilitado em segurança do trabalho.</div>
 
-<b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
+<div class="page"><b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
+
 O PGR deve ser elaborado por profissional legalmente habilitado em segurança do trabalho e implementado sob responsabilidade da organização.
 
 Em canteiros de obras com até 7 m (sete metros) de altura e com, no máximo, 10 (dez) trabalhadores, o PGR pode ser elaborado por profissional qualificado em segurança do trabalho e implementado sob responsabilidade da organização.
@@ -247,38 +248,24 @@ Em canteiros de obras com até 7 m (sete metros) de altura e com, no máximo, 10
 O PGR, além de contemplar as exigências previstas na NR-01, deve conter os seguintes documentos:
 
 <div class="pgr18-list-item pgr18-list-child">a) projeto da área de vivência do canteiro de obras e de eventual frente de trabalho, em conformidade com o item 18.5 desta NR, elaborado por profissional legalmente habilitado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">b) projeto elétrico das instalações temporárias, elaborado por profissional legalmente habilitado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">c) projetos dos sistemas de proteção coletiva elaborados por profissional legalmente habilitado</div>
+
 <div class="pgr18-list-item pgr18-list-child">d) projetos dos Sistemas de Proteção Individual Contra Quedas (SPIQ), quando aplicável, elaborados por profissional legalmente habilitado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">e) relação dos Equipamentos de Proteção Individual (EPI) e suas respectivas especificações técnicas, de acordo com os riscos ocupacionais existentes.</div>
 
 O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.
 </div>
 <div class="page">
-<b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
-
-<b class="pgr18-sub-title">DIRETRIZES PARA IMPLANTAÇÃO DO PGR</b>
-<div class="pgr18-list-item pgr18-list-child">a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.</div>
-<div class="pgr18-list-item pgr18-list-child">b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do PGR (termo de compromisso);</div>
-<div class="pgr18-list-item pgr18-list-child">c) Envolvimento de todos os trabalhadores;</div>
-<div class="pgr18-list-item pgr18-list-child">d) Estabelecimento de metas e prioridades;</div>
-<div class="pgr18-list-item pgr18-list-child">e) Redução dos níveis dos agentes físicos, químicos e biológicos enquadrados nas categorias de risco grave e crítico à categoria de risco moderado;</div>
-<div class="pgr18-list-item pgr18-list-child">f) Viabilização de recursos materiais e financeiros necessários ao desenvolvimento do PGR;</div>
-<div class="pgr18-list-item pgr18-list-child">g) Elaboração de cronograma de implantação;</div>
-<div class="pgr18-list-item pgr18-list-child">h) Reuniões periódicas com as equipes para avaliação do PGR;</div>
-<div class="pgr18-list-item pgr18-list-child">i) Divulgação periódica do PGR, junto aos funcionários.</div>
-
-O PGR deve conter, no mínimo, os seguintes documentos:
-
-<div class="pgr18-list-item pgr18-list-child">a) inventário de riscos; e</div>
-<div class="pgr18-list-item pgr18-list-child">b) plano de ação.</div>
-
-Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
-
 METAS
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Eliminação dos acidentes do trabalho e doenças ocupacionais bem como a melhoria das condições do ambiente de trabalho;</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div>
 
 PRIORIDADES
@@ -286,8 +273,38 @@ PRIORIDADES
 As ações e medidas de controles a serem implementadas terão as seguintes prioridades:
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de antecipação ou reconhecimento estiver gerando risco grave e iminente para a segurança e saúde dos trabalhadores.</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices superiores aos limites de tolerância estabelecidos pela NR-15 da Portaria 3214/78, ou da ACGIH na ausência destes;</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices entre o nível de ação e os limites de tolerância.</div>
+</div>
+<div class="page"><b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
+
+<div class="pgr18-list-item pgr18-list-child">a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.</div>
+
+<div class="pgr18-list-item pgr18-list-child">b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do PGR (termo de compromisso);</div>
+
+<div class="pgr18-list-item pgr18-list-child">c) Envolvimento de todos os trabalhadores;</div>
+
+<div class="pgr18-list-item pgr18-list-child">d) Estabelecimento de metas e prioridades;</div>
+
+<div class="pgr18-list-item pgr18-list-child">e) Redução dos níveis dos agentes físicos, químicos e biológicos enquadrados nas categorias de risco grave e crítico à categoria de risco moderado;</div>
+
+<div class="pgr18-list-item pgr18-list-child">f) Viabilização de recursos materiais e financeiros necessários ao desenvolvimento do PGR;</div>
+
+<div class="pgr18-list-item pgr18-list-child">g) Elaboração de cronograma de implantação;</div>
+
+<div class="pgr18-list-item pgr18-list-child">h) Reuniões periódicas com as equipes para avaliação do PGR;</div>
+
+<div class="pgr18-list-item pgr18-list-child">i) Divulgação periódica do PGR, junto aos funcionários.</div>
+
+O PGR deve conter, no mínimo, os seguintes documentos:
+
+<div class="pgr18-list-item pgr18-list-child">a) inventário de riscos; e</div>
+
+<div class="pgr18-list-item pgr18-list-child">b) plano de ação.</div>
+
+Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
 </div>
 <div class="page"><b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>
 
