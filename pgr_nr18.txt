@@ -192,7 +192,6 @@ Fornecer parâmetros legais e técnicos considerando a preservação da saúde e
 Esta norma se aplica às atividades da indústria da construção constantes da seção “F” do Código Nacional de Atividades Econômicas - CNAE e às atividades e serviços de demolição, reparo, pintura, limpeza e manutenção de edifícios em geral e de manutenção de obras de urbanização.
 </div>
 <div class="page"><b class="pgr18-section-title">10. ATRIBUIÇÕES E RESPONSABILIDADE</b>
-
 A organização da obra deve:
 <div class="pgr18-list-item pgr18-list-child">a) vedar o ingresso ou a permanência de trabalhadores no canteiro de obras sem que estejam resguardados pelas medidas previstas nesta NR;</div>
 <div class="pgr18-list-item pgr18-list-child">b) fazer a Comunicação Prévia de Obras em sistema informatizado da Subsecretaria de Inspeção do Trabalho - SIT, antes do início das atividades, de acordo com a legislação vigente.</div>
