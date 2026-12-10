@@ -53,7 +53,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         # METAS/PRIORIDADES, e 12 (lista a-i + documentos mínimos), nesta ordem.
         marcos = [
             '<b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>',
-            'O PGR deve ser elaborado por profissional legalmente habilitado',
+            'PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>\nO PGR deve ser elaborado por profissional legalmente habilitado',
             'a) projeto da área de vivência do canteiro de obras',
             'e) relação dos Equipamentos de Proteção Individual (EPI)',
             'O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.',
