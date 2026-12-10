@@ -192,9 +192,7 @@ Fornecer parâmetros legais e técnicos considerando a preservação da saúde e
 Esta norma se aplica às atividades da indústria da construção constantes da seção “F” do Código Nacional de Atividades Econômicas - CNAE e às atividades e serviços de demolição, reparo, pintura, limpeza e manutenção de edifícios em geral e de manutenção de obras de urbanização.
 </div>
 <div class="page"><b class="pgr18-section-title">10. ATRIBUIÇÕES E RESPONSABILIDADE</b>
-
 A organização da obra deve:
-
 <div class="pgr18-list-item pgr18-list-child">a) vedar o ingresso ou a permanência de trabalhadores no canteiro de obras sem que estejam resguardados pelas medidas previstas nesta NR;</div>
 <div class="pgr18-list-item pgr18-list-child">b) fazer a Comunicação Prévia de Obras em sistema informatizado da Subsecretaria de Inspeção do Trabalho - SIT, antes do início das atividades, de acordo com a legislação vigente.</div>
 
@@ -217,17 +215,15 @@ Mestres e Encarregados:
 <div class="pgr18-list-item pgr18-list-parent">• Inspecionar as instalações, equipamentos e ferramentas de serviço, providenciando correção das situações irregulares.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Comunicar a ocorrência de acidentes e incidentes, sucedidos na sua área, ao Serviço de Segurança do Trabalho. Investigar suas causas e propor medidas corretivas e preventivas.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Garantir o perfeito funcionamento dos dispositivos de proteção coletivos.</div>
-</div>
-<div class="page">
 <div class="pgr18-list-item pgr18-list-parent">• Usar obrigatoriamente os equipamentos de proteção individual, de maneira correta, e zelar pela sua conservação.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Executar as diversas tarefas, de maneira correta e segura, de acordo com as recomendações da Empresa.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Zelar pela guarda e conservação adequada dos equipamentos e ferramentas de trabalho.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Eliminar situações de risco ou, na impossibilidade, comunicar ao seu chefe imediato.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Alertar seus colegas de trabalho quanto ao uso dos equipamentos de segurança e à prática de segurança do trabalho.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Cumprir as orientações dadas durante os treinamentos.</div>
-
+</div>
+<div class="page">
 Departamento de Segurança do Trabalho da Empresa:
-
 <div class="pgr18-list-item pgr18-list-parent">• Acompanhar e controlar os programas de prevenção de acidentes do trabalho, bem como, avaliar os resultados.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Promover a realização de atividades de conscientização, educação e orientação dos recursos humanos da empresa, com relação à prevenção de acidentes.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Manter cadastro de acidentes do trabalho.</div>
@@ -237,15 +233,13 @@ Departamento de Segurança do Trabalho da Empresa:
 <div class="pgr18-list-item pgr18-list-parent">• Treinar os trabalhadores quanto aos riscos existentes no canteiro de obra, através da ordem de serviço.</div>
 
 As tarefas a serem executadas mediante a adoção de soluções alternativas devem estar expressamente previstas em procedimentos de segurança do trabalho, nos quais devem constar:
-
 <div class="pgr18-list-item pgr18-list-child">a) os riscos ocupacionais aos quais os trabalhadores estarão expostos;</div>
 <div class="pgr18-list-item pgr18-list-child">b) a descrição dos equipamentos e das medidas de proteção coletiva a serem implementadas;</div>
 <div class="pgr18-list-item pgr18-list-child">c) a identificação e a indicação dos EPI a serem utilizados;</div>
 <div class="pgr18-list-item pgr18-list-child">d) a descrição de uso e a indicação de procedimentos quanto aos Equipamentos de Proteção Coletiva (EPC) e EPI, conforme as etapas das tarefas a serem realizadas;</div>
 <div class="pgr18-list-item pgr18-list-child">e) a descrição das medidas de prevenção a serem observadas durante a execução dos serviços, dentre outras medidas a serem previstas e prescritas por profissional legalmente habilitado em segurança do trabalho.</div>
-</div>
-<div class="page"><b class="pgr18-section-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
 
+<b class="pgr18-section-title pgr18-item11-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
 O PGR deve ser elaborado por profissional legalmente habilitado em segurança do trabalho e implementado sob responsabilidade da organização.
 
 Em canteiros de obras com até 7 m (sete metros) de altura e com, no máximo, 10 (dez) trabalhadores, o PGR pode ser elaborado por profissional qualificado em segurança do trabalho e implementado sob responsabilidade da organização.
@@ -253,16 +247,24 @@ Em canteiros de obras com até 7 m (sete metros) de altura e com, no máximo, 10
 O PGR, além de contemplar as exigências previstas na NR-01, deve conter os seguintes documentos:
 
 <div class="pgr18-list-item pgr18-list-child">a) projeto da área de vivência do canteiro de obras e de eventual frente de trabalho, em conformidade com o item 18.5 desta NR, elaborado por profissional legalmente habilitado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">b) projeto elétrico das instalações temporárias, elaborado por profissional legalmente habilitado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">c) projetos dos sistemas de proteção coletiva elaborados por profissional legalmente habilitado</div>
+
 <div class="pgr18-list-item pgr18-list-child">d) projetos dos Sistemas de Proteção Individual Contra Quedas (SPIQ), quando aplicável, elaborados por profissional legalmente habilitado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">e) relação dos Equipamentos de Proteção Individual (EPI) e suas respectivas especificações técnicas, de acordo com os riscos ocupacionais existentes.</div>
 
 O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.
 </div>
 <div class="page">
+METAS
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Eliminação dos acidentes do trabalho e doenças ocupacionais bem como a melhoria das condições do ambiente de trabalho;</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div>
 
 PRIORIDADES
@@ -270,27 +272,39 @@ PRIORIDADES
 As ações e medidas de controles a serem implementadas terão as seguintes prioridades:
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de antecipação ou reconhecimento estiver gerando risco grave e iminente para a segurança e saúde dos trabalhadores.</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices superiores aos limites de tolerância estabelecidos pela NR-15 da Portaria 3214/78, ou da ACGIH na ausência destes;</div>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices entre o nível de ação e os limites de tolerância.</div>
 </div>
 <div class="page"><b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
 
 <div class="pgr18-list-item pgr18-list-child">a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.</div>
+
 <div class="pgr18-list-item pgr18-list-child">b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do PGR (termo de compromisso);</div>
+
 <div class="pgr18-list-item pgr18-list-child">c) Envolvimento de todos os trabalhadores;</div>
+
 <div class="pgr18-list-item pgr18-list-child">d) Estabelecimento de metas e prioridades;</div>
+
 <div class="pgr18-list-item pgr18-list-child">e) Redução dos níveis dos agentes físicos, químicos e biológicos enquadrados nas categorias de risco grave e crítico à categoria de risco moderado;</div>
+
 <div class="pgr18-list-item pgr18-list-child">f) Viabilização de recursos materiais e financeiros necessários ao desenvolvimento do PGR;</div>
+
 <div class="pgr18-list-item pgr18-list-child">g) Elaboração de cronograma de implantação;</div>
+
 <div class="pgr18-list-item pgr18-list-child">h) Reuniões periódicas com as equipes para avaliação do PGR;</div>
+
 <div class="pgr18-list-item pgr18-list-child">i) Divulgação periódica do PGR, junto aos funcionários.</div>
 
 O PGR deve conter, no mínimo, os seguintes documentos:
 
 <div class="pgr18-list-item pgr18-list-child">a) inventário de riscos; e</div>
+
 <div class="pgr18-list-item pgr18-list-child">b) plano de ação.</div>
 
 Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
+
 </div>
 <div class="page"><b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>
 
@@ -347,7 +361,7 @@ Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles e
 <tr><td><b>III</b></td><td>Situações classificadas na categoria de risco moderado;</td></tr>
 <tr><td><b>IV</b></td><td>Situações classificadas na categoria de risco leve.</td></tr>
 </tbody></table>
-</div></div>
+</div>
 <div class="page"><b class="pgr18-section-title">6. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
 
 <div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
