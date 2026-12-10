@@ -194,7 +194,6 @@ Esta norma se aplica às atividades da indústria da construção constantes da 
 <div class="page"><b class="pgr18-section-title">10. ATRIBUIÇÕES E RESPONSABILIDADE</b>
 
 A organização da obra deve:
-
 <div class="pgr18-list-item pgr18-list-child">a) vedar o ingresso ou a permanência de trabalhadores no canteiro de obras sem que estejam resguardados pelas medidas previstas nesta NR;</div>
 <div class="pgr18-list-item pgr18-list-child">b) fazer a Comunicação Prévia de Obras em sistema informatizado da Subsecretaria de Inspeção do Trabalho - SIT, antes do início das atividades, de acordo com a legislação vigente.</div>
 
@@ -226,7 +225,6 @@ Mestres e Encarregados:
 </div>
 <div class="page">
 Departamento de Segurança do Trabalho da Empresa:
-
 <div class="pgr18-list-item pgr18-list-parent">• Acompanhar e controlar os programas de prevenção de acidentes do trabalho, bem como, avaliar os resultados.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Promover a realização de atividades de conscientização, educação e orientação dos recursos humanos da empresa, com relação à prevenção de acidentes.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Manter cadastro de acidentes do trabalho.</div>
@@ -236,7 +234,6 @@ Departamento de Segurança do Trabalho da Empresa:
 <div class="pgr18-list-item pgr18-list-parent">• Treinar os trabalhadores quanto aos riscos existentes no canteiro de obra, através da ordem de serviço.</div>
 
 As tarefas a serem executadas mediante a adoção de soluções alternativas devem estar expressamente previstas em procedimentos de segurança do trabalho, nos quais devem constar:
-
 <div class="pgr18-list-item pgr18-list-child">a) os riscos ocupacionais aos quais os trabalhadores estarão expostos;</div>
 <div class="pgr18-list-item pgr18-list-child">b) a descrição dos equipamentos e das medidas de proteção coletiva a serem implementadas;</div>
 <div class="pgr18-list-item pgr18-list-child">c) a identificação e a indicação dos EPI a serem utilizados;</div>
