@@ -242,8 +242,8 @@ As tarefas a serem executadas mediante a adoção de soluções alternativas dev
 <div class="pgr18-list-item pgr18-list-child">c) a identificação e a indicação dos EPI a serem utilizados;</div>
 <div class="pgr18-list-item pgr18-list-child">d) a descrição de uso e a indicação de procedimentos quanto aos Equipamentos de Proteção Coletiva (EPC) e EPI, conforme as etapas das tarefas a serem realizadas;</div>
 <div class="pgr18-list-item pgr18-list-child">e) a descrição das medidas de prevenção a serem observadas durante a execução dos serviços, dentre outras medidas a serem previstas e prescritas por profissional legalmente habilitado em segurança do trabalho.</div>
-</div>
-<div class="page"><b class="pgr18-section-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
+
+<b class="pgr18-section-title">11. PROGRAMA DE GERENCIAMENTO DE RISCOS (PGR)</b>
 
 O PGR deve ser elaborado por profissional legalmente habilitado em segurança do trabalho e implementado sob responsabilidade da organização.
 
@@ -260,6 +260,8 @@ O PGR, além de contemplar as exigências previstas na NR-01, deve conter os seg
 O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.
 </div>
 <div class="page">
+<b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
+
 <div class="pgr18-list-item pgr18-list-parent">➢ Eliminação dos acidentes do trabalho e doenças ocupacionais bem como a melhoria das condições do ambiente de trabalho;</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div>
