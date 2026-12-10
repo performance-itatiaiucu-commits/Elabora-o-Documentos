@@ -39,8 +39,8 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertRegex(
             template,
             r'(?s)segurança do trabalho\.</div>\n\n<b class="pgr18-section-title pgr18-item11-title">'
-            r'11\. PROGRAMA DE GERENCIAMENTO DE RISCOS \(PGR\)</b>\nO PGR deve ser elaborado.*?canteiro de obras\.\n</div>'
-            r'\n<div class="page">\n<b class="pgr18-section-title">12\. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
+            r'11\. PROGRAMA DE GERENCIAMENTO DE RISCOS \(PGR\)</b>\nO PGR deve ser elaborado'
+            r'.*?<b class="pgr18-sub-title">12\. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>\n<div class="pgr18-list-item',
         )
         self.assertRegex(
             template,

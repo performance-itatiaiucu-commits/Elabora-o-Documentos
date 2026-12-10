@@ -268,9 +268,8 @@ As ações e medidas de controles a serem implementadas terão as seguintes prio
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de antecipação ou reconhecimento estiver gerando risco grave e iminente para a segurança e saúde dos trabalhadores.</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices superiores aos limites de tolerância estabelecidos pela NR-15 da Portaria 3214/78, ou da ACGIH na ausência destes;</div>
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices entre o nível de ação e os limites de tolerância.</div>
-</div>
-<div class="page"><b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
 
+<b class="pgr18-sub-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
 <div class="pgr18-list-item pgr18-list-child">a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.</div>
 <div class="pgr18-list-item pgr18-list-child">b) Conscientização e comprometimento por parte de todos os gerentes da empresa com a implantação do PGR (termo de compromisso);</div>
 <div class="pgr18-list-item pgr18-list-child">c) Envolvimento de todos os trabalhadores;</div>
