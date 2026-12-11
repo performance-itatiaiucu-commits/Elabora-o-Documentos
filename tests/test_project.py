@@ -104,7 +104,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertRegex(styles, r"pgr18-item6-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item7-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item11-title\s*\{\s*margin:\s*1\.32em 0 0")
-        self.assertRegex(styles, r"pgr18-item12-title\s*\{\s*[^}]*margin:\s*0 0 1\.32em")
+        self.assertRegex(styles, r"pgr18-item12-title\s*\{\s*[^}]*margin:\s*1\.32em 0")
         self.assertRegex(
             template,
             r'obras\.<b class="pgr18-section-title pgr18-item6-title">6\. CONSIDERAÇÕES PRELIMINARES</b>Este PGR, sendo',

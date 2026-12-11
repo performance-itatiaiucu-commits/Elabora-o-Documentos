@@ -277,6 +277,7 @@ As ações e medidas de controles a serem implementadas terão as seguintes prio
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de avaliação apresentar índices entre o nível de ação e os limites de tolerância.</div>
 
+
 <b class="pgr18-section-title pgr18-item12-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>
 
 <div class="pgr18-list-item pgr18-list-child">a) Nome do coordenador pela implantação do PGR: {{RESPONSAVEL_EMPRESA}}.</div>
