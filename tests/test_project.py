@@ -164,6 +164,14 @@ class ProjectIntegrityTests(unittest.TestCase):
             'situações de assédio (inclusive do público externo).<div class="sub-title">LISTAGEM EXEMPLIFICATIVA DE FATORES DE RISCO PSICOSSOCIAIS',
             template,
         )
+        self.assertIn(
+            '<div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>É obrigação do empregador',
+            template,
+        )
+        self.assertIn(
+            'identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div>Identificar os fatores de riscos psicossociais',
+            template,
+        )
         # Nos subtítulos indicados, só a margem define a linha antes/depois.
         for antes, titulo, depois in (
             ('ambientes anteriores.', 'CONCEITOS DA ORGANIZAÇÃO INTERNACIONAL DO TRABALHO (OIT, 1984)', 'O dano a integridade'),

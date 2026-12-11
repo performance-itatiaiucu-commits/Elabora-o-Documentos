@@ -391,19 +391,13 @@ Gestão: São aqueles que envolvem todas as relações no trabalho. Por exemplo:
 <div class="doc-fonte">Fonte: Guia de informações sobre os fatores psicossociais relacionados ao trabalho (Publicação do Ministério do Trabalho, de Abril de 2025).</div>
 </div>
 <div class="page">
-<div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>
-
-É obrigação do empregador identificar e monitorar todos os riscos presentes no trabalho, inclusive para os fatores psicossociais.
+<div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>É obrigação do empregador identificar e monitorar todos os riscos presentes no trabalho, inclusive para os fatores psicossociais.
 
 É necessário implementar as medidas de controle, inclusive para os fatores psicossociais.
 
 A empresa incentivará a participação ativa dos trabalhadores na identificação e gestão dos riscos, inclusive para os fatores psicossociais.
 
-Sendo assim, além das estratégias para minimizar os riscos psicossociais, é preciso focar em ações direcionadas à identificação, controle e monitoramento dos mesmos.
-
-<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div>
-
-Identificar os fatores de riscos psicossociais requer uma abordagem abrangente que inclua: Observações diretas (visita-técnica): Realizar a avaliação in loco do ambiente de trabalho para identificar fatores de risco visíveis e conhecer o ambiente laboral.
+Sendo assim, além das estratégias para minimizar os riscos psicossociais, é preciso focar em ações direcionadas à identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div>Identificar os fatores de riscos psicossociais requer uma abordagem abrangente que inclua: Observações diretas (visita-técnica): Realizar a avaliação in loco do ambiente de trabalho para identificar fatores de risco visíveis e conhecer o ambiente laboral.
 
 Entrevistas diagnósticas: Essa etapa tem como objetivo conhecer o trabalho real executado pelo público avaliado a fim de acessar aspectos que possibilitam aprofundar na execução da atividade, escutando o trabalhador sobre suas percepções e experiências no ambiente de trabalho.
 
