@@ -361,7 +361,7 @@ Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles e
 <tr><td><b>IV</b></td><td>Situações classificadas na categoria de risco leve.</td></tr>
 </tbody></table>
 </div>
-<div class="page"><b class="pgr18-section-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
+<div class="page"><b class="pgr18-section-title pgr18-item16-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
 
 <div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
 

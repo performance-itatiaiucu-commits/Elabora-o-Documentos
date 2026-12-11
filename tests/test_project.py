@@ -53,7 +53,6 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('Vírus, entre outros.</td>\n</tr>\n</tbody></table>\n\n<b class="pgr18-section-title">14. CATEGORIA DOS RISCOS</b>', template)
         # Renumeração conforme o índice analítico: o psicossocial entra como 16 e
         # os itens seguintes acompanham (17 ESTRATÉGIA ... 47 RESPONSÁVEL TÉCNICO).
-        self.assertIn('<b class="pgr18-section-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>', template)
         self.assertIn('<b class="pgr18-section-title">45. CRONOGRAMA DAS ATIVIDADES / AÇÕES DO PGR</b>{{BLOCK:cronograma}}', template)
         self.assertIn('<b class="pgr18-section-title">48. ANEXOS</b>\n\n<b>ANEXO I ', template)
         numeros = [int(n) for n in re.findall(r'class="pgr18-section-title[^"]*">(\d{1,2})\.', template)]
@@ -122,6 +121,9 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertRegex(styles, r"pgr18-item7-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item11-title\s*\{\s*margin:\s*1\.32em 0 0")
         self.assertRegex(styles, r"pgr18-item12-title\s*\{\s*[^}]*margin:\s*1\.32em 0")
+        # item 16: uma linha de espaço depois do título
+        self.assertIn('<b class="pgr18-section-title pgr18-item16-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>', template)
+        self.assertRegex(styles, r"pgr18-item16-title\s*\{\s*margin:\s*0 0 1\.32em")
         self.assertRegex(
             template,
             r'obras\.<b class="pgr18-section-title pgr18-item6-title">6\. CONSIDERAÇÕES PRELIMINARES</b>Este PGR, sendo',
