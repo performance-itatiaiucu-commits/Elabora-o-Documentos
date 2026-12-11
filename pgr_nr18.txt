@@ -379,12 +379,12 @@ Esta propensão é, por sua vez condicionada por genéticas e experiências pess
 A concepção de risco se vincula, neste caso, ao adoecimento em si.<div class="sub-title">IMPORTÂNCIA E O FORTALECIMENTO DA CULTURA ORGANIZACIONAL:</div>A gestão dos riscos psicossociais é um elemento-chave para promover a saúde mental e o bem-estar no ambiente de trabalho. Esses riscos, que incluem estresse, ansiedade, sobrecarga e outros problemas emocionais, afetam negativamente a produtividade, a qualidade e a vida dos trabalhadores e o desempenho da empresa.
 
 A empresa deverá promover um ambiente de trabalho positivo, incentivando a colaboração, o respeito mútuo e o reconhecimento das conquistas dos colaboradores.<div class="sub-title">O QUE SÃO RISCOS PSICOSSOCIAIS NO TRABALHO:</div>Os riscos psicossociais são aqueles fatores no ambiente de trabalho que podem prejudicar a saúde mental e física dos trabalhadores. Estes riscos estão associados à forma como o trabalho é organizado, as relações no trabalho, e as condições ambientais e organizacionais que podem gerar efeitos negativos a nível psicológico, físico e social (OSHA, 2023).
-</div>
-<div class="page">
+
 Os fatores psicossociais são aqueles aspectos do ambiente de trabalho que influenciam o bem-estar psicológico, emocional e social dos colaboradores. Eles incluem tanto as características do próprio trabalho quanto as relações interpessoais e organizacionais. Podem ser divididos principalmente em três categorias: Ambientais: São aqueles relacionados ao ambiente de trabalho no geral. É o caso de situações de trabalho com ruído acima do comum, ferramentas inadequadas, máquinas que não funcionam, trabalho em altura ou em espaços confinados, falta de Equipamentos de Proteção Individual (EPI), entre outros.
 
 Atividades: Se relacionam diretamente com a execução do trabalho desenvolvido pelo colaborador, e no PGR podem aparecer junto com outros fatores. Envolvem temas como: pressão, sobrecarga, falta de autonomia, ritmo acelerado, repetitividade, monotonia, falta de clareza do colaborador sobre as funções que desempenha.
-
+</div>
+<div class="page">
 Gestão: São aqueles que envolvem todas as relações no trabalho. Por exemplo: clima organizacional, relações com os colegas e gestores, comunicação, reconhecimento, segurança psicológica, equilíbrio entre vida pessoal e profissional, situações de assédio (inclusive do público externo).
 
 <div class="sub-title">LISTAGEM EXEMPLIFICATIVA DE FATORES DE RISCO PSICOSSOCIAIS RELACIONADOS AO TRABALHO QUE PODEM ACARRETAR AGRAVOS À SAÚDE DO TRABALHADOR:</div><div class="doc-p doc-p-gap">Os fatores de risco psicossociais podem ser classificados em várias categorias:</div><table class="doc-table pf-table">

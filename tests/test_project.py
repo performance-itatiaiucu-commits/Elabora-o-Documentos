@@ -34,6 +34,15 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertEqual(aninhadas, [], f"páginas aninhadas nas linhas {aninhadas}")
         self.assertEqual(profundidade, 0, "divs <div>/</div> desbalanceadas")
 
+    def test_pgr18_psychosocial_paragraphs_on_previous_page(self):
+        template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
+        paginas = template.split('<div class="page">')
+        pagina = next(p for p in paginas if 'O QUE SÃO RISCOS PSICOSSOCIAIS NO TRABALHO:' in p)
+        self.assertIn('Os fatores psicossociais são aqueles aspectos', pagina)
+        self.assertIn('Atividades: Se relacionam diretamente', pagina)
+        self.assertNotIn('Gestão: São aqueles que envolvem', pagina)
+        self.assertIn('</div>\n<div class="page">\nGestão: São aqueles que envolvem', template)
+
     def test_pgr18_has_explicit_title_and_list_levels(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
         self.assertIn('class="pgr18-section-title"', template)
