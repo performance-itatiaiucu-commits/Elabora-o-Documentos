@@ -50,6 +50,9 @@ class ProjectIntegrityTests(unittest.TestCase):
         for trecho in ('RESPONSABILIDADES DA EMPRESA:', 'IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:',
                        'Entrevistas diagnósticas:', 'percepções e experiências no ambiente de trabalho.'):
             self.assertIn(trecho, pagina)
+        # O primeiro parágrafo é um nó independente: o paginador não precisa
+        # reservar também a altura de Entrevistas ao manter o título acompanhado.
+        self.assertIn('conhecer o ambiente laboral.</div>\n\nEntrevistas diagnósticas:', pagina)
         self.assertNotIn('Será aplicado Formulário Anônimo', pagina)
         self.assertIn('</div>\n<div class="page">\nSerá aplicado Formulário Anônimo', template)
 
@@ -179,7 +182,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             template,
         )
         self.assertIn(
-            'identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div>Identificar os fatores de riscos psicossociais',
+            'identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div><div class="doc-p">Identificar os fatores de riscos psicossociais',
             template,
         )
         # Nos subtítulos indicados, só a margem define a linha antes/depois.
