@@ -398,8 +398,7 @@ A empresa incentivará a participação ativa dos trabalhadores na identificaç�
 Sendo assim, além das estratégias para minimizar os riscos psicossociais, é preciso focar em ações direcionadas à identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div><div class="doc-p">Identificar os fatores de riscos psicossociais requer uma abordagem abrangente que inclua: Observações diretas (visita-técnica): Realizar a avaliação in loco do ambiente de trabalho para identificar fatores de risco visíveis e conhecer o ambiente laboral.</div>
 
 Entrevistas diagnósticas: Essa etapa tem como objetivo conhecer o trabalho real executado pelo público avaliado a fim de acessar aspectos que possibilitam aprofundar na execução da atividade, escutando o trabalhador sobre suas percepções e experiências no ambiente de trabalho.
-</div>
-<div class="page">
+
 Será aplicado Formulário Anônimo de Entrevista sobre Fatores Psicossociais considerando o dimensionamento da empresa.
 
 Conceitos sobre Pesquisa de Clima Organizacional e Pesquisa de Identificação dos Riscos Psicossociais: A Pesquisa de Clima Organizacional avalia aspectos gerais do ambiente de trabalho e satisfação dos colaboradores com diversos fatores organizacionais.

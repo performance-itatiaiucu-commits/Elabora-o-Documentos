@@ -53,8 +53,11 @@ class ProjectIntegrityTests(unittest.TestCase):
         # O primeiro parágrafo é um nó independente: o paginador não precisa
         # reservar também a altura de Entrevistas ao manter o título acompanhado.
         self.assertIn('conhecer o ambiente laboral.</div>\n\nEntrevistas diagnósticas:', pagina)
-        self.assertNotIn('Será aplicado Formulário Anônimo', pagina)
-        self.assertIn('</div>\n<div class="page">\nSerá aplicado Formulário Anônimo', template)
+        for trecho in ('Será aplicado Formulário Anônimo',
+                       'Conceitos sobre Pesquisa de Clima Organizacional',
+                       'A Pesquisa de Identificação dos Riscos Psicossociais foca'):
+            self.assertIn(trecho, pagina)
+        self.assertNotIn('</div>\n<div class="page">\nSerá aplicado Formulário Anônimo', template)
 
     def test_pgr18_has_explicit_title_and_list_levels(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
