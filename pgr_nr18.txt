@@ -194,9 +194,7 @@ Esta norma se aplica às atividades da indústria da construção constantes da 
 <div class="page"><b class="pgr18-section-title">10. ATRIBUIÇÕES E RESPONSABILIDADE</b>
 A organização da obra deve:
 <div class="pgr18-list-item pgr18-list-child">a) vedar o ingresso ou a permanência de trabalhadores no canteiro de obras sem que estejam resguardados pelas medidas previstas nesta NR;</div>
-<div class="pgr18-list-item pgr18-list-child">b) fazer a Comunicação Prévia de Obras em sistema informatizado da Subsecretaria de Inspeção do Trabalho - SIT, antes do início das atividades, de acordo com a legislação vigente.</div>
-
-Engenheiro de Obra:
+<div class="pgr18-list-item pgr18-list-child">b) fazer a Comunicação Prévia de Obras em sistema informatizado da Subsecretaria de Inspeção do Trabalho - SIT, antes do início das atividades, de acordo com a legislação vigente.</div><div class="doc-p pgr18-gap-before">Engenheiro de Obra:</div>
 <div class="pgr18-list-item pgr18-list-parent">• Cumprir e fazer cumprir as normas regulamentadora da Portaria SEPRT Nº 3.733, de 10 de fevereiro de 2020, bem como, os procedimentos internos da Empresa.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Exigir de seus subordinados o uso obrigatório dos equipamentos de proteção individual.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Instruir sua equipe de trabalho sobre as normas e regulamentos de segurança para cada serviço a ser executado.</div>
@@ -206,9 +204,7 @@ Engenheiro de Obra:
 <div class="pgr18-list-item pgr18-list-parent">• Planejar a execução das tarefas, de modo a prevenir falhas que possam causar perdas humanas, materiais / e ou financeiras.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Divulgar este documento a todos os funcionários envolvidos direta ou indiretamente com as diversas atividades do canteiro de obra, bem como zelar e obrigar o cumprimento das normas estabelecidas.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Providenciar tudo o que for necessário para o cumprimento das normas estabelecidas neste manual.</div>
-<div class="pgr18-list-item pgr18-list-parent">• Solicitar treinamento ao Departamento de Segurança da Empresa para todos os funcionários.</div>
-
-Mestres e Encarregados:
+<div class="pgr18-list-item pgr18-list-parent">• Solicitar treinamento ao Departamento de Segurança da Empresa para todos os funcionários.</div><div class="doc-p pgr18-gap-before">Mestres e Encarregados:</div>
 <div class="pgr18-list-item pgr18-list-parent">• Exigir de seus subordinados o uso obrigatório dos equipamentos de proteção individual.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Instruir sua equipe de trabalho sobre as Normas e procedimentos de Segurança para cada serviço a ser executado.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Cumprir e fazer cumprir, rigorosamente, procedimentos de segurança estabelecidos pela Empresa.</div>
