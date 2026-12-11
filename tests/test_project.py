@@ -202,7 +202,8 @@ class ProjectIntegrityTests(unittest.TestCase):
         for trecho in (
             'DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>Podem ser utilizados',
             '</div><div class="doc-p pgr18-gap-before">Aplicação de instrumentos de avaliação psicossocial:',
-            'estabelecer ações baseada em dados.\n</div>\n<div class="page">\n<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
+            '</div><div class="doc-p pgr18-gap-before">Análise de dados e indicadores de saúde:',
+            'estabelecer ações baseada em dados.</div>\n</div>\n<div class="page">\n<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
         ):
             self.assertIn(trecho, template)
         # Nos subtítulos indicados, só a margem define a linha antes/depois.
