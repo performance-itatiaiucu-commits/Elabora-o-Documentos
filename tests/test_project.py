@@ -59,6 +59,17 @@ class ProjectIntegrityTests(unittest.TestCase):
             self.assertIn(trecho, pagina)
         self.assertNotIn('</div>\n<div class="page">\nSerá aplicado Formulário Anônimo', template)
 
+    def test_pgr18_strategies_continue_on_previous_page(self):
+        template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
+        pagina = next(p for p in template.split('<div class="page">')
+                      if 'Será aplicado Formulário Anônimo' in p)
+        for trecho in ('ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS',
+                       '• Grupos de discussão', '• Workshops interativos', '• Pesquisas anônimas',
+                       'Aplicação de instrumentos de avaliação psicossocial:',
+                       'Análise de dados e indicadores de saúde:', 'estabelecer ações baseada em dados.'):
+            self.assertIn(trecho, pagina)
+        self.assertNotIn('QUAL A IMPORTÂNCIA DO ENVOLVIMENTO', pagina)
+
     def test_pgr18_has_explicit_title_and_list_levels(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
         self.assertIn('class="pgr18-section-title"', template)
@@ -191,7 +202,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         for trecho in (
             'DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>Podem ser utilizados',
             '</div><div class="doc-p pgr18-gap-before">Aplicação de instrumentos de avaliação psicossocial:',
-            'estabelecer ações baseada em dados.<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
+            'estabelecer ações baseada em dados.\n</div>\n<div class="page">\n<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
         ):
             self.assertIn(trecho, template)
         # Nos subtítulos indicados, só a margem define a linha antes/depois.
