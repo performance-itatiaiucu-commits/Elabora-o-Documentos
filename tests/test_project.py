@@ -51,6 +51,21 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('<b class="pgr18-section-title">9. OBJETIVO</b>\nTem o objetivo de estabelecer diretrizes', template)
         self.assertIn('<b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>\nPara fins da NR-9', template)
         self.assertIn('Vírus, entre outros.</td>\n</tr>\n</tbody></table>\n\n<b class="pgr18-section-title">14. CATEGORIA DOS RISCOS</b>', template)
+        # Renumeração conforme o índice analítico: o psicossocial entra como 16 e
+        # os itens seguintes acompanham (17 ESTRATÉGIA ... 47 RESPONSÁVEL TÉCNICO).
+        self.assertIn('<b class="pgr18-section-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>', template)
+        self.assertIn('<b class="pgr18-section-title">45. CRONOGRAMA DAS ATIVIDADES / AÇÕES DO PGR</b>{{BLOCK:cronograma}}', template)
+        self.assertIn('<b class="pgr18-section-title">48. ANEXOS</b>\n\n<b>ANEXO I ', template)
+        numeros = [int(n) for n in re.findall(r'class="pgr18-section-title[^"]*">(\d{1,2})\.', template)]
+        self.assertEqual(numeros, sorted(set(numeros)), 'títulos do PGR fora de ordem ou repetidos')
+        # o item 21 (MEMORIAL) é gerado pelo bloco de cargos, por isso não tem título na fonte
+        self.assertEqual(numeros, [n for n in range(3, 49) if n != 21], 'sequência de itens divergente do índice')
+        indices = [int(n) for n in re.findall(r'<td class="idx-n">(\d{1,2})\.</td>', template)]
+        self.assertEqual(indices, list(range(1, 49)))
+        # o item 21 (memorial) é emitido junto do bloco de cargos: título no app.js
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('21. MEMORIAL SOBRE CONDIÇÕES E MEIO AMBIENTE DE TRABALHO', app)
+        self.assertIn('d.template === "pgr_nr18" && i === 0', app)
         # Itens 11 e 12 seguem o PDF modelo: 11 (textos + lista a-e), página de
         # METAS/PRIORIDADES, e 12 (lista a-i + documentos mínimos), nesta ordem.
         marcos = [

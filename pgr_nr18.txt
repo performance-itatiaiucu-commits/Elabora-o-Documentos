@@ -361,7 +361,7 @@ Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles e
 <tr><td><b>IV</b></td><td>Situações classificadas na categoria de risco leve.</td></tr>
 </tbody></table>
 </div>
-<div class="page"><b class="pgr18-section-title">6. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
+<div class="page"><b class="pgr18-section-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>
 
 <div class="doc-p">A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso com o gerenciamento dos fatores psicossociais no trabalho e com a sua identificação e monitoramento no ambiente de trabalho.</div>
 
@@ -478,7 +478,7 @@ Além de promover mudanças organizacionais necessárias, é essencial implement
 
 A gestão de riscos psicossociais é um processo contínuo, é vital que as medidas de controle sejam monitoradas e ajustadas conforme necessário, isso pode ser feito através de: Revisões periódicas, reavaliar os riscos e as estratégias de controle regularmente; Feedback (Retorno) dos trabalhadores, incentivar os trabalhadores a darem retorno constante sobre o ambiente de trabalho e as medidas implementadas; Ajustes conforme necessário, estar disposto a modificar políticas e práticas em resposta a novas informações ou mudanças no ambiente de trabalho; Avaliações contínuas, realizar de forma periódica a avaliação de risco psicossocial, através de instrumentos validados e normatizados para a mensuração de fatores psicossociais; Análise de dados, implementar a análise de dados, através dos indicadores de saúde e segurança com o resultado das avaliações individuais e de grupos.
 </div>
-<div class="page"><b class="pgr18-section-title">16. ESTRATÉGIA E METODOLOGIA DE AÇÃO</b>
+<div class="page"><b class="pgr18-section-title">17. ESTRATÉGIA E METODOLOGIA DE AÇÃO</b>
 
 Antecipação de Riscos
 
@@ -553,18 +553,18 @@ Monitoramento dos Riscos
 <div class="pgr18-list-item pgr18-list-child">a) Periodicamente será avaliada eficácia das medidas de controle com base nas avaliações ambientais e no controle médico (PCMSO);</div>
 <div class="pgr18-list-item pgr18-list-child">b) Periodicamente será avaliado o desenvolvimento do PGR.</div>
 
-<b class="pgr18-section-title">17. AVALIAÇÕES</b>
+<b class="pgr18-section-title">18. AVALIAÇÕES</b>
 
 As avaliações serão realizadas com base na NR-15 da Portaria 3.214/78 do Ministério do Trabalho e Emprego, de forma qualitativa e deverão estar registradas em documento próprio ficando este documento à disposição de todos os trabalhadores; ou conforme normas técnicas da ABNT; e ainda conforme as portarias, decretos e Instruções Normativas do INSS.
 
-<b class="pgr18-section-title">18. FORMA DE DIVULGAÇÃO</b>
+<b class="pgr18-section-title">19. FORMA DE DIVULGAÇÃO</b>
 
 <div class="pgr18-list-item pgr18-list-child">a) Treinamento introdutório;</div>
 <div class="pgr18-list-item pgr18-list-child">b) Treinamento específico;</div>
 <div class="pgr18-list-item pgr18-list-child">c) Informativos através do Quadro de Avisos;</div>
 <div class="pgr18-list-item pgr18-list-child">d) Reuniões com funcionários.</div>
 </div>
-<div class="page"><b class="pgr18-section-title">19. REGISTRO, MANUTENÇÃO, DIVULGAÇÃO E PLANEJAMENTO DE DADOS DO PGR</b>
+<div class="page"><b class="pgr18-section-title">20. REGISTRO, MANUTENÇÃO, DIVULGAÇÃO E PLANEJAMENTO DE DADOS DO PGR</b>
 
 REGISTRO
 
@@ -585,7 +585,7 @@ GERENCIAMENTO
 De acordo com o Inventário de Risco, as metas e as prioridades da empresa, serão delimitados no e o Plano de Ação do PGR.
 </div>
 {{BLOCK:cargos}}
-<div class="page"><b class="pgr18-section-title">21. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES COLETIVAS</b>
+<div class="page"><b class="pgr18-section-title">22. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES COLETIVAS</b>
 
 Plataforma  de  trabalho  revestimento,  com altura  de  0,60  a  0,80  metros,  devidamente disposta  com  guarda  corpo  com  travessão superior  de  1,20  metros  e  intermediário  de 0,70 metros.
 
@@ -647,7 +647,7 @@ com Placas  de  orientação  de  segurança  e  aviso com coloração de acordo
 
 LINHA DE VIDA DE ACORDO COM PROJETO EM ANEXO
 </div>
-<div class="page"><b class="pgr18-section-title">22. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES INDIVIDUAIS</b>
+<div class="page"><b class="pgr18-section-title">23. ESPECIFICAÇÃO TÉCNICA DAS PROTEÇÕES INDIVIDUAIS</b>
 
 A Lista de EPI abaixo deve ser adotada para Funcionários e Prestadores de serviço nas dependências do canteiro de obras.
 
@@ -1165,7 +1165,7 @@ A ser anexado.
 
 perfurantes.
 </div>
-<div class="page"><b class="pgr18-section-title">23. CRONOGRAMA DE IMPLANTAÇÃO DAS MEDIDAS PREVENTIVAS DEFINIDAS NO PGR</b>
+<div class="page"><b class="pgr18-section-title">24. CRONOGRAMA DE IMPLANTAÇÃO DAS MEDIDAS PREVENTIVAS DEFINIDAS NO PGR</b>
 
 ATIVIDADES
 
@@ -1296,15 +1296,15 @@ BALISAS REFLETIVAS
 
 ESCADAS E RAMPAS DE ACESSO
 </div>
-<div class="page"><b class="pgr18-section-title">24. LAYOUT INICIAL DO CANTEIRO DE OBRAS</b>
+<div class="page"><b class="pgr18-section-title">25. LAYOUT INICIAL DO CANTEIRO DE OBRAS</b>
 
 A SER ANEXADO PELA EMPRESA.
 </div>
-<div class="page"><b class="pgr18-section-title">25. PREVISÃO DE DIMENSIONAMENTO DAS ÁREAS DE VIVÊNCIA</b>
+<div class="page"><b class="pgr18-section-title">26. PREVISÃO DE DIMENSIONAMENTO DAS ÁREAS DE VIVÊNCIA</b>
 
 A SER ANEXADO PELA EMPRESA.
 </div>
-<div class="page"><b class="pgr18-section-title">26. CANTEIRO DE OBRAS</b>
+<div class="page"><b class="pgr18-section-title">27. CANTEIRO DE OBRAS</b>
 
 Área de Vivência
 
@@ -1387,7 +1387,7 @@ Os  recipientes  de  gases  para  solda  devem  ser  transportados  e  armazenad
 
 PGR(NR18)
 
-<b class="pgr18-section-title">27. MEIO AMBIENTE</b>
+<b class="pgr18-section-title">28. MEIO AMBIENTE</b>
 
 Coleta Seletiva
 
@@ -1426,7 +1426,7 @@ Resíduos gasosos
 
 A  obra  não  fará  geração  de  nenhum  resíduo  gasoso  que  necessite  de  qualquer  procedimento  para controle.
 </div>
-<div class="page"><b class="pgr18-section-title">28. MÁQUINAS E EQUIPAMENTOS MANUAIS</b>
+<div class="page"><b class="pgr18-section-title">29. MÁQUINAS E EQUIPAMENTOS MANUAIS</b>
 
 Importantes instrumentos para a realização das diferentes atividades no canteiro de obra, as máquinas e  equipamentos  exigem  constante  manutenção  preventiva.  Estas  máquinas  se  tornam  perigosas,  podendo causar acidentes ou doenças ocupacionais.
 
@@ -1446,7 +1446,7 @@ Serão  periodicamente  vistoriadas  as  cabeças  das  entalhadoras,  cabos  de
 <div class="pgr18-list-item pgr18-list-parent">• Serão  periodicamente  vistoriados  todas  as  ferramentas  e  equipamentos  de  apoio:  suas proteções,  estado  de  uso,  fiação  elétrica  e  outros  itens  considerados  necessários  e  recomendados  pelos fabricantes;</div>
 <div class="pgr18-list-item pgr18-list-parent">• Se  a  ferramenta  requerer  uso  de  EPI  específico,  o  responsável  do  almoxarifado  entregará  a ferramenta e o EPI obrigatoriamente de acordo com a orientação da equipe de Segurança do Trabalho.</div>
 </div>
-<div class="page"><b class="pgr18-section-title">29. MÁQUINAS E EQUIPAMENTOS PREVISTOS PARA O EMPREENDIMENTO</b>
+<div class="page"><b class="pgr18-section-title">30. MÁQUINAS E EQUIPAMENTOS PREVISTOS PARA O EMPREENDIMENTO</b>
 
 Máquinas e Equipamentos
 <div class="pgr18-list-item pgr18-list-parent">➢ Andaime Suspenso Manual</div>
@@ -1552,7 +1552,7 @@ Os equipamentos locados na obra terão os seguintes procedimentos:
 <div class="pgr18-list-item pgr18-list-child">✓ A torre será afastada da beirada da laje no máximo 20cm.</div>
 <div class="pgr18-list-item pgr18-list-child">✓ O acesso à torre do elevador terá cancela, afastada a um metro da borda da laje.</div>
 </div>
-<div class="page"><b class="pgr18-section-title">30. MEDIDAS DE PROTEÇÃO PARA TRABALHOS EM ALTURA</b>
+<div class="page"><b class="pgr18-section-title">31. MEDIDAS DE PROTEÇÃO PARA TRABALHOS EM ALTURA</b>
 
 Manual para trabalhos em altura
 
@@ -1704,7 +1704,7 @@ Anualmente ou após ter sido utilizado para deter massa superior a 40 kg, o trav
 
 Importante: para durabilidade da mola retrátil, jamais deixar o cabo retrair em alta velocidade.
 
-<b class="pgr18-section-title">31. ESTRUTURAS EM CONCRETO</b>
+<b class="pgr18-section-title">32. ESTRUTURAS EM CONCRETO</b>
 
 Utilizaremos de concreto usinado fornecido por terceiros, mas na ocorrência de confecção de concreto no canteiro, utilizaremos dos seguintes procedimentos: Concreto feito dentro da caixa de concreto, misturado a mão.
 
@@ -1727,7 +1727,7 @@ Betoneira
 <div class="pgr18-list-item pgr18-list-child">✓ Deverão ser limpos no final do expediente todos os componentes do equipamento;</div>
 <div class="pgr18-list-item pgr18-list-child">✓ Deve-se colocar um calço do suporte na caçamba, quando o equipamento não estiver operando;</div>
 </div>
-<div class="page"><b class="pgr18-section-title">32. ESCADAS, RAMPAS E PASSARELAS</b>
+<div class="page"><b class="pgr18-section-title">33. ESCADAS, RAMPAS E PASSARELAS</b>
 
 As escadas, rampas e passarelas provisórias utilizadas pelos trabalhadores no canteiro de obras, devem ser  projetadas  e  dimensionadas,  levando-se  em  consideração  as  proteções  necessárias,  guarda-corpo,  piso, pontos de fixação, detalhes construtivos, sempre observando as disposições da NR-18 e principalmente a RTP- 04 – Norma da FUNDACENTRO.
 
@@ -1796,7 +1796,7 @@ Dispositivos Protetores de Plano Horizontal
 
 Todas as aberturas nas lajes ou pisos, não utilizadas para transporte vertical de materiais e equipamentos, serão dotadas de proteção sólida, na forma de fechamento provisório fixo (assoalho com encaixe), de maneira a evitar seu desligamento.
 </div>
-<div class="page"><b class="pgr18-section-title">33. ORDEM E LIMPEZA</b>
+<div class="page"><b class="pgr18-section-title">34. ORDEM E LIMPEZA</b>
 
 Durante todas as atividades dos funcionários os locais serão mantidos limpos e sem objetos para obstruir os locais de circulação.
 
@@ -1828,11 +1828,11 @@ JÓIAS
 
 OBS: Este conteúdo é parte integrante do Treinamento Introdutório e Treinamento de Segurança a nível Operacional e Gerencial.
 </div>
-<div class="page"><b class="pgr18-section-title">34. TRANSPORTE DE PESSOAL</b>
+<div class="page"><b class="pgr18-section-title">35. TRANSPORTE DE PESSOAL</b>
 
 O  transporte  dos  trabalhadores  será  através  de  ônibus  coletivo.  Seguindo  os  parâmetros  descritos  na Norma Regulamentadora NR-18 (Item 18.16.7).
 
-<b class="pgr18-section-title">35. OPERAÇÕES MANUAIS</b>
+<b class="pgr18-section-title">36. OPERAÇÕES MANUAIS</b>
 
 As atividades manuais serão realizadas com procedimentos de segurança conforme descrição:
 
@@ -1957,7 +1957,8 @@ A empresa deverá elaborar um programa ou plano de ergonomia atendendo aos requi
 
 <div class="pgr18-list-item pgr18-list-child">17. 1.2 da NR – 17, da Portaria N.º 3214/78 do M.T.E.</div>
 </div>
-<div class="page">
+<div class="page"><b class="pgr18-section-title">37. SINALIZAÇÕES</b>
+
 Utilizaremos da seguinte sinalização: Sinalização educativa para utilização de EPI’s
 
 Tem  por  objetivo  advertir  aos  funcionários  quanto  a  necessidade  da  utilização  dos  equipamentos  de proteção individual e os locais em quem são proibidos a circulação sem utilização destes equipamentos.
@@ -1979,7 +1980,7 @@ Exemplo das principais placas de sinalização
 
 Colocação de placas de sinalização de obras
 </div>
-<div class="page"><b class="pgr18-section-title">37. PROTEÇÃO CONTRA INCÊNDIO</b>
+<div class="page"><b class="pgr18-section-title">38. PROTEÇÃO CONTRA INCÊNDIO</b>
 
 É  obrigatória  a  adoção  de  medidas  que  atendam,  de  forma  eficaz,  às  necessidades  de  prevenção  e combate a incêndio para os diversos setores, atividades, máquinas e equipamentos do canteiro de obras.
 
@@ -1987,7 +1988,7 @@ Proibir fumar ou portar cigarros ou assemelhados acesos, ou qualquer outro mater
 
 Colocar nos locais de acesso onde haja risco de incêndio ou explosão placas de advertência e delimitar a área quando necessário.
 </div>
-<div class="page"><b class="pgr18-section-title">38. EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL - EPI</b>
+<div class="page"><b class="pgr18-section-title">39. EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL - EPI</b>
 
 Todos dispositivos de uso individual, destinados a proteger à saúde e a integridade física do funcionário (EPI)  que  forem  usados  na  obra,  atenderão  as  determinações  da  NR-06,  Portaria  3.214,  de  03/06/78  do Ministério  do  Trabalho.  Somente  serão  adquiridos  de  fabricantes  idôneos  que  possuam  Certificado  de Aprovação (C. A.).
 
@@ -3031,7 +3032,7 @@ P PERMANENTE
 
 E ESPECIFICO PARA DETERMINADAS ATIVIDADES
 </div>
-<div class="page"><b class="pgr18-section-title">39. PROCEDIMENTOS DE EMERGÊNCIA</b>
+<div class="page"><b class="pgr18-section-title">40. PROCEDIMENTOS DE EMERGÊNCIA</b>
 
 Objetivo
 
@@ -3138,7 +3139,7 @@ TRANSPORTE
 
 ACOMPANHAR O ACIDENTADO ATÉ O FINAL DO ATENDIMENTO (ACOMPANHANTE)
 </div>
-<div class="page"><b class="pgr18-section-title">40. PROGRAMA DE TREINAMENTO</b>
+<div class="page"><b class="pgr18-section-title">41. PROGRAMA DE TREINAMENTO</b>
 
 Capacitação e treinamento em Segurança e Saúde no Trabalho de acordo com a NR01 item 1.7.1 O empregador deve promover capacitação e treinamento dos trabalhadores, em conformidade com o disposto nas NR.
 
@@ -3174,11 +3175,11 @@ A capacitação deve ser consignada nos documentos funcionais do empregado.
 
 Os  treinamentos  previstos  em  NR  podem  ser  ministrados  em  conjunto  com  outros  treinamentos  da organização, observados os conteúdos e a carga horária previstos na respectiva norma regulamentadora.
 </div>
-<div class="page"><b class="pgr18-section-title">41. RECONHECIMENTO, AVALIAÇÃO E CONTROLE DOS RISCOS</b>
+<div class="page"><b class="pgr18-section-title">42. RECONHECIMENTO, AVALIAÇÃO E CONTROLE DOS RISCOS</b>
 
 Vide anexo I.
 </div>
-<div class="page"><b class="pgr18-section-title">42. PROGRAMA EDUCATIVO CONTEMPLANDO A TEMÁTICA DE PREVENÇÃO DE ACIDENTES E DOENÇAS OCUPACIOAIS, COM SUA CARGA HORÁRIA</b>
+<div class="page"><b class="pgr18-section-title">43. PROGRAMA EDUCATIVO CONTEMPLANDO A TEMÁTICA DE PREVENÇÃO DE ACIDENTES E DOENÇAS OCUPACIOAIS, COM SUA CARGA HORÁRIA</b>
 
 AÇÕES
 
@@ -3322,7 +3323,7 @@ Palestras de Segurança do Trabalho
 
 Todos os trabalhadores, cujas atividades requeiram um treinamento específico, tais como: atividades em locais confinados (reparo, instalação, manutenção, montagem, inspeção e outras), em locais elevados (risco de queda). O conteúdo programático deve ter como base nos procedimentos de segurança e operacionais, bem como a legislação em vigor.
 </div>
-<div class="page"><b class="pgr18-section-title">43. PLANEJAMENTO ANUAL DO PGR (METAS, PRIORIDADES E CRONOGRAMA DE AÇÕES)</b>
+<div class="page"><b class="pgr18-section-title">44. PLANEJAMENTO ANUAL DO PGR (METAS, PRIORIDADES E CRONOGRAMA DE AÇÕES)</b>
 
 METAS ESTABELECIDAS PARA ESTE PROGRAMA
 
@@ -3342,9 +3343,8 @@ O  cronograma  com  ações  prevencionistas  tem  como  objetivo  ações  que 
 
 De acordo com o planejamento anual, as metas e as prioridades da empresa, o cronograma de execução está definido a seguir:
 </div>
-<div class="page plano-acao-page">
-{{BLOCK:cronograma}}</div>
-<div class="page"><b class="pgr18-section-title">45. BIBLIOGRAFIA</b>
+<div class="page plano-acao-page"><b class="pgr18-section-title">45. CRONOGRAMA DAS ATIVIDADES / AÇÕES DO PGR</b>{{BLOCK:cronograma}}</div>
+<div class="page"><b class="pgr18-section-title">46. BIBLIOGRAFIA</b>
 
 PROGRAMA DE GERENCIAMENTO DE RISCOS
 
@@ -3360,7 +3360,7 @@ NR 18, portaria 3214 do MTE
 
 Norma  Regulamentadora  N.º  01  -  Disposições  Gerais  e  Gerenciamento  de  Riscos  Ocupacionais,  Portaria SEPRT n.º 6.730, de 09 de março de 2020
 </div>
-<div class="page"><b class="pgr18-section-title">46. RESPONSÁVEL TÉCNICO</b>
+<div class="page"><b class="pgr18-section-title">47. RESPONSÁVEL TÉCNICO</b>
 
 O empregador é o responsável pela prestação das informações. O não-cumprimento das disposições legais e regulamentares  sobre  segurança  e  saúde  no  trabalho  acarretará  a  aplicação  das  penalidades  previstas  na legislação pertinente. Os casos omissos verificados no cumprimento das NR serão decididos pela Secretaria de Trabalho, ouvida a SIT.
 
@@ -3380,7 +3380,8 @@ Responsável por estabelecer, implementar e assegurar o cumprimento do PGR
 
 Cidade, 12 de Janeiro de 2025.
 </div>
-<div class="page">
+<div class="page"><b class="pgr18-section-title">48. ANEXOS</b>
+
 <b>ANEXO I – INVENTÁRIO DE RISCOS.</b>
 
 <b>ANEXO II – PLANO DE AÇÃO.</b>
