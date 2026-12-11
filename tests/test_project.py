@@ -151,10 +151,11 @@ class ProjectIntegrityTests(unittest.TestCase):
             else:
                 self.assertIn('<div class="doc-p pgr18-gap-before">' + inicio, template)
         self.assertRegex(styles, r"pgr18-gap-before\s*\{\s*margin-top:\s*1\.32em")
-        # Nos dois subtítulos indicados, só a margem define a linha antes/depois.
+        # Nos subtítulos indicados, só a margem define a linha antes/depois.
         for antes, titulo, depois in (
             ('ambientes anteriores.', 'CONCEITOS DA ORGANIZAÇÃO INTERNACIONAL DO TRABALHO (OIT, 1984)', 'O dano a integridade'),
             ('ao adoecimento em si.', 'IMPORTÂNCIA E O FORTALECIMENTO DA CULTURA ORGANIZACIONAL:', 'A gestão dos riscos psicossociais'),
+            ('reconhecimento das conquistas dos colaboradores.', 'O QUE SÃO RISCOS PSICOSSOCIAIS NO TRABALHO:', 'Os riscos psicossociais são aqueles fatores'),
         ):
             self.assertIn(antes + '<div class="sub-title">' + titulo + '</div>' + depois, template)
         # subtítulo seguinte ao item 16: texto a uma linha do subtítulo (a margem de
