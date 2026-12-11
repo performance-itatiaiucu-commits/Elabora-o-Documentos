@@ -59,16 +59,25 @@ class ProjectIntegrityTests(unittest.TestCase):
             self.assertIn(trecho, pagina)
         self.assertNotIn('</div>\n<div class="page">\nSerá aplicado Formulário Anônimo', template)
 
-    def test_pgr18_strategies_continue_on_previous_page(self):
+    def test_pgr18_worker_involvement_section_joins_previous_page(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
         pagina = next(p for p in template.split('<div class="page">')
                       if 'Será aplicado Formulário Anônimo' in p)
         for trecho in ('ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS',
                        '• Grupos de discussão', '• Workshops interativos', '• Pesquisas anônimas',
                        'Aplicação de instrumentos de avaliação psicossocial:',
-                       'Análise de dados e indicadores de saúde:', 'estabelecer ações baseada em dados.'):
+                       'Análise de dados e indicadores de saúde:', 'estabelecer ações baseada em dados.',
+                       'QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
+                       'Cardoso (2015) enfatiza que', 'Entender o trabalho real auxilia'):
             self.assertIn(trecho, pagina)
-        self.assertNotIn('QUAL A IMPORTÂNCIA DO ENVOLVIMENTO', pagina)
+        # A margem do subtítulo fornece uma única linha de respiro: não deve haver
+        # quebras extras entre o título e o primeiro parágrafo.
+        self.assertIn(
+            'estabelecer ações baseada em dados.</div>\n'
+            '<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO DOS TRABALHADORES NA IDENTIFICAÇÃO DOS RISCOS?</div>'
+            'Envolver os trabalhadores no processo de identificação dos riscos',
+            pagina,
+        )
 
     def test_pgr18_has_explicit_title_and_list_levels(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
@@ -203,7 +212,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             'DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>Podem ser utilizados',
             '</div><div class="doc-p pgr18-gap-before">Aplicação de instrumentos de avaliação psicossocial:',
             '</div><div class="doc-p pgr18-gap-before">Análise de dados e indicadores de saúde:',
-            'estabelecer ações baseada em dados.</div>\n</div>\n<div class="page">\n<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
+            'estabelecer ações baseada em dados.</div>\n<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO DOS TRABALHADORES NA IDENTIFICAÇÃO DOS RISCOS?</div>Envolver os trabalhadores',
         ):
             self.assertIn(trecho, template)
         # Nos subtítulos indicados, só a margem define a linha antes/depois.
