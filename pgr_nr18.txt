@@ -259,9 +259,7 @@ METAS
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;</div>
 
-<div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div>
-
-PRIORIDADES
+<div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div><div class="doc-p pgr18-gap-before">PRIORIDADES</div>
 
 As ações e medidas de controles a serem implementadas terão as seguintes prioridades:
 
@@ -290,9 +288,7 @@ As ações e medidas de controles a serem implementadas terão as seguintes prio
 
 <div class="pgr18-list-item pgr18-list-child">h) Reuniões periódicas com as equipes para avaliação do PGR;</div>
 
-<div class="pgr18-list-item pgr18-list-child">i) Divulgação periódica do PGR, junto aos funcionários.</div>
-
-O PGR deve conter, no mínimo, os seguintes documentos:
+<div class="pgr18-list-item pgr18-list-child">i) Divulgação periódica do PGR, junto aos funcionários.</div><div class="doc-p pgr18-gap-before">O PGR deve conter, no mínimo, os seguintes documentos:</div>
 
 <div class="pgr18-list-item pgr18-list-child">a) inventário de riscos; e</div>
 

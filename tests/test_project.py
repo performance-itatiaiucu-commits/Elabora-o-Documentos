@@ -50,6 +50,9 @@ class ProjectIntegrityTests(unittest.TestCase):
                 '</div><div class="doc-p pgr18-gap-before">' + titulo + '</div>\n<div class="pgr18-list-item',
                 template,
             )
+        # Uma linha nos dois intervalos indicados na página de metas/item 12.
+        for texto in ('PRIORIDADES', 'O PGR deve conter, no mínimo, os seguintes documentos:'):
+            self.assertIn('</div><div class="doc-p pgr18-gap-before">' + texto + '</div>', template)
         # Item 10: linhas de abertura coladas às listas (respiro de 1 linha só entre grupos)
         self.assertIn('A organização da obra deve:\n<div class="pgr18-list-item', template)
         self.assertIn('Departamento de Segurança do Trabalho da Empresa:\n<div class="pgr18-list-item', template)
@@ -82,7 +85,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             'O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.',
             '<div class="page">\nMETAS\n\n<div class="pgr18-list-item',
             'Eliminação dos acidentes do trabalho',
-            'PRIORIDADES\n\nAs ações e medidas de controles',
+            'PRIORIDADES</div>\n\nAs ações e medidas de controles',
             '<b class="pgr18-section-title pgr18-item12-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
             'a) Nome do coordenador pela implantação do PGR',
             'i) Divulgação periódica do PGR, junto aos funcionários',
