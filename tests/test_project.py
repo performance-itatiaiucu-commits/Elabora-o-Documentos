@@ -85,15 +85,15 @@ class ProjectIntegrityTests(unittest.TestCase):
             'O PGR deve estar atualizado de acordo com a etapa em que se encontra o canteiro de obras.',
             '<div class="page">\nMETAS\n\n<div class="pgr18-list-item',
             'Eliminação dos acidentes do trabalho',
-            'PRIORIDADES</div>\n\nAs ações e medidas de controles',
+            'PRIORIDADES</div><div class="doc-p pgr18-gap-before">As ações e medidas de controles',
             '<b class="pgr18-section-title pgr18-item12-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
             'a) Nome do coordenador pela implantação do PGR',
             'i) Divulgação periódica do PGR, junto aos funcionários',
             'O PGR deve conter, no mínimo, os seguintes documentos:',
             'a) inventário de riscos; e',
-            'b) plano de ação.</div>\n\nOs documentos integrantes do PGR devem ser elaborados',
+            'b) plano de ação.</div><div class="doc-p pgr18-gap-before">Os documentos integrantes do PGR devem ser elaborados',
             'Os documentos integrantes do PGR devem estar sempre disponíveis'
-            ' aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.\n</div>',
+            ' aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.</div>\n</div>',
         ]
         posicoes = [template.find(m) for m in marcos]
         self.assertNotIn(-1, posicoes, list(zip(marcos, posicoes)))

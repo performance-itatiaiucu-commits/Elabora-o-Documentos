@@ -259,9 +259,7 @@ METAS
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Treinar 100% dos empregados nas ferramentas de SSO próprias e da contratante;</div>
 
-<div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div><div class="doc-p pgr18-gap-before">PRIORIDADES</div>
-
-As ações e medidas de controles a serem implementadas terão as seguintes prioridades:
+<div class="pgr18-list-item pgr18-list-parent">➢ Realizar avaliação dos agentes ambientais em 100% dos Grupos Homogêneos de Exposição.</div><div class="doc-p pgr18-gap-before">PRIORIDADES</div><div class="doc-p pgr18-gap-before">As ações e medidas de controles a serem implementadas terão as seguintes prioridades:</div>
 
 <div class="pgr18-list-item pgr18-list-parent">➢ Quando a situação na fase de antecipação ou reconhecimento estiver gerando risco grave e iminente para a segurança e saúde dos trabalhadores.</div>
 
@@ -292,9 +290,7 @@ As ações e medidas de controles a serem implementadas terão as seguintes prio
 
 <div class="pgr18-list-item pgr18-list-child">a) inventário de riscos; e</div>
 
-<div class="pgr18-list-item pgr18-list-child">b) plano de ação.</div>
-
-Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
+<div class="pgr18-list-item pgr18-list-child">b) plano de ação.</div><div class="doc-p pgr18-gap-before">Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.</div>
 </div>
 <div class="page"><b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>
 Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles existentes nos ambientes de trabalho, originados por agentes físicos, químicos ou biológicos, capazes de causar danos à saúde do trabalhador, em função da natureza, concentração ou intensidade do agente e do tempo de exposição do trabalhador.
