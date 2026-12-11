@@ -50,6 +50,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertIn('nos quais devem constar:\n<div class="pgr18-list-item', template)
         self.assertIn('<b class="pgr18-section-title">9. OBJETIVO</b>\nTem o objetivo de estabelecer diretrizes', template)
         self.assertIn('<b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>\nPara fins da NR-9', template)
+        self.assertIn('Vírus, entre outros.</td>\n</tr>\n</tbody></table>\n\n<b class="pgr18-section-title">14. CATEGORIA DOS RISCOS</b>', template)
         # Itens 11 e 12 seguem o PDF modelo: 11 (textos + lista a-e), página de
         # METAS/PRIORIDADES, e 12 (lista a-i + documentos mínimos), nesta ordem.
         marcos = [

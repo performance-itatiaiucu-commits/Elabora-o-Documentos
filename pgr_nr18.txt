@@ -328,8 +328,8 @@ Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles e
 <td>Bactérias<br>Fungos<br>Bacilos<br>Parasitas<br>Protozoários<br>Vírus, entre outros.</td>
 </tr>
 </tbody></table>
-</div>
-<div class="page"><b class="pgr18-section-title">14. CATEGORIA DOS RISCOS</b>
+
+<b class="pgr18-section-title">14. CATEGORIA DOS RISCOS</b>
 
 <table class="doc-table" style="margin-top:6px">
 <tbody>
