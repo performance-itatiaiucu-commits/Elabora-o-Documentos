@@ -382,9 +382,7 @@ Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles e
 <div class="doc-p pgr18-gap-before">A <b>{{NOME_EMPRESA}}</b> será responsável pela organização deste atendimento, devendo contratar, autorizar, implantar e cumprir as diretrizes do mesmo no qual será disponibilizado pelo <b>GRUPO PERFORMANCE OCUPACIONAL</b>.</div>
 </div>
 <div class="page">
-<div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>
-
-A interação de elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho e promove o desenvolvimento de competências e habilidades profissionais, bem como altos níveis de satisfação e produtividade no trabalho. Mas quando interagem negativamente, os fatores psicossociais podem prejudicar o bem estar tanto do trabalhador, como de toda a organização, elevando muitas vezes o número de acidentes, afastamento e faltas ao trabalho.
+<div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>A interação de elementos, pode ser positiva ou negativa, ou seja, quando positiva ela facilita o trabalho e promove o desenvolvimento de competências e habilidades profissionais, bem como altos níveis de satisfação e produtividade no trabalho. Mas quando interagem negativamente, os fatores psicossociais podem prejudicar o bem estar tanto do trabalhador, como de toda a organização, elevando muitas vezes o número de acidentes, afastamento e faltas ao trabalho.
 
 Em síntese, os fatores psicossociais podem ser tantos fatores de proteção como fatores de risco para a saúde e segurança no trabalho.
 

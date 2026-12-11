@@ -141,6 +141,12 @@ class ProjectIntegrityTests(unittest.TestCase):
             else:
                 self.assertIn('<div class="doc-p pgr18-gap-before">' + inicio, template)
         self.assertRegex(styles, r"pgr18-gap-before\s*\{\s*margin-top:\s*1\.32em")
+        # subtítulo seguinte ao item 16: texto a uma linha do subtítulo (a margem de
+        # 1,32em do .sub-title, sem a quebra de linha extra do template)
+        self.assertIn(
+            '<div class="sub-title">FATORES DE RISCO PSICOSSOCIAL NO TRABALHO – POSITIVOS E NEGATIVOS</div>A interação de elementos',
+            template,
+        )
         self.assertRegex(
             template,
             r'obras\.<b class="pgr18-section-title pgr18-item6-title">6\. CONSIDERAÇÕES PRELIMINARES</b>Este PGR, sendo',
