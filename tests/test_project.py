@@ -65,7 +65,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             'i) Divulgação periódica do PGR, junto aos funcionários',
             'O PGR deve conter, no mínimo, os seguintes documentos:',
             'a) inventário de riscos; e',
-            'b) plano de ação.',
+            'b) plano de ação.</div>\n</div>\n<div class="page">\nOs documentos integrantes do PGR',
             'Os documentos integrantes do PGR devem estar sempre disponíveis',
         ]
         posicoes = [template.find(m) for m in marcos]
