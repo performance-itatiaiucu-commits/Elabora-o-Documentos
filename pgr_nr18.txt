@@ -406,19 +406,13 @@ Conceitos sobre Pesquisa de Clima Organizacional e Pesquisa de Identificação d
 A Pesquisa de Identificação dos Riscos Psicossociais foca em identificar fatores específicos de risco que afetam a saúde mental e emocional dos colaboradores, sendo esta formalizada através do “Formulário Anônimo de Entrevista sobre Fatores Psicossociais em anexo” na gestão de riscos ocupacionais (GRO) da empresa.
 </div>
 <div class="page">
-<div class="sub-title">ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS NA GESTÃO DOS RISCOS OCUPACIONAIS, PRINCIPALMENTE DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>
-
-Podem ser utilizados também como estratégias para o diagnóstico dos trabalhadores o seguinte:
+<div class="sub-title">ESTRATÉGIAS PARA AMPLIAR OS RESULTADOS NA GESTÃO DOS RISCOS OCUPACIONAIS, PRINCIPALMENTE DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>Podem ser utilizados também como estratégias para o diagnóstico dos trabalhadores o seguinte:
 
 <div class="pgr18-list-item pgr18-list-parent">• Grupos de discussão, através de reuniões com pequenos grupos de colaboradores para discutir abertamente os fatores de risco percebidos;</div>
 <div class="pgr18-list-item pgr18-list-parent">• Workshops interativos, com sessões de treinamento onde os trabalhadores aprendem sobre riscos psicossociais, recebem capacitação para gestão do estresse e melhoria de sua resiliência, e também o compartilhamento de suas experiências.</div>
-<div class="pgr18-list-item pgr18-list-parent">• Pesquisas anônimas, através de questionários anônimos que permitem aos colaboradores expressar preocupações sem medo de retaliação.</div>
+<div class="pgr18-list-item pgr18-list-parent">• Pesquisas anônimas, através de questionários anônimos que permitem aos colaboradores expressar preocupações sem medo de retaliação.</div><div class="doc-p pgr18-gap-before">Aplicação de instrumentos de avaliação psicossocial: Realizar aplicação do Inventário Psicossocial para mensurar quais são e a gravidade dos riscos psicossociais percebidos pelo trabalhador no contexto de trabalho.</div>
 
-Aplicação de instrumentos de avaliação psicossocial: Realizar aplicação do Inventário Psicossocial para mensurar quais são e a gravidade dos riscos psicossociais percebidos pelo trabalhador no contexto de trabalho.
-
-Análise de dados e indicadores de saúde: Realizar a análise dos resultados levantados por meio das etapas anteriores e dos indicadores de saúde ocupacional, como taxas de absenteísmo e relatório de incidentes a fim de mapear os riscos e estabelecer ações baseada em dados.
-
-<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO DOS TRABALHADORES NA IDENTIFICAÇÃO DOS RISCOS?</div>
+Análise de dados e indicadores de saúde: Realizar a análise dos resultados levantados por meio das etapas anteriores e dos indicadores de saúde ocupacional, como taxas de absenteísmo e relatório de incidentes a fim de mapear os riscos e estabelecer ações baseada em dados.<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO DOS TRABALHADORES NA IDENTIFICAÇÃO DOS RISCOS?</div>
 
 Envolver os trabalhadores no processo de identificação dos riscos é crucial para garantir a precisão e a relevância das informações coletadas. Isso porque ao contrário dos riscos físicos, que são mais visíveis e mensuráveis, os riscos psicossociais são mais subjetivos e variam conforme as percepções dos trabalhadores.
 

@@ -188,6 +188,12 @@ class ProjectIntegrityTests(unittest.TestCase):
             'identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div><div class="doc-p">Identificar os fatores de riscos psicossociais',
             template,
         )
+        for trecho in (
+            'DOS FATORES PSICOSSOCIAIS NO TRABALHO:</div>Podem ser utilizados',
+            '</div><div class="doc-p pgr18-gap-before">Aplicação de instrumentos de avaliação psicossocial:',
+            'estabelecer ações baseada em dados.<div class="sub-title">QUAL A IMPORTÂNCIA DO ENVOLVIMENTO',
+        ):
+            self.assertIn(trecho, template)
         # Nos subtítulos indicados, só a margem define a linha antes/depois.
         for antes, titulo, depois in (
             ('ambientes anteriores.', 'CONCEITOS DA ORGANIZAÇÃO INTERNACIONAL DO TRABALHO (OIT, 1984)', 'O dano a integridade'),
