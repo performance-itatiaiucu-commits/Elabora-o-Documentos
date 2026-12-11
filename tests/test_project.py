@@ -65,8 +65,9 @@ class ProjectIntegrityTests(unittest.TestCase):
             'i) Divulgação periódica do PGR, junto aos funcionários',
             'O PGR deve conter, no mínimo, os seguintes documentos:',
             'a) inventário de riscos; e',
-            'b) plano de ação.</div>\n</div>\n<div class="page">\nOs documentos integrantes do PGR',
-            'Os documentos integrantes do PGR devem estar sempre disponíveis',
+            'b) plano de ação.</div>\n\nOs documentos integrantes do PGR devem ser elaborados',
+            'Os documentos integrantes do PGR devem estar sempre disponíveis'
+            ' aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.\n</div>',
         ]
         posicoes = [template.find(m) for m in marcos]
         self.assertNotIn(-1, posicoes, list(zip(marcos, posicoes)))
