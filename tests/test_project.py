@@ -43,6 +43,16 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertNotIn('Gestão: São aqueles que envolvem', pagina)
         self.assertIn('</div>\n<div class="page">\nGestão: São aqueles que envolvem', template)
 
+    def test_pgr18_responsibilities_on_listing_page(self):
+        template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
+        paginas = template.split('<div class="page">')
+        pagina = next(p for p in paginas if 'LISTAGEM EXEMPLIFICATIVA DE FATORES' in p)
+        for trecho in ('RESPONSABILIDADES DA EMPRESA:', 'IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:',
+                       'Entrevistas diagnósticas:', 'percepções e experiências no ambiente de trabalho.'):
+            self.assertIn(trecho, pagina)
+        self.assertNotIn('Será aplicado Formulário Anônimo', pagina)
+        self.assertIn('</div>\n<div class="page">\nSerá aplicado Formulário Anônimo', template)
+
     def test_pgr18_has_explicit_title_and_list_levels(self):
         template = (ROOT / "pgr_nr18.txt").read_text(encoding="utf-8")
         self.assertIn('class="pgr18-section-title"', template)

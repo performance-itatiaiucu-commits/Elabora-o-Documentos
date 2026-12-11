@@ -389,8 +389,6 @@ Gestão: São aqueles que envolvem todas as relações no trabalho. Por exemplo:
 <thead><tr><th>PERIGO (FATOR DE RISCO)</th></tr></thead>
 <tbody><tr><td>Assédio de qualquer natureza no trabalho</td></tr><tr><td>Má gestão de mudanças organizacionais</td></tr><tr><td>Baixa clareza de papel / função</td></tr><tr><td>Baixas recompensas e reconhecimento</td></tr><tr><td>Falta de suporte / apoio no trabalho</td></tr><tr><td>Baixo controle no trabalho / falta de autonomia</td></tr><tr><td>Baixa justiça organizacional</td></tr><tr><td>Eventos violentos ou traumáticos</td></tr><tr><td>Baixa demanda no trabalho (subcarga)</td></tr><tr><td>Excesso de demandas no trabalho (sobrecarga)</td></tr><tr><td>Más relacionamentos no local de trabalho</td></tr><tr><td>Trabalho em condições de difícil comunicação</td></tr><tr><td>Trabalho remoto e isolado</td></tr></tbody></table>
 <div class="doc-fonte">Fonte: Guia de informações sobre os fatores psicossociais relacionados ao trabalho (Publicação do Ministério do Trabalho, de Abril de 2025).</div>
-</div>
-<div class="page">
 <div class="sub-title">RESPONSABILIDADES DA EMPRESA:</div>É obrigação do empregador identificar e monitorar todos os riscos presentes no trabalho, inclusive para os fatores psicossociais.
 
 É necessário implementar as medidas de controle, inclusive para os fatores psicossociais.
@@ -400,7 +398,8 @@ A empresa incentivará a participação ativa dos trabalhadores na identificaç�
 Sendo assim, além das estratégias para minimizar os riscos psicossociais, é preciso focar em ações direcionadas à identificação, controle e monitoramento dos mesmos.<div class="sub-title">IDENTIFICAÇÃO DOS FATORES PSICOSSOCIAIS:</div>Identificar os fatores de riscos psicossociais requer uma abordagem abrangente que inclua: Observações diretas (visita-técnica): Realizar a avaliação in loco do ambiente de trabalho para identificar fatores de risco visíveis e conhecer o ambiente laboral.
 
 Entrevistas diagnósticas: Essa etapa tem como objetivo conhecer o trabalho real executado pelo público avaliado a fim de acessar aspectos que possibilitam aprofundar na execução da atividade, escutando o trabalhador sobre suas percepções e experiências no ambiente de trabalho.
-
+</div>
+<div class="page">
 Será aplicado Formulário Anônimo de Entrevista sobre Fatores Psicossociais considerando o dimensionamento da empresa.
 
 Conceitos sobre Pesquisa de Clima Organizacional e Pesquisa de Identificação dos Riscos Psicossociais: A Pesquisa de Clima Organizacional avalia aspectos gerais do ambiente de trabalho e satisfação dos colaboradores com diversos fatores organizacionais.
