@@ -226,9 +226,7 @@ Departamento de Segurança do Trabalho da Empresa:
 <div class="pgr18-list-item pgr18-list-parent">• Analisar os acidentes, investigando suas causas e propondo medidas corretivas.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Especificar equipamentos de proteção individual.</div>
 <div class="pgr18-list-item pgr18-list-parent">• Analisar os riscos de acidentes e propor medidas preventivas e / ou corretivas.</div>
-<div class="pgr18-list-item pgr18-list-parent">• Treinar os trabalhadores quanto aos riscos existentes no canteiro de obra, através da ordem de serviço.</div>
-
-As tarefas a serem executadas mediante a adoção de soluções alternativas devem estar expressamente previstas em procedimentos de segurança do trabalho, nos quais devem constar:
+<div class="pgr18-list-item pgr18-list-parent">• Treinar os trabalhadores quanto aos riscos existentes no canteiro de obra, através da ordem de serviço.</div><div class="doc-p pgr18-gap-before">As tarefas a serem executadas mediante a adoção de soluções alternativas devem estar expressamente previstas em procedimentos de segurança do trabalho, nos quais devem constar:</div>
 <div class="pgr18-list-item pgr18-list-child">a) os riscos ocupacionais aos quais os trabalhadores estarão expostos;</div>
 <div class="pgr18-list-item pgr18-list-child">b) a descrição dos equipamentos e das medidas de proteção coletiva a serem implementadas;</div>
 <div class="pgr18-list-item pgr18-list-child">c) a identificação e a indicação dos EPI a serem utilizados;</div>
