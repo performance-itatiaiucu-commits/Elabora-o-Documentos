@@ -307,7 +307,6 @@ O PGR deve conter, no mínimo, os seguintes documentos:
 Os documentos integrantes do PGR devem ser elaborados sob a responsabilidade da organização, respeitado o disposto nas demais Normas Regulamentadoras, datados e assinados. Os documentos integrantes do PGR devem estar sempre disponíveis aos trabalhadores interessados ou seus representantes e à Inspeção do Trabalho.
 </div>
 <div class="page"><b class="pgr18-section-title">13. RISCOS AMBIENTAIS</b>
-
 Para fins da NR-9 da Portaria 3.214/78 – MTE, riscos ambientais são aqueles existentes nos ambientes de trabalho, originados por agentes físicos, químicos ou biológicos, capazes de causar danos à saúde do trabalhador, em função da natureza, concentração ou intensidade do agente e do tempo de exposição do trabalhador.
 
 <table class="doc-table" style="margin-top:6px">
