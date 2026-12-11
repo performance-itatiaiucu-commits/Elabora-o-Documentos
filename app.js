@@ -3286,11 +3286,16 @@ function atualizarIndice(container) {
     .filter((p) => p.closest(".page") === p);
   paginas.forEach((page, idx) => {
     const pageno = idx + 1;
-    const texto = page.innerText || "";
-    if (idx >= 2 && /PLANILHA DE APRESENTAÇÃO DA EMPRESA ELABORADORA/.test(texto) && !porNumero.has("2")) porNumero.set("2", pageno);
-    if (idx >= 2 && /PLANILHA DE APRESENTAÇÃO DA EMPRESA/.test(texto) && !porNumero.has("1")) porNumero.set("1", pageno);
-    if (/CARGO 1\b/.test(texto) && !porNumero.has("19")) porNumero.set("19", pageno);
-    if (/Nenhum cargo registrado/.test(texto) && !porNumero.has("19")) porNumero.set("19", pageno);
+    let texto = page.innerText || "";
+    if (container.classList.contains("doc-pgr18")) {
+      const content = page.cloneNode(true);
+      content.querySelectorAll(".idx-table, .phead, .pfoot").forEach(n => n.remove());
+      texto = content.textContent || "";
+    }
+    if ((idx >= 2 || container.classList.contains("doc-pgr18")) && /PLANILHA DE APRESENTAÇÃO DA EMPRESA ELABORADORA/.test(texto) && !porNumero.has("2")) porNumero.set("2", pageno);
+    if ((idx >= 2 || container.classList.contains("doc-pgr18")) && /PLANILHA DE APRESENTAÇÃO DA EMPRESA/.test(texto) && !porNumero.has("1")) porNumero.set("1", pageno);
+    if (!container.classList.contains("doc-pgr18") && /CARGO 1\b/.test(texto) && !porNumero.has("19")) porNumero.set("19", pageno);
+    if (!container.classList.contains("doc-pgr18") && /Nenhum cargo registrado/.test(texto) && !porNumero.has("19")) porNumero.set("19", pageno);
     page.querySelectorAll("b").forEach((b) => {
       const m = norm(b.textContent).match(/^(\d{1,2})\.\s/);
       if (m && !porNumero.has(m[1])) porNumero.set(m[1], pageno);
@@ -3321,7 +3326,14 @@ function agruparParaPaginas(nos, disp) {
     // o título desce para a próxima página (não fica sozinho no fim).
     if (atual.length && ehTitulo(no)) {
       const prox = fila[1];
-      const hProx = prox ? alturaDoNo(prox, prox.parentNode) : 0;
+      let hProx = prox ? alturaDoNo(prox, prox.parentNode) : 0;
+      if (no.closest(".doc-pgr18") && prox &&
+          (prox.nodeType === Node.TEXT_NODE || prox.matches?.(".doc-p"))) {
+        // A splittable paragraph only needs three accompanying lines, not its
+        // entire height. Other templates retain their original pagination.
+        const line = parseFloat(getComputedStyle(no.parentNode).lineHeight) || 17;
+        hProx = Math.min(hProx, line * 3);
+      }
       if (alt + h + hProx > disp) { grupos.push(atual); atual = []; alt = 0; continue; }
     }
     if (h <= disp - alt) {
@@ -3344,7 +3356,8 @@ function agruparParaPaginas(nos, disp) {
     // resto desta: divide-o para aproveitar o espaço que sobra, em vez de
     // descer o elemento inteiro e deixar a folha meio vazia.
     if (no.nodeType === Node.ELEMENT_NODE && atual.length) {
-      const dividido = no.tagName === "TABLE" ? dividirTabela(no, disp - alt) : dividirFilhosDoElemento(no, disp - alt);
+      const dividido = no.closest(".doc-pgr18") && no.matches("table.pgr18-small-table") ? null
+        : no.tagName === "TABLE" ? dividirTabela(no, disp - alt) : dividirFilhosDoElemento(no, disp - alt);
       if (dividido && dividido.length > 1) {
         fila.shift();
         for (let k = dividido.length - 1; k >= 0; k--) fila.unshift(dividido[k]);
@@ -3436,13 +3449,83 @@ function reconstruirPagina(page, grupos) {
 /* Passe principal: divide todas as .page (topo do documento) cujo conteúdo
    não cabe na folha. Roda com o documento já anexado (medição exige layout)
    e antes da injeção de cabeçalho/rodapé. */
+/* NR-18 only: source .page blocks are sections, not mandatory sheets.
+   Keep the existing measured splitter and final header/footer numbering. */
+function prepararFluxoPgr18(container, d, st) {
+  const fixo = medirFixoPagina(d, st);
+  const pages = Array.from(container.children).filter(p => p.classList.contains("page"));
+  for (const page of pages) {
+    if (page.classList.contains("cover")) continue;
+    // Turn anonymous pre-wrap paragraphs into independently measurable blocks.
+    // Inline markup stays in the same paragraph; tables/explicit blocks stay intact.
+    let par = null;
+    const flush = () => { par = null; };
+    for (const node of Array.from(page.childNodes)) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.data.split(/\n\s*\n/);
+        parts.forEach((part, i) => {
+          if (i) flush();
+          if (!part.trim()) {
+            if (par && parts.length === 1) par.appendChild(document.createTextNode(" "));
+            return;
+          }
+          if (!par) { par = document.createElement("div"); par.className = "doc-p pgr18-flow-paragraph"; page.insertBefore(par, node); }
+          par.appendChild(document.createTextNode(part.replace(/\s+/g, " ")));
+        });
+        node.remove();
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches("b:not(.pgr18-section-title), strong, em, i, span, br, a")) {
+          if (!par) { par = document.createElement("div"); par.className = "doc-p pgr18-flow-paragraph"; page.insertBefore(par, node); }
+          par.appendChild(node);
+        } else flush();
+      }
+    }
+    page.querySelectorAll("table").forEach(table => {
+      // Only small tables stay indivisible. Long tables use the existing row splitter.
+      table.classList.toggle("pgr18-small-table", table.getBoundingClientRect().height <= 80 * MM_PX);
+    });
+  }
+  let previous = null;
+  for (const page of pages) {
+    if (page.classList.contains("cover")) { previous = null; continue; }
+    if (!previous) { previous = page; continue; }
+    // Different page classes can carry landscape geometry or image/form layouts.
+    // Never discard those classes by mixing incompatible sections.
+    const shortPortrait = p => Array.from(p.classList).every(c =>
+      ["page", "ficha-epi-page", "anexo-texto-page"].includes(c));
+    const compatible = (previous.className === page.className ||
+      (shortPortrait(previous) && shortPortrait(page))) && previous.style.cssText === page.style.cssText;
+    const { topo, base } = insetsPagina(previous);
+    const landscape = getComputedStyle(previous).width && previous.getBoundingClientRect().width > 250 * MM_PX;
+    const available = (landscape ? 210 : 297) * MM_PX - topo - base - fixo.altHead - fixo.altFoot - 16;
+    const used = Array.from(previous.childNodes).reduce((sum, n) => sum + alturaDoNo(n, previous), 0);
+    const major = page.querySelector('.idx-table, .epi-anexo-titulo, .anexo-titulo') || /^\s*(?:\d+\.\s*)?ANEXO\b/i.test(page.textContent);
+    let lastSheetUsed = used;
+    if (compatible && major && used > available) {
+      // Measure the actual last sheet, not a modulo approximation (titles,
+      // indivisible rows and margins leave variable amounts of unused space).
+      const probe = previous.cloneNode(true);
+      previous.after(probe);
+      const groups = agruparParaPaginas(probe.childNodes, available);
+      lastSheetUsed = groups.length ? groups[groups.length - 1].reduce((sum, n) => sum + alturaDoNo(n, n.parentNode), 0) : 0;
+      probe.remove();
+    }
+    if (compatible && !(major && lastSheetUsed > available * .6)) {
+      page.classList.forEach(c => previous.classList.add(c));
+      while (page.firstChild) previous.appendChild(page.firstChild);
+      page.remove();
+    } else previous = page;
+  }
+}
+
 function paginarPaginasAltas(container, d, st) {
+  if (d.template === "pgr_nr18") prepararFluxoPgr18(container, d, st);
   const fixo = medirFixoPagina(d, st);
   const paginas = Array.from(container.querySelectorAll(".page"))
     .filter(p => p.closest(".page") === p); // só páginas de topo (não aninhadas)
   for (const page of paginas) {
-    if (PAGINA_PULAR.test(page.className)) continue;
-    if (page.style.height && page.style.height !== "auto") continue;
+    if (d.template === "pgr_nr18" ? page.matches(".cover, .anexo-imagem-page, .anexo-v-page") : PAGINA_PULAR.test(page.className)) continue;
+    if (page.style.height && page.style.height !== "auto" && d.template !== "pgr_nr18") continue;
     const paisagem = /cargo-riscos-ampla|plano-acao-page|matriz-risco-page|lista-presenca-page/.test(page.className);
     const folha = (paisagem ? 210 : 297) * MM_PX;
     const { topo, base } = insetsPagina(page);
@@ -3451,13 +3534,18 @@ function paginarPaginasAltas(container, d, st) {
     // subestima em ~1-2 linhas as quebras "\n\n" do modelo — sem ela a folha
     // estoura a A4 e o rodapé cai numa folha extra na impressão. Nos demais
     // modelos, que já nascem com quebras por página, mantém-se a folga original.
-    const seguranca = d.template === "pgr_nr01" ? 48 : 2;
+    const seguranca = d.template === "pgr_nr01" ? 48 : d.template === "pgr_nr18" ? 16 : 2;
     const disp = folha - topo - base - fixo.altHead - fixo.altFoot - seguranca;
     if (disp < 100) continue;
     let soma = 0;
     for (const n of page.childNodes) soma += alturaDoNo(n, page);
-    if (soma <= disp) continue;
-    reconstruirPagina(page, agruparParaPaginas(page.childNodes, disp));
+    const following = page.nextSibling;
+    if (soma > disp) reconstruirPagina(page, agruparParaPaginas(page.childNodes, disp));
+    if (d.template === "pgr_nr18") {
+      let last = page;
+      while (last.nextSibling && last.nextSibling !== following) last = last.nextSibling;
+      if (last.nodeType === Node.ELEMENT_NODE) last.classList.add("pgr18-section-last");
+    }
   }
 }
 

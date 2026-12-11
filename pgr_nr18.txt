@@ -93,7 +93,7 @@ Todos os projetos e informações técnicas estão disponíveis, sob responsabil
 <b class="pgr18-section-title pgr18-item7-title">7. INTRODUÇÃO</b><div class="doc-p">Com base na Norma Regulamentadora NR-18, Portaria SEPRT Nº 3.733, de 10 de fevereiro de 2020, que instituiu o PGR - Programa de Gerenciamento de Riscos, A <b>{{NOME_EMPRESA}}</b> entende que o cumprimento desta norma é parte conjunta das iniciativas da empresa visando a preservação da saúde e integridade física dos trabalhadores. Portanto, desenvolveu o PGR buscando a qualidade de vida e condições seguras de trabalho para todos os seus funcionários e meio ambiente.</div>
 </div>
 <div class="page">
-<div class="def-title def-title-gap" style="margin-top:1.32em"><b class="pgr18-section-title">8. TERMOS E DEFINIÇÕES</b></div><b>ASO:</b> Atestado de Saúde Ocupacional.
+<div class="def-title def-title-gap"><b class="pgr18-section-title">8. TERMOS E DEFINIÇÕES</b></div><b>ASO:</b> Atestado de Saúde Ocupacional.
 
 <b>Agente físico:</b> Qualquer forma de energia que, em função de sua natureza, intensidade e exposição, é capaz de causar lesão ou agravo à saúde do trabalhador. Exemplos: ruído, vibrações, pressões anormais, temperaturas extremas, radiações ionizantes, radiações não ionizantes. Observação: Critérios sobre iluminamento, conforto térmico e conforto acústico da NR-17 não constituem agente físico para fins da NR-09.
 

@@ -1588,3 +1588,46 @@ button.epi-cell.epi-E, .epi-chip.epi-E { background: #FEF3C7; border-color: #FCD
   margin-top: 5mm;
   text-align: justify;
 }
+
+/* NR-18 only: source sections flow before the measured A4 split. */
+.doc-print.doc-pgr18 { line-height: 1.22; }
+.doc-print.doc-pgr18 .page:not(.cover) {
+  white-space: normal;
+  height: auto;
+  min-height: 0;
+  break-before: auto;
+  page-break-before: auto;
+}
+/* Top-only margins: flex children do not collapse adjacent margins. */
+.doc-print.doc-pgr18 .page :is(.doc-p, .doc-p-gap, .pgr18-flow-paragraph,
+  .sub-title, .def-title, .def-title-gap, .pgr18-section-title, .bullet-list) {
+  margin-top: .55em;
+  margin-bottom: 0;
+}
+.doc-print.doc-pgr18 .page .pgr18-list-group,
+.doc-print.doc-pgr18 .page .bullet-list > div + div { margin-top: .55em; }
+.doc-print.doc-pgr18 .page > :first-child { margin-top: 0; }
+.doc-print.doc-pgr18 .page :is(.pgr18-section-title, .sub-title, .def-title) {
+  break-after: avoid;
+  page-break-after: avoid;
+  orphans: 3;
+  widows: 3;
+}
+.doc-print.doc-pgr18 .page .idx-title { margin: 0 0 3px; }
+.doc-print.doc-pgr18 .idx-table td,
+.doc-print.doc-pgr18 .idx-table thead th { padding: 1px 6px; }
+.doc-print.doc-pgr18 .page table:not(.phead-tbl),
+.doc-print.doc-pgr18 .page table:not(.phead-tbl) tr {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+.doc-print.doc-pgr18 .page table.pgr18-small-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc-print.doc-pgr18 table thead { display: table-header-group; }
+/* Only the last measured sheet of each section stretches its footer down.
+   This class is applied after splitting, never to the source sections. */
+.doc-print.doc-pgr18 .page.pgr18-section-last { min-height: 297mm; }
+.doc-print.doc-pgr18 .page.pgr18-section-last:is(.cargo-riscos-ampla,
+  .plano-acao-page, .matriz-risco-page, .lista-presenca-page) { min-height: 210mm; }
