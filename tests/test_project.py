@@ -60,7 +60,7 @@ class ProjectIntegrityTests(unittest.TestCase):
             '<div class="page">\nMETAS\n\n<div class="pgr18-list-item',
             'Eliminação dos acidentes do trabalho',
             'PRIORIDADES\n\nAs ações e medidas de controles',
-            '<b class="pgr18-section-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
+            '<b class="pgr18-section-title pgr18-item12-title">12. ESTRATÉGIA PARA IMPLANTAÇÃO DO PGR</b>',
             'a) Nome do coordenador pela implantação do PGR',
             'i) Divulgação periódica do PGR, junto aos funcionários',
             'O PGR deve conter, no mínimo, os seguintes documentos:',
@@ -103,6 +103,7 @@ class ProjectIntegrityTests(unittest.TestCase):
         self.assertRegex(styles, r"pgr18-item6-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item7-title\s*\{\s*margin:\s*1\.32em 0")
         self.assertRegex(styles, r"pgr18-item11-title\s*\{\s*margin:\s*1\.32em 0 0")
+        self.assertRegex(styles, r"pgr18-item12-title\s*\{\s*[^}]*margin:\s*0 0 1\.32em")
         self.assertRegex(
             template,
             r'obras\.<b class="pgr18-section-title pgr18-item6-title">6\. CONSIDERAÇÕES PRELIMINARES</b>Este PGR, sendo',

@@ -476,6 +476,11 @@ button.epi-cell.epi-E, .epi-chip.epi-E { background: #FEF3C7; border-color: #FCD
 .doc-pgr18 .page .pgr18-item11-title {
   margin: 1.32em 0 0;
 }
+.doc-pgr18 .page .pgr18-item12-title {
+  display: block;
+  margin: 0 0 1.32em;
+  text-align: left;
+}
 .doc-pgr18 .page .pgr18-list-group {
   width: 100%;
   margin-top: 1.32em;
