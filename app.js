@@ -3653,7 +3653,12 @@ function blocoCargos(d) {
     const riscos = riscosPorClassificacao(c.riscos);
     const colunasRiscos = colunasRiscosDocumento(c.riscos);
     const paginaRiscosAmpla = riscos.length > 0 && colunasRiscos.length > 6;
-    h += `<div class="page cargo-page${paginaRiscosAmpla ? " cargo-riscos-ampla" : ""}"><div class="bloco"><h3 style="text-align:center">CARGO ${i + 1}</h3>`;
+    // PGR NR-18: o item 21 (memorial) começa na primeira página de cargos/riscos,
+    // como no modelo — o título acompanha a tabela do primeiro cargo.
+    const tituloMemorial = d && d.template === "pgr_nr18" && i === 0
+      ? `<b class="pgr18-section-title pgr18-item21-title">21. MEMORIAL SOBRE CONDIÇÕES E MEIO AMBIENTE DE TRABALHO NAS ATIVIDADES E OPERAÇÕES (RISCOS DE ACIDENTES E DOENÇAS OCUPACIONAIS E SUAS RESPECTIVAS MEDIDAS PREVENTIVAS)</b>`
+      : "";
+    h += `<div class="page cargo-page${paginaRiscosAmpla ? " cargo-riscos-ampla" : ""}"><div class="bloco">${tituloMemorial}<h3 style="text-align:center">CARGO ${i + 1}</h3>`;
     h += `<table class="doc-table"><tbody>
       <tr><th style="width:30%">Cargo</th><td>${esc(c.cargo)}</td></tr>
       <tr><th>Setor</th><td>${esc(c.setor)}</td></tr>

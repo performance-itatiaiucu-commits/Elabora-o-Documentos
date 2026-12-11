@@ -476,6 +476,34 @@ button.epi-cell.epi-E, .epi-chip.epi-E { background: #FEF3C7; border-color: #FCD
 .doc-pgr18 .page .pgr18-item11-title {
   margin: 1.32em 0 0;
 }
+/* item 16: uma linha de espaço depois do título (antes do primeiro parágrafo) */
+.doc-pgr18 .page .pgr18-item16-title {
+  margin: 0 0 1.32em;
+}
+/* item 16: uma linha em branco entre os parágrafos, com o mesmo respiro do título
+   do item (a quebra de linha do template não gera espaço: o .doc-p tem margem 0) */
+.doc-pgr18 .page .pgr18-gap-before {
+  margin-top: 1.32em;
+}
+.doc-pgr18 .page .pgr18-item12-title {
+  display: block;
+  margin: 1.32em 0;
+  text-align: left;
+}
+/* item 21 do PGR NR-18: memorial abre a primeira página de cargos/riscos */
+.doc-pgr18 .page.cargo-page .pgr18-item21-title {
+  margin: 0 0 1.32em;
+  text-align: left;
+}
+/* item 45 do PGR NR-18: título da página em paisagem (cronograma) */
+.doc-pgr18 .page.plano-acao-page .pgr18-section-title {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0 0 3mm;
+  font-size: 12pt;
+  line-height: 1.25;
+  text-align: left;
+}
 .doc-pgr18 .page .pgr18-list-group {
   width: 100%;
   margin-top: 1.32em;
