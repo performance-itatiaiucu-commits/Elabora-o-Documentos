@@ -480,8 +480,8 @@ button.epi-cell.epi-E, .epi-chip.epi-E { background: #FEF3C7; border-color: #FCD
 .doc-pgr18 .page .pgr18-item16-title {
   margin: 0 0 1.32em;
 }
-/* item 16: uma linha de espaço antes do parágrafo seguinte (o .doc-p não tem
-   margem própria e a quebra de linha do template não gera respiro) */
+/* item 16: uma linha em branco entre os parágrafos, com o mesmo respiro do título
+   do item (a quebra de linha do template não gera espaço: o .doc-p tem margem 0) */
 .doc-pgr18 .page .pgr18-gap-before {
   margin-top: 1.32em;
 }

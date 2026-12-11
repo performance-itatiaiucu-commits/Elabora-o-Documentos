@@ -124,8 +124,22 @@ class ProjectIntegrityTests(unittest.TestCase):
         # item 16: uma linha de espaço depois do título
         self.assertIn('<b class="pgr18-section-title pgr18-item16-title">16. GERENCIAMENTO DOS FATORES PSICOSSOCIAIS NO TRABALHO</b>', template)
         self.assertRegex(styles, r"pgr18-item16-title\s*\{\s*margin:\s*0 0 1\.32em")
-        # item 16: o parágrafo seguinte ao "A empresa ..." fica a uma linha de distância
-        self.assertIn('trabalho.</div>\n<div class="doc-p pgr18-gap-before">O gerenciamento de riscos ocupacionais', template)
+        # item 16: todos os parágrafos, do "A empresa ..." em diante, separados por
+        # uma linha em branco (o .doc-p tem margem 0, então a classe repõe o respiro)
+        for inicio in (
+            'A empresa <b>{{RAZAO_SOCIAL}}</b> possui o compromisso',
+            'O gerenciamento de riscos ocupacionais abrange',
+            'A organização considera as condições de trabalho',
+            'Sobre a probabilidade de ocorrência das lesões',
+            'Os agravos a saúde relacionados aos fatores psicossociais',
+            'Importante: Os fatores psicossociais',
+            'É importante identificar que na avaliação',
+            'Será implementado o “Plano de Prevenção',
+        ):
+            if inicio.startswith('A empresa'):
+                self.assertIn('<div class="doc-p">' + inicio, template)
+            else:
+                self.assertIn('<div class="doc-p pgr18-gap-before">' + inicio, template)
         self.assertRegex(styles, r"pgr18-gap-before\s*\{\s*margin-top:\s*1\.32em")
         self.assertRegex(
             template,
